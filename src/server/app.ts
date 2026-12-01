@@ -13,7 +13,23 @@ import { buildFinancialReport } from './reportsHelper.js';
 
 export const app = new Hono().basePath('/api');
 
-app.use('*', cors());
+const allowedOrigins = (process.env.CORS_ORIGIN || '*')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+app.use(
+  '*',
+  cors({
+    origin: (origin) => {
+      if (allowedOrigins.includes('*')) return '*';
+      if (origin && allowedOrigins.includes(origin)) return origin;
+      return allowedOrigins[0] || '*';
+    },
+    allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowHeaders: ['Content-Type', 'Authorization'],
+  })
+);
 
 // Health Check
 app.get('/', (c) => {
