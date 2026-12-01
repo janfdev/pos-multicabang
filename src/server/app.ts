@@ -10,6 +10,7 @@ import {
   INITIAL_SALES_TREND,
 } from './seedData.js';
 import { buildFinancialReport } from './reportsHelper.js';
+import { isSwaggerEnabled, buildOpenApiSpec, renderSwaggerHtml } from './openapi.js';
 
 export const app = new Hono().basePath('/api');
 
@@ -46,6 +47,22 @@ app.get('/health', (c) => {
     system: 'POS & Multi-Outlet Inventory API',
     timestamp: new Date().toISOString(),
   });
+});
+
+// OpenAPI / Swagger Docs (Gated by ENABLE_SWAGGER; returns 404 in production by default)
+app.get('/openapi.json', (c) => {
+  if (!isSwaggerEnabled()) {
+    return c.json({ error: 'Not Found' }, 404);
+  }
+  const url = new URL(c.req.url);
+  return c.json(buildOpenApiSpec(url.origin));
+});
+
+app.get('/docs', (c) => {
+  if (!isSwaggerEnabled()) {
+    return c.json({ error: 'Not Found' }, 404);
+  }
+  return c.html(renderSwaggerHtml('/api/openapi.json'));
 });
 
 const OUTLETS = [...INITIAL_OUTLETS];
