@@ -1,5 +1,6 @@
 import { serve } from '@hono/node-server';
 import app from './app.js';
+import { isSwaggerEnabled } from './openapi.js';
 
 const port = Number(process.env.PORT || 3001);
 
@@ -9,6 +10,9 @@ serve(
     hostname: '0.0.0.0',
     fetch(req: Request) {
       const url = new URL(req.url);
+      if ((url.pathname === '/' || url.pathname === '/docs') && isSwaggerEnabled()) {
+        return Response.redirect(`${url.origin}/api/docs`, 302);
+      }
       if (url.pathname === '/' || url.pathname === '/health') {
         return new Response(
           JSON.stringify({
