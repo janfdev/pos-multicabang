@@ -151,17 +151,23 @@ app.post('/products/upload-image', async (c) => {
 
   try {
     const uploaded = await uploadProductImage(key, buffer, file.type);
+    const fwdHost = c.req.header('x-forwarded-host');
+    const fwdProto = c.req.header('x-forwarded-proto') || 'https';
+    const reqOrigin = fwdHost ? `${fwdProto}://${fwdHost}` : new URL(c.req.url).origin;
+    const isLocal = reqOrigin.includes('localhost') || reqOrigin.includes('127.0.0.1');
+    const resolvedProxyUrl = isLocal ? uploaded.proxyUrl : `${reqOrigin}${uploaded.proxyUrl}`;
 
     if (productId) {
       const targetProd = PRODUCTS.find((p) => p.id === productId);
       if (targetProd) {
-        targetProd.image = uploaded.proxyUrl;
+        targetProd.image = resolvedProxyUrl;
       }
     }
 
     return c.json({
       success: true,
       ...uploaded,
+      proxyUrl: resolvedProxyUrl,
       productId: productId || null,
     });
   } catch (err: any) {
