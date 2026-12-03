@@ -17,6 +17,7 @@ import {
   Inbox,
 } from 'lucide-react';
 import { outletStore, OutletId } from '@/lib/outletStore';
+import { authStore } from '@/lib/authStore';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 
 export const Route = createFileRoute('/online-orders')({
@@ -47,7 +48,13 @@ interface OnlineOrder {
 }
 
 function OnlineOrdersPage() {
-  const [activeOutlet, setActiveOutlet] = useState<OutletId>(outletStore.getOutlet());
+  const [currentUser, setCurrentUser] = useState(() => authStore.getUser());
+  const isOwner = !currentUser || currentUser.outletId === 'ALL';
+  const [activeOutlet, setActiveOutlet] = useState<OutletId>(() => {
+    const u = authStore.getUser();
+    if (u?.outletId === 'toko-1' || u?.outletId === 'toko-2') return u.outletId;
+    return outletStore.getOutlet();
+  });
   const [orders, setOrders] = useState<OnlineOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -56,8 +63,18 @@ function OnlineOrdersPage() {
   const [actionLoading, setActionLoading] = useState<string | null>(null);
 
   useEffect(() => {
-    const unsub = outletStore.subscribe((id) => setActiveOutlet(id));
-    return unsub;
+    const unsubOutlet = outletStore.subscribe((id) => setActiveOutlet(id));
+    const unsubAuth = authStore.subscribe((u) => {
+      setCurrentUser(u);
+      if (u?.outletId === 'toko-1' || u?.outletId === 'toko-2') {
+        setActiveOutlet(u.outletId);
+        setOutletScope('CURRENT');
+      }
+    });
+    return () => {
+      unsubOutlet();
+      unsubAuth();
+    };
   }, []);
 
   const loadOrders = () => {
@@ -93,6 +110,7 @@ function OnlineOrdersPage() {
       });
       if (res.ok) {
         loadOrders();
+        window.dispatchEvent(new Event('online-orders-updated'));
       }
     } catch {
       // error
@@ -208,31 +226,37 @@ function OnlineOrdersPage() {
         </div>
 
         <div className="flex items-center gap-2">
-          {/* Scope Toggle */}
-          <div className="flex items-center p-1 bg-zinc-100 dark:bg-zinc-800 rounded-xl text-xs font-semibold text-zinc-600 dark:text-zinc-400">
-            <button
-              type="button"
-              onClick={() => setOutletScope('CURRENT')}
-              className={`px-3 py-1.5 rounded-lg cursor-pointer transition-all ${
-                outletScope === 'CURRENT'
-                  ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-xs'
-                  : 'hover:text-zinc-900 dark:hover:text-zinc-100'
-              }`}
-            >
-              Outlet Ini
-            </button>
-            <button
-              type="button"
-              onClick={() => setOutletScope('ALL')}
-              className={`px-3 py-1.5 rounded-lg cursor-pointer transition-all ${
-                outletScope === 'ALL'
-                  ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-xs'
-                  : 'hover:text-zinc-900 dark:hover:text-zinc-100'
-              }`}
-            >
-              Semua Cabang
-            </button>
-          </div>
+          {/* Scope Toggle (Owner only; branch staff locked to assigned outlet) */}
+          {isOwner ? (
+            <div className="flex items-center p-1 bg-zinc-100 dark:bg-zinc-800 rounded-xl text-xs font-semibold text-zinc-600 dark:text-zinc-400">
+              <button
+                type="button"
+                onClick={() => setOutletScope('CURRENT')}
+                className={`px-3 py-1.5 rounded-lg cursor-pointer transition-all ${
+                  outletScope === 'CURRENT'
+                    ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-xs'
+                    : 'hover:text-zinc-900 dark:hover:text-zinc-100'
+                }`}
+              >
+                Outlet Ini
+              </button>
+              <button
+                type="button"
+                onClick={() => setOutletScope('ALL')}
+                className={`px-3 py-1.5 rounded-lg cursor-pointer transition-all ${
+                  outletScope === 'ALL'
+                    ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-xs'
+                    : 'hover:text-zinc-900 dark:hover:text-zinc-100'
+                }`}
+              >
+                Semua Cabang
+              </button>
+            </div>
+          ) : (
+            <span className="px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300">
+              Cabang: {getOutletName(activeOutlet)}
+            </span>
+          )}
 
           <button
             type="button"

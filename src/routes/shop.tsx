@@ -136,11 +136,17 @@ export function PublicShopPage() {
         if (Array.isArray(data) && data.length > 0) {
           const merged = data.map((apiItem) => {
             const initial = INITIAL_SEMBAKO_PRODUCTS.find((p) => p.id === apiItem.id);
+            const assignedOutlet =
+              initial?.outletId || (apiItem.id.charCodeAt(apiItem.id.length - 1) % 2 === 0 ? 'toko-2' : 'toko-1');
+            const t1Stock = apiItem.t1Stock ?? initial?.t1Stock ?? apiItem.stock ?? 20;
+            const t2Stock = apiItem.t2Stock ?? initial?.t2Stock ?? 10;
+            const outletSpecificStock = assignedOutlet === 'toko-1' ? t1Stock : t2Stock;
+
             return {
               ...apiItem,
-              outletId: initial?.outletId || (apiItem.id.charCodeAt(apiItem.id.length - 1) % 2 === 0 ? 'toko-2' : 'toko-1'),
-              outletName: initial?.outletName || (apiItem.id.charCodeAt(apiItem.id.length - 1) % 2 === 0 ? 'Toko 2 (Cabang Satelit)' : 'Toko 1 (Pusat & Gudang)'),
-              outletLocation: initial?.outletLocation || (apiItem.id.charCodeAt(apiItem.id.length - 1) % 2 === 0 ? 'Jl. Kesambi, Cirebon' : 'Jl. Pemuda, Cirebon'),
+              outletId: assignedOutlet,
+              outletName: initial?.outletName || (assignedOutlet === 'toko-2' ? 'Toko 2 (Cabang Satelit)' : 'Toko 1 (Pusat & Gudang)'),
+              outletLocation: initial?.outletLocation || (assignedOutlet === 'toko-2' ? 'Jl. Kesambi, Cirebon' : 'Jl. Pemuda, Cirebon'),
               rating: initial?.rating || 4.9,
               soldCount: initial?.soldCount || 350,
               description: initial?.description || `${apiItem.name} kualitas pilihan segar dan bermutu untuk kebutuhan sembako keluarga Anda.`,
@@ -150,8 +156,9 @@ export function PublicShopPage() {
                 shelfLife: '12 Bulan',
                 origin: 'Produsen Terpercaya',
               },
-              t1Stock: apiItem.t1Stock ?? initial?.t1Stock ?? apiItem.stock ?? 20,
-              t2Stock: apiItem.t2Stock ?? initial?.t2Stock ?? 10,
+              stock: outletSpecificStock,
+              t1Stock,
+              t2Stock,
               image: apiItem.image || initial?.image || FALLBACK_PRODUCT_IMAGES[apiItem.id],
             };
           });
@@ -470,9 +477,9 @@ export function PublicShopPage() {
             </button>
           </div>
 
-          {/* Category Horizontal Scroll Pills */}
-          <div className="overflow-x-auto scrollbar-none py-0.5">
-            <div className="flex items-center gap-1.5 w-fit">
+          {/* Category Pills (Wrap cleanly on desktop, scroll on narrow mobile) */}
+          <div className="overflow-x-auto sm:overflow-visible scrollbar-none py-0.5">
+            <div className="flex sm:flex-wrap items-center gap-1.5 w-fit sm:w-full">
               {categories.map((cat) => {
                 const count = categoryCounts[cat] || 0;
                 const IconComponent = CATEGORY_ICONS[cat] || Package;

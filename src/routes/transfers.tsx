@@ -15,6 +15,7 @@ import {
   Package,
 } from 'lucide-react';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
+import { authStore } from '@/lib/authStore';
 
 export const Route = createFileRoute('/transfers')({
   component: TransfersPage,
@@ -131,7 +132,7 @@ function TransfersPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          receivedBy: 'Staf Penerima Toko 2',
+          receivedBy: authStore.getUser()?.name || 'Petugas Penerima Cabang',
         }),
       });
 
@@ -489,16 +490,21 @@ function TransfersPage() {
                       </button>
                     )}
 
-                    {t.status === 'DISPATCHED' && (
-                      <button
-                        type="button"
-                        onClick={() => handleReceive(t.id)}
-                        className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs flex items-center gap-1.5 shadow-xs cursor-pointer transition-colors"
-                      >
-                        <CheckCircle2 className="size-3.5" />
-                        <span>Konfirmasi Terima Barang</span>
-                      </button>
-                    )}
+                    {t.status === 'DISPATCHED' &&
+                      (() => {
+                        const user = authStore.getUser();
+                        const canReceive = !user || user.outletId === 'ALL' || user.outletId === t.toOutletId;
+                        return canReceive ? (
+                          <button
+                            type="button"
+                            onClick={() => handleReceive(t.id)}
+                            className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs flex items-center gap-1.5 shadow-xs cursor-pointer transition-colors"
+                          >
+                            <CheckCircle2 className="size-3.5" />
+                            <span>Konfirmasi Terima Barang</span>
+                          </button>
+                        ) : null;
+                      })()}
                   </div>
                 </div>
               </div>

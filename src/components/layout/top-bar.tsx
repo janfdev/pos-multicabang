@@ -186,7 +186,7 @@ export function TopBar({
                           {latestOrder.customerName}
                         </span>
                       </p>
-                      <p className="text-[10px] text-gray-400 dark:text-neutral-500">
+                      <p className="text-[10px] text-gray-500 dark:text-neutral-400">
                         Layanan: {latestOrder.fulfillmentType === "DELIVERY" ? "Kirim Kurir" : "Ambil di Toko"}
                       </p>
                     </div>
@@ -217,13 +217,13 @@ export function TopBar({
                 alt={currentUser.name}
                 className="size-7 rounded-full object-cover border border-gray-200 dark:border-neutral-700"
               />
-              <div className="leading-tight">
-                <p className="text-xs font-bold text-gray-900 dark:text-neutral-100 max-w-[130px] truncate">
+              <div className="leading-tight max-w-[165px] min-w-0">
+                <p className="text-xs font-bold text-gray-900 dark:text-neutral-100 truncate">
                   {currentUser.name}
                 </p>
-                <p className="text-[10px] text-gray-500 dark:text-neutral-400 max-w-[130px] truncate flex items-center gap-1">
+                <p className="text-[10px] text-gray-500 dark:text-neutral-400 flex items-center gap-1 min-w-0">
                   <UserCheck size={10} className="shrink-0 text-emerald-500" />
-                  {currentUser.roleLabel}
+                  <span className="truncate">{currentUser.roleLabel}</span>
                 </p>
               </div>
             </div>

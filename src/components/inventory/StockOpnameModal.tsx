@@ -12,6 +12,7 @@ import {
   FileText,
 } from 'lucide-react';
 import { playBeep } from '@/lib/audio';
+import { authStore } from '@/lib/authStore';
 
 export interface ProductInventoryOption {
   product: {
@@ -111,7 +112,7 @@ export function StockOpnameModal({
           productId: currentItem.product.id,
           actualStock: parsedActual,
           reason: reason.trim(),
-          adjustedBy: 'Petugas Inventaris Toko',
+          adjustedBy: authStore.getUser()?.name || 'Petugas Inventaris Toko',
         }),
       });
 

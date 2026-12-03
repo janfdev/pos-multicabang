@@ -130,7 +130,7 @@ export function StoreDashboardView({
           value: `${k.toko2.totalStock} Unit`,
           delta:
             k.toko2.criticalStockCount > 0
-              ? `-${k.toko2.criticalStockCount} SKU kritis`
+              ? `${k.toko2.criticalStockCount} SKU kritis`
               : "Stok aman",
         },
         {

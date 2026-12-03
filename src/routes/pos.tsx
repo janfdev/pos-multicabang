@@ -822,8 +822,11 @@ function PosPage() {
               </div>
 
               <div className="flex justify-between text-[11px] text-emerald-800 dark:text-emerald-300 font-mono">
-                <span>Tunai: Rp {lastOrder.cashReceived.toLocaleString('id-ID')}</span>
-                <span>Kembali: Rp {lastOrder.cashChange.toLocaleString('id-ID')}</span>
+                <span>
+                  {lastOrder.paymentMethod === 'CASH' ? 'Tunai' : 'QRIS Midtrans'}: Rp{' '}
+                  {(lastOrder.cashReceived ?? lastOrder.totalAmount).toLocaleString('id-ID')}
+                </span>
+                <span>Kembali: Rp {(lastOrder.cashChange ?? 0).toLocaleString('id-ID')}</span>
               </div>
 
               <div className="flex gap-2 pt-1">

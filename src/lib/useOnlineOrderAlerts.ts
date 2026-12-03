@@ -50,7 +50,12 @@ export function useOnlineOrderAlerts(
     initializedRef.current = false;
     fetchPending();
     const timer = setInterval(fetchPending, 15000);
-    return () => clearInterval(timer);
+    const handleUpdate = () => fetchPending();
+    window.addEventListener('online-orders-updated', handleUpdate);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener('online-orders-updated', handleUpdate);
+    };
   }, [fetchPending]);
 
   return { pendingCount, latestOrder, refresh: fetchPending };

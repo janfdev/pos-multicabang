@@ -134,9 +134,9 @@ function InventoryPage() {
         </div>
       </div>
 
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         {/* Scope Selector */}
-        <div className="overflow-x-auto scrollbar-none py-0.5">
+        <div className="overflow-x-auto max-w-full scrollbar-none py-0.5">
           <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-900 rounded-xl border border-zinc-200/80 dark:border-zinc-800 text-xs font-semibold w-fit shrink-0 shadow-xs">
             <button
               type="button"
