@@ -71,6 +71,7 @@ export const products = pgTable('products', {
   unit: text('unit').notNull().default('PCS'),
   costPrice: integer('cost_price').notNull().default(0), // HPP
   sellingPrice: integer('selling_price').notNull().default(0), // Harga Jual
+  image: text('image'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });

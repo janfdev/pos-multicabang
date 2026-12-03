@@ -102,6 +102,10 @@ export async function seedDatabase() {
         ADD COLUMN IF NOT EXISTS delivery_fee integer NOT NULL DEFAULT 0;
     `;
     await queryClient`
+      ALTER TABLE products
+        ADD COLUMN IF NOT EXISTS image text;
+    `;
+    await queryClient`
       CREATE TABLE IF NOT EXISTS stock_opname_logs (
         id text PRIMARY KEY,
         outlet_id text NOT NULL REFERENCES outlets(id),

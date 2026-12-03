@@ -11,6 +11,16 @@ import {
 } from './seedData.js';
 import { buildFinancialReport } from './reportsHelper.js';
 import { isSwaggerEnabled, buildOpenApiSpec, renderSwaggerHtml } from './openapi.js';
+import {
+  isS3Configured,
+  validateProductImageFile,
+  buildProductImageKey,
+  uploadProductImage,
+  getProductImageObject,
+  S3_BUCKET,
+  S3_ENDPOINT,
+  PRODUCT_IMAGE_PREFIX,
+} from './storage.js';
 
 export const app = new Hono().basePath('/api');
 
@@ -100,6 +110,97 @@ app.get('/products', (c) => {
     };
   });
   return c.json(filtered);
+});
+
+// 2.1. Product Image Upload & Proxy via S3-Compatible Storage (Proposal F-03)
+app.get('/products/storage/status', (c) => {
+  return c.json({
+    configured: isS3Configured(),
+    endpoint: S3_ENDPOINT,
+    bucket: S3_BUCKET,
+    prefix: PRODUCT_IMAGE_PREFIX,
+  });
+});
+
+app.post('/products/upload-image', async (c) => {
+  if (!isS3Configured()) {
+    return c.json(
+      {
+        success: false,
+        error: 'S3 storage belum dikonfigurasi. Isi ACCESS_KEY dan SECRET_KEY di environment server.',
+      },
+      503
+    );
+  }
+
+  const formData = await c.req.formData();
+  const file = formData.get('file');
+  const productId = formData.get('productId')?.toString().trim();
+
+  if (!file || !(file instanceof File)) {
+    return c.json({ success: false, error: 'File gambar wajib disertakan (field: file)' }, 400);
+  }
+
+  const validation = validateProductImageFile(file.type, file.size);
+  if (!validation.valid) {
+    return c.json({ success: false, error: validation.error }, 400);
+  }
+
+  const buffer = Buffer.from(await file.arrayBuffer());
+  const key = buildProductImageKey(productId || file.name.replace(/\.[^.]+$/, ''), validation.ext);
+
+  try {
+    const uploaded = await uploadProductImage(key, buffer, file.type);
+
+    if (productId) {
+      const targetProd = PRODUCTS.find((p) => p.id === productId);
+      if (targetProd) {
+        targetProd.image = uploaded.proxyUrl;
+      }
+    }
+
+    return c.json({
+      success: true,
+      ...uploaded,
+      productId: productId || null,
+    });
+  } catch (err: any) {
+    console.error('S3 upload error:', err);
+    return c.json(
+      {
+        success: false,
+        error: 'Gagal mengunggah gambar ke S3 storage.',
+      },
+      502
+    );
+  }
+});
+
+app.get('/products/image', async (c) => {
+  const key = c.req.query('key');
+  if (!key || !key.startsWith(`${PRODUCT_IMAGE_PREFIX}/`)) {
+    return c.json({ success: false, error: 'Key gambar tidak valid' }, 400);
+  }
+  if (!isS3Configured()) {
+    return c.json({ success: false, error: 'S3 storage belum dikonfigurasi' }, 503);
+  }
+
+  try {
+    const obj = await getProductImageObject(key);
+    if (!obj.Body) {
+      return c.json({ success: false, error: 'Gambar tidak ditemukan' }, 404);
+    }
+    const bytes = await obj.Body.transformToByteArray();
+    return new Response(Buffer.from(bytes), {
+      status: 200,
+      headers: {
+        'Content-Type': obj.ContentType || 'image/jpeg',
+        'Cache-Control': 'public, max-age=86400',
+      },
+    });
+  } catch {
+    return c.json({ success: false, error: 'Gambar tidak ditemukan di S3' }, 404);
+  }
 });
 
 // 3. Multi-Outlet Stock Monitoring & Alerts

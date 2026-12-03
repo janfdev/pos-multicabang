@@ -54,6 +54,32 @@ export function buildOpenApiSpec(serverUrl: string) {
           responses: { '200': { description: 'Daftar produk beserta stok outlet' } },
         },
       },
+      '/api/products/upload-image': {
+        post: {
+          tags: ['Outlets & Products'],
+          summary: 'Upload foto produk ke S3-compatible storage (s3.dahono.com)',
+          requestBody: {
+            required: true,
+            content: {
+              'multipart/form-data': {
+                schema: {
+                  type: 'object',
+                  required: ['file'],
+                  properties: {
+                    file: { type: 'string', format: 'binary' },
+                    productId: { type: 'string', example: 'p-1' },
+                  },
+                },
+              },
+            },
+          },
+          responses: {
+            '200': { description: 'Gambar berhasil diunggah ke S3' },
+            '400': { description: 'Format/ukuran file tidak valid' },
+            '503': { description: 'Kredensial S3 belum dikonfigurasi' },
+          },
+        },
+      },
       '/api/inventory/monitoring': {
         get: {
           tags: ['Inventory & Opname'],

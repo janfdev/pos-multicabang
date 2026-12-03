@@ -14,11 +14,13 @@ import {
   Send,
   Package,
   ClipboardCheck,
+  ImagePlus,
 } from 'lucide-react';
 import { outletStore, OutletId, OUTLET_CONFIG } from '@/lib/outletStore';
 import { authStore } from '@/lib/authStore';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { StockOpnameModal } from '@/components/inventory/StockOpnameModal';
+import { ProductImageUploadModal } from '@/components/inventory/ProductImageUploadModal';
 
 export const Route = createFileRoute('/inventory')({
   component: InventoryPage,
@@ -31,6 +33,12 @@ function InventoryPage() {
   const [search, setSearch] = useState('');
   const [onlyLowStock, setOnlyLowStock] = useState(false);
   const [isOpnameModalOpen, setIsOpnameModalOpen] = useState(false);
+  const [uploadTargetProduct, setUploadTargetProduct] = useState<{
+    id: string;
+    sku: string;
+    name: string;
+    image?: string;
+  } | null>(null);
   const [activeOutlet, setActiveOutlet] = useState<OutletId>(outletStore.getOutlet());
   const currentUser = authStore.getUser();
 
@@ -276,12 +284,35 @@ function InventoryPage() {
                       className="hover:bg-zinc-50/60 dark:hover:bg-zinc-800/40 transition-colors"
                     >
                       <td className="p-3.5 px-4">
-                        <span className="font-mono text-[10px] text-zinc-400 dark:text-zinc-500 block">
-                          {row.product.sku}
-                        </span>
-                        <strong className="font-semibold text-zinc-900 dark:text-zinc-100 text-xs block">
-                          {row.product.name}
-                        </strong>
+                        <div className="flex items-center gap-2.5">
+                          <button
+                            type="button"
+                            onClick={() => setUploadTargetProduct(row.product)}
+                            title="Upload / Ganti Foto Produk (S3)"
+                            className="relative group size-9 rounded-lg border border-zinc-200 dark:border-zinc-700 overflow-hidden shrink-0 bg-zinc-100 dark:bg-zinc-800 cursor-pointer"
+                          >
+                            {row.product.image ? (
+                              <img
+                                src={row.product.image}
+                                alt={row.product.name}
+                                className="h-full w-full object-cover"
+                              />
+                            ) : (
+                              <Package className="size-4 text-zinc-400 m-auto" />
+                            )}
+                            <span className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                              <ImagePlus className="size-3.5" />
+                            </span>
+                          </button>
+                          <div>
+                            <span className="font-mono text-[10px] text-zinc-400 dark:text-zinc-500 block">
+                              {row.product.sku}
+                            </span>
+                            <strong className="font-semibold text-zinc-900 dark:text-zinc-100 text-xs block">
+                              {row.product.name}
+                            </strong>
+                          </div>
+                        </div>
                       </td>
                       <td className="p-3.5 text-zinc-500 dark:text-zinc-400 font-medium">
                         <span className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-[10px] text-zinc-600 dark:text-zinc-400 font-medium">
@@ -478,6 +509,22 @@ function InventoryPage() {
             .then((res) => res.json())
             .then((d) => setData(d))
             .catch(() => {});
+        }}
+      />
+
+      {/* S3 Product Image Upload Modal */}
+      <ProductImageUploadModal
+        isOpen={Boolean(uploadTargetProduct)}
+        product={uploadTargetProduct}
+        onClose={() => setUploadTargetProduct(null)}
+        onUploaded={(productId, newUrl) => {
+          setData((prev) =>
+            prev.map((row) =>
+              row.product.id === productId
+                ? { ...row, product: { ...row.product, image: newUrl } }
+                : row
+            )
+          );
         }}
       />
     </DashboardLayout>
