@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { AppSelect } from "@/components/ui/app-select";
 import { useState, useEffect, useCallback } from "react";
 import {
   Users,
@@ -13,7 +14,7 @@ import {
   RefreshCw,
   AlertTriangle,
   X,
-} from "lucide-react";
+} from '@/components/icons';
 import { DashboardLayout } from "@/components/layout/dashboard-layout";
 import { authStore } from "@/lib/authStore";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -512,29 +513,12 @@ function SettingsPage() {
               </label>
               <label className="block space-y-1">
                 <span className="font-semibold text-foreground">Peran RBAC</span>
-                <select
-                  value={newRole}
-                  onChange={(e) => setNewRole(e.target.value as AdminUser["role"])}
-                  className="w-full rounded-xl border border-border bg-card px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <option value="OWNER">Pemilik / Admin (OWNER)</option>
-                  <option value="WAREHOUSE">Gudang Toko 1 (WAREHOUSE)</option>
-                  <option value="CASHIER">Kasir POS (CASHIER)</option>
-                  <option value="BRANCH_STAFF">Petugas Toko 2 (BRANCH_STAFF)</option>
-                  <option value="CUSTOMER">Pelanggan Online (CUSTOMER)</option>
-                </select>
+                <AppSelect value={newRole} ariaLabel="Peran RBAC" onValueChange={(v) => setNewRole(v as AdminUser["role"])} options={[{value:"OWNER",label:"Pemilik / Admin (OWNER)"},{value:"WAREHOUSE",label:"Gudang Toko 1 (WAREHOUSE)"},{value:"CASHIER",label:"Kasir POS (CASHIER)"},{value:"BRANCH_STAFF",label:"Petugas Toko 2 (BRANCH_STAFF)"},{value:"CUSTOMER",label:"Pelanggan Online (CUSTOMER)"}]} className="w-full rounded-xl" />
               </label>
               {newRole === "CASHIER" && (
                 <label className="block space-y-1">
                   <span className="font-semibold text-foreground">Gerai Penempatan Kasir</span>
-                  <select
-                    value={newOutletId}
-                    onChange={(e) => setNewOutletId(e.target.value)}
-                    className="w-full rounded-xl border border-border bg-card px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <option value="toko-1">Toko 1 (Pusat &amp; Gudang)</option>
-                    <option value="toko-2">Toko 2 (Cabang Satelit)</option>
-                  </select>
+                  <AppSelect value={newOutletId} ariaLabel="Gerai penempatan kasir" onValueChange={setNewOutletId} options={[{value:"toko-1",label:"Toko 1 (Pusat & Gudang)"},{value:"toko-2",label:"Toko 2 (Cabang Satelit)"}]} className="w-full rounded-xl" />
                 </label>
               )}
               <label className="block space-y-1">
