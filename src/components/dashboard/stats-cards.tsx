@@ -19,7 +19,10 @@ const fadeUp: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: "easeOut" } },
 };
 
-export function StatsCards({ stats }: { stats: StatItem[] }) {
+import { StatCardsSkeleton } from "@/components/ui/loading-skeletons";
+
+export function StatsCards({ stats, loading = false }: { stats: StatItem[]; loading?: boolean }) {
+  if (loading) return <StatCardsSkeleton count={stats.length || 4} />;
   return (
     <motion.div
       variants={stagger}
@@ -50,8 +53,8 @@ export function StatsCards({ stats }: { stats: StatItem[] }) {
               <span
                 className={`inline-flex items-center gap-0.5 rounded-full border px-2 py-0.5 text-xs font-bold whitespace-nowrap ${
                   isNegative
-                    ? "border-red-200 bg-red-50 text-red-700 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-400"
-                    : "border-green-200 bg-green-50 text-green-700 dark:border-green-900/50 dark:bg-green-950/40 dark:text-green-400"
+                    ? "border-destructive/40 bg-destructive/10 text-destructive dark:border-destructive/40 dark:bg-destructive/10 dark:text-destructive"
+                    : "border-border bg-muted text-foreground dark:border-border dark:bg-foreground dark:text-muted-foreground"
                 }`}
               >
                 {isNegative ? <ArrowDownRight size={11} /> : <ArrowUpRight size={11} />}
