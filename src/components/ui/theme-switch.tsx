@@ -36,7 +36,7 @@ export function ThemeSwitch({ compact = false, className }: ThemeSwitchProps) {
         title="Mode Terang"
         className={cn(
           "flex size-4 items-center justify-center rounded-sm transition-colors cursor-pointer",
-          isDark ? "text-muted-foreground hover:text-foreground" : "text-amber-500",
+          isDark ? "text-muted-foreground hover:text-foreground" : "text-muted-foreground",
         )}
       >
         <Sun className="size-3.5" />
@@ -56,7 +56,7 @@ export function ThemeSwitch({ compact = false, className }: ThemeSwitchProps) {
         title="Mode Gelap"
         className={cn(
           "flex size-4 items-center justify-center rounded-sm transition-colors cursor-pointer",
-          isDark ? "text-blue-400" : "text-muted-foreground hover:text-foreground",
+          isDark ? "text-muted-foreground" : "text-muted-foreground hover:text-foreground",
         )}
       >
         <Moon className="size-3.5" />
