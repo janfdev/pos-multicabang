@@ -409,7 +409,7 @@ export function PublicShopPage() {
                   <span className="sm:hidden">Sembako</span>
                   <span className="hidden sm:inline">Pasar Sembako Online</span>
                 </h1>
-                <span className="hidden sm:inline-block px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider shrink-0">
+                <span className="hidden sm:inline-block px-1.5 py-0.5 rounded-md bg-primary text-foreground dark:text-muted-foreground text-xs font-bold uppercase tracking-wider shrink-0">
                   Official Store
                 </span>
               </div>
@@ -425,7 +425,7 @@ export function PublicShopPage() {
               <button
                 type="button"
                 onClick={triggerInstall}
-                className="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer motion-safe:animate-pulse"
+                className="px-3 py-1.5 rounded-xl bg-primary hover:bg-foreground text-primary-foreground text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer motion-safe:animate-pulse"
                 title="Pasang Aplikasi POS Sembako di Perangkat Anda"
               >
                 <Download className="size-3.5" />
@@ -455,7 +455,7 @@ export function PublicShopPage() {
             >
               <ShoppingBag className="size-4" aria-hidden="true" />
               {totalCartCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 bg-emerald-600 text-white text-xs font-mono font-bold size-4.5 rounded-full flex items-center justify-center shadow-xs">
+                <span className="absolute -top-1.5 -right-1.5 bg-primary text-primary-foreground text-xs font-mono font-bold size-4.5 rounded-full flex items-center justify-center shadow-xs">
                   {totalCartCount}
                 </span>
               )}
@@ -545,7 +545,7 @@ export function PublicShopPage() {
               onClick={() => setSelectedStoreFilter('toko-1')}
               className={`min-h-10 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 selectedStoreFilter === 'toko-1'
-                  ? 'bg-emerald-600 text-white shadow-2xs'
+                  ? 'bg-primary text-primary-foreground shadow-2xs'
                   : 'bg-card text-muted-foreground border border-border hover:bg-muted'
               }`}
             >
@@ -557,7 +557,7 @@ export function PublicShopPage() {
               onClick={() => setSelectedStoreFilter('toko-2')}
               className={`min-h-10 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 selectedStoreFilter === 'toko-2'
-                  ? 'bg-blue-600 text-white shadow-2xs'
+                  ? 'bg-primary text-primary-foreground shadow-2xs'
                   : 'bg-card text-muted-foreground border border-border hover:bg-muted'
               }`}
             >
@@ -605,7 +605,7 @@ export function PublicShopPage() {
 
         {/* Product Grid */}
         {loadError && (
-          <div className="mb-3 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-3 text-xs text-amber-800 dark:text-amber-300">
+          <div className="mb-3 p-3 rounded-xl bg-primary border border-border flex items-center justify-between gap-3 text-xs text-foreground dark:text-muted-foreground">
             <span>{loadError}</span>
             <button
               type="button"
@@ -677,9 +677,9 @@ export function PublicShopPage() {
                       {/* Store Origin Badge Top Right */}
                       <div className="absolute top-2.5 right-2.5 flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-card/95 text-foreground backdrop-blur-md shadow-2xs border border-border">
                         {p.outletId === 'toko-1' ? (
-                          <Building2 className="size-3 text-emerald-600 dark:text-emerald-400" />
+                          <Building2 className="size-3 text-foreground dark:text-muted-foreground" />
                         ) : (
-                          <Store className="size-3 text-blue-600 dark:text-blue-400" />
+                          <Store className="size-3 text-foreground dark:text-muted-foreground" />
                         )}
                         <span>{p.outletId === 'toko-1' ? 'Toko 1 (Pusat)' : 'Toko 2 (Cabang)'}</span>
                       </div>
@@ -687,7 +687,7 @@ export function PublicShopPage() {
 
                     {/* Store Name & Location Line */}
                     <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
-                      <BadgeCheck className="size-3.5 text-emerald-500 shrink-0" />
+                      <BadgeCheck className="size-3.5 text-muted-foreground shrink-0" />
                       <span className="truncate">{p.outletName}</span>
                       <span>&bull;</span>
                       <span className="text-muted-foreground shrink-0">{p.outletLocation}</span>
@@ -698,7 +698,7 @@ export function PublicShopPage() {
                       <Link
                         to="/product/$productId"
                         params={{ productId: p.id }}
-                        className="font-extrabold text-sm text-foreground leading-snug line-clamp-2 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors block"
+                        className="font-extrabold text-sm text-foreground leading-snug line-clamp-2 hover:text-foreground dark:hover:text-muted-foreground transition-colors block"
                       >
                         {p.name}
                       </Link>
@@ -709,8 +709,8 @@ export function PublicShopPage() {
 
                     {/* Ratings & Sold Count & Stock Pill */}
                     <div className="flex items-center gap-2 text-xs">
-                      <div className="flex items-center gap-1 text-amber-500 font-bold">
-                        <Star className="size-3.5 fill-amber-400 text-amber-400" />
+                      <div className="flex items-center gap-1 text-muted-foreground font-bold">
+                        <Star className="size-3.5 fill-foreground text-muted-foreground" />
                         <span>{p.rating.toFixed(1)}</span>
                       </div>
                       <span className="text-muted-foreground">&bull;</span>
@@ -721,10 +721,10 @@ export function PublicShopPage() {
                       <span
                         className={`text-xs font-bold px-1.5 py-0.2 rounded-md ${
                           !isAvailable
-                            ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400'
+                            ? 'bg-destructive text-destructive dark:text-destructive'
                             : isLowStock
-                            ? 'bg-amber-500/10 text-amber-700 dark:text-amber-400'
-                            : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                            ? 'bg-primary text-foreground dark:text-muted-foreground'
+                            : 'bg-primary text-foreground dark:text-muted-foreground'
                         }`}
                       >
                         {!isAvailable ? 'Habis' : `Stok: ${p.stock} ${p.unit}`}
@@ -805,7 +805,7 @@ export function PublicShopPage() {
           <div className="max-w-xl mx-auto bg-primary/95 backdrop-blur-md text-primary-foreground p-3.5 rounded-2xl shadow-xl flex items-center justify-between gap-4 pointer-events-auto border border-primary-foreground/15">
             <div className="flex items-center gap-3 min-w-0">
               <div className="size-9 rounded-xl bg-card/10 dark:bg-black/10 flex items-center justify-center shrink-0">
-                <ShoppingBag className="size-4.5 text-emerald-400 dark:text-emerald-600" />
+                <ShoppingBag className="size-4.5 text-muted-foreground dark:text-foreground" />
               </div>
               <div className="min-w-0">
                 <span className="text-xs text-primary-foreground/80 font-medium block">
@@ -820,7 +820,7 @@ export function PublicShopPage() {
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-extrabold flex items-center gap-1.5 shadow-md transition-colors cursor-pointer shrink-0"
+              className="px-4 py-2 bg-primary hover:bg-foreground text-primary-foreground rounded-xl text-xs font-extrabold flex items-center gap-1.5 shadow-md transition-colors cursor-pointer shrink-0"
             >
               <span>Lihat &amp; Checkout</span>
               <ArrowRight className="size-3.5" />
@@ -869,8 +869,8 @@ export function PublicShopPage() {
               {/* Drawer Content */}
               <div className="flex-1 overflow-y-auto p-4 space-y-4 text-xs">
                 {checkoutError && (
-                  <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-2xl text-rose-700 dark:text-rose-400 font-semibold flex items-center gap-2 text-xs">
-                    <AlertCircle className="size-4 text-rose-600 shrink-0" />
+                  <div className="p-3 bg-destructive border border-destructive/40 rounded-2xl text-destructive dark:text-destructive font-semibold flex items-center gap-2 text-xs">
+                    <AlertCircle className="size-4 text-destructive shrink-0" />
                     <span>{checkoutError}</span>
                   </div>
                 )}
@@ -884,7 +884,7 @@ export function PublicShopPage() {
                     <button
                       type="button"
                       onClick={() => cartStore.clearCart()}
-                      className="text-xs text-red-500 hover:underline cursor-pointer"
+                      className="text-xs text-destructive hover:underline cursor-pointer"
                     >
                       Kosongkan Keranjang
                     </button>
@@ -912,9 +912,9 @@ export function PublicShopPage() {
                           </h4>
                           <div className="flex items-center gap-1 text-xs text-muted-foreground mt-0.5">
                             {item.outletId === 'toko-1' ? (
-                              <Building2 className="size-3 text-emerald-600" />
+                              <Building2 className="size-3 text-foreground" />
                             ) : (
-                              <Store className="size-3 text-blue-600" />
+                              <Store className="size-3 text-foreground" />
                             )}
                             <span>{item.outletName}</span>
                           </div>
@@ -952,7 +952,7 @@ export function PublicShopPage() {
                           type="button"
                           aria-label={`Hapus ${item.name} dari keranjang`}
                           onClick={() => cartStore.removeItem(item.productId)}
-                          className="size-10 rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          className="size-10 rounded-lg text-destructive dark:text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           <Trash2 className="size-3.5" aria-hidden="true" />
                         </button>
@@ -963,14 +963,14 @@ export function PublicShopPage() {
 
                 {/* Checkout Form */}
                 {!currentUser ? (
-                  <div className="rounded-2xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/30 p-4 space-y-2.5 text-xs">
+                  <div className="rounded-2xl border border-border dark:border-border bg-muted dark:bg-foreground p-4 space-y-2.5 text-xs">
                     <div className="flex items-start gap-2">
-                      <Lock className="size-4 text-amber-600 shrink-0 mt-0.5" />
+                      <Lock className="size-4 text-foreground shrink-0 mt-0.5" />
                       <div>
-                        <strong className="font-bold text-amber-900 dark:text-amber-200 block">
+                        <strong className="font-bold text-foreground dark:text-muted-foreground block">
                           Wajib Login Pelanggan untuk Checkout
                         </strong>
-                        <p className="text-xs text-amber-800 dark:text-amber-300 mt-0.5">
+                        <p className="text-xs text-foreground dark:text-muted-foreground mt-0.5">
                           Sesuai prosedur toko, tamu perlu masuk atau daftar akun pelanggan agar riwayat &amp; jarak pengiriman tersimpan aman.
                         </p>
                       </div>
@@ -991,7 +991,7 @@ export function PublicShopPage() {
                       <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
                         Metode Pemenuhan:
                       </label>
-                      <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                      <span className="text-xs font-medium text-foreground dark:text-muted-foreground">
                         Maksimal Radius 5 km
                       </span>
                     </div>
@@ -1033,8 +1033,8 @@ export function PublicShopPage() {
 
                     {/* Delivery Rule Alert Banner */}
                     {fulfillmentType === 'DELIVERY' && isDeliveryUnderMin && (
-                      <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs flex items-start gap-2">
-                        <AlertCircle className="size-4 shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
+                      <div className="p-2.5 rounded-xl bg-primary border border-border text-foreground dark:text-muted-foreground text-xs flex items-start gap-2">
+                        <AlertCircle className="size-4 shrink-0 text-foreground dark:text-muted-foreground mt-0.5" />
                         <div>
                           <strong className="font-bold">Min. Belanja Delivery Rp 30.000:</strong>
                           <p className="mt-0.5 text-xs">
@@ -1094,7 +1094,7 @@ export function PublicShopPage() {
                       {deliveryQuote?.roadDistanceKm != null && (
                         <div className="rounded-xl border border-border bg-muted px-3 py-2 text-xs flex items-center justify-between">
                           <span>Gerai Terdekat: <strong>{deliveryQuote.nearestOutletName}</strong></span>
-                          <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">
+                          <span className="font-mono font-bold text-foreground dark:text-muted-foreground">
                             {deliveryQuote.roadDistanceKm} km
                           </span>
                         </div>
@@ -1138,7 +1138,7 @@ export function PublicShopPage() {
                         onClick={() => setPaymentMethod('QRIS')}
                         className={`p-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
                           paymentMethod === 'QRIS'
-                            ? 'border-emerald-600 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+                            ? 'border-border bg-primary text-foreground dark:text-muted-foreground'
                             : 'border-border text-muted-foreground'
                         }`}
                       >
@@ -1151,7 +1151,7 @@ export function PublicShopPage() {
                         onClick={() => setPaymentMethod('TRANSFER')}
                         className={`p-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
                           paymentMethod === 'TRANSFER'
-                            ? 'border-emerald-600 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+                            ? 'border-border bg-primary text-foreground dark:text-muted-foreground'
                             : 'border-border text-muted-foreground'
                         }`}
                       >
@@ -1164,7 +1164,7 @@ export function PublicShopPage() {
                         onClick={() => setPaymentMethod('CASH')}
                         className={`p-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
                           paymentMethod === 'CASH'
-                            ? 'border-emerald-600 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+                            ? 'border-border bg-primary text-foreground dark:text-muted-foreground'
                             : 'border-border text-muted-foreground'
                         }`}
                       >
@@ -1204,7 +1204,7 @@ export function PublicShopPage() {
                     <span>Ongkos Kirim Kurir</span>
                     {fulfillmentType === 'DELIVERY' ? (
                       deliveryFee === 0 ? (
-                        <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                        <span className="font-mono font-bold text-foreground dark:text-muted-foreground">
                           GRATIS (Promo &ge; 50rb)
                         </span>
                       ) : (
@@ -1213,7 +1213,7 @@ export function PublicShopPage() {
                         </span>
                       )
                     ) : (
-                      <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                      <span className="font-mono font-bold text-foreground dark:text-muted-foreground">
                         GRATIS (Ambil Sendiri)
                       </span>
                     )}
