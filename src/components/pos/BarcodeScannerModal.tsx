@@ -92,7 +92,7 @@ export function BarcodeScannerModal({
             type="button"
             onClick={onClose}
             aria-label="Tutup pemindai barcode"
-            className="p-1.5 text-muted-foreground hover:text-foreground dark:text-muted-foreground rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+            className="p-1.5 text-muted-foreground hover:text-foreground dark:text-muted-foreground rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
           >
             <X className="size-4" aria-hidden="true" />
           </button>
@@ -118,15 +118,15 @@ export function BarcodeScannerModal({
           )}
 
           {/* Reticle Overlay */}
-          <div className="absolute inset-x-8 inset-y-8 border-2 border-dashed border-emerald-400/80 rounded-2xl pointer-events-none flex items-center justify-center">
-            <div className="w-full h-0.5 bg-red-500 shadow-[0_0_8px_#ef4444] animate-bounce" />
+          <div className="absolute inset-x-8 inset-y-8 border-2 border-dashed border-border rounded-2xl pointer-events-none flex items-center justify-center">
+            <div className="w-full h-0.5 bg-destructive shadow-[0_0_8px_#ef4444] animate-bounce" />
           </div>
         </div>
 
         {/* Manual Barcode Input Fallback */}
         <div className="p-4 space-y-3">
           {errorMsg && (
-            <p className="text-xs font-semibold text-red-500 bg-red-50 dark:bg-red-950/40 p-2 rounded-lg border border-red-200 dark:border-red-900">
+            <p className="text-xs font-semibold text-destructive bg-destructive/10 dark:bg-destructive/10 p-2 rounded-lg border border-destructive/40 dark:border-destructive/40">
               {errorMsg}
             </p>
           )}
@@ -144,7 +144,7 @@ export function BarcodeScannerModal({
                   if (e.key === 'Enter') handleProcessCode(manualCode);
                 }}
                 placeholder="Contoh: 89912345601 atau BRG-001"
-                className="flex-1 p-2.5 bg-muted border border-border rounded-xl text-xs font-mono font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus:border-emerald-600"
+                className="flex-1 p-2.5 bg-muted border border-border rounded-xl text-xs font-mono font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus:border-border"
               />
               <button
                 type="button"
