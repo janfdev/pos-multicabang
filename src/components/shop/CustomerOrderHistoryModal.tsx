@@ -54,23 +54,23 @@ interface CustomerOrderHistoryModalProps {
 const STATUS_META: Record<string, { label: string; badgeClass: string }> = {
   PENDING: {
     label: 'Menunggu Konfirmasi',
-    badgeClass: 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30',
+    badgeClass: 'bg-primary text-foreground dark:text-muted-foreground border-border',
   },
   PROCESSING: {
     label: 'Sedang Diproses',
-    badgeClass: 'bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/30',
+    badgeClass: 'bg-primary text-foreground dark:text-muted-foreground border-border',
   },
   READY: {
     label: 'Siap Diambil / Dikirim',
-    badgeClass: 'bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/30',
+    badgeClass: 'bg-primary text-foreground dark:text-muted-foreground border-border',
   },
   COMPLETED: {
     label: 'Selesai',
-    badgeClass: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30',
+    badgeClass: 'bg-primary text-foreground dark:text-muted-foreground border-border',
   },
   CANCELLED: {
     label: 'Dibatalkan',
-    badgeClass: 'bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-500/30',
+    badgeClass: 'bg-destructive text-destructive dark:text-destructive border-destructive/40',
   },
 };
 
@@ -291,19 +291,19 @@ export function CustomerOrderHistoryModal({
             <div className="flex-1 overflow-y-auto p-5 space-y-3">
               {/* Reorder Warnings / Feedback */}
               {reorderWarnings.length > 0 && (
-                <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 space-y-1">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-amber-800 dark:text-amber-300">
+                <div className="p-3 rounded-xl bg-muted dark:bg-foreground border border-border dark:border-border space-y-1">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-foreground dark:text-muted-foreground">
                     <AlertTriangle className="size-3.5 shrink-0" />
                     <span>Catatan Validasi Ulang Stok &amp; Harga:</span>
                   </div>
-                  <ul className="list-disc pl-5 text-xs text-amber-700 dark:text-amber-400 space-y-0.5">
+                  <ul className="list-disc pl-5 text-xs text-foreground dark:text-muted-foreground space-y-0.5">
                     {reorderWarnings.map((w, idx) => (
                       <li key={idx}>{w}</li>
                     ))}
                   </ul>
                   {reorderSuccessMsg && (
                     <div className="pt-2 flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
+                      <span className="text-xs font-semibold text-foreground dark:text-muted-foreground flex items-center gap-1">
                         <CheckCircle2 className="size-3.5" />
                         {reorderSuccessMsg}
                       </span>
@@ -337,13 +337,13 @@ export function CustomerOrderHistoryModal({
                   Memuat riwayat pesanan...
                 </div>
               ) : fetchError ? (
-                <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 text-center space-y-2.5">
-                  <AlertTriangle className="size-6 text-rose-500 mx-auto" />
-                  <p className="text-xs font-semibold text-rose-800 dark:text-rose-300">{fetchError}</p>
+                <div className="p-4 rounded-xl bg-destructive/10 dark:bg-destructive/10 border border-destructive/40 dark:border-destructive/40 text-center space-y-2.5">
+                  <AlertTriangle className="size-6 text-destructive mx-auto" />
+                  <p className="text-xs font-semibold text-destructive dark:text-destructive">{fetchError}</p>
                   <button
                     type="button"
                     onClick={() => fetchOrdersByPhone(phoneQuery)}
-                    className="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-xl bg-destructive hover:bg-destructive text-primary-foreground text-xs font-bold cursor-pointer"
                   >
                     Coba Lagi
                   </button>
@@ -426,7 +426,7 @@ export function CustomerOrderHistoryModal({
                           href={buildWhatsAppFollowUp(order)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 py-2 px-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+                          className="flex-1 py-2 px-3 rounded-xl border border-border bg-primary hover:bg-primary text-foreground dark:text-muted-foreground text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
                         >
                           <MessageCircle className="size-3.5" />
                           <span>Chat Ulang WA</span>
