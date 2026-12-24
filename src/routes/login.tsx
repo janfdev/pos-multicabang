@@ -173,10 +173,10 @@ function LoginPage() {
                       <div
                         className={`size-8 rounded-xl flex items-center justify-center shrink-0 ${
                           isOwner
-                            ? 'bg-primary text-foreground dark:text-muted-foreground'
+                            ? 'bg-muted text-foreground'
                             : isT1
-                            ? 'bg-primary text-foreground dark:text-muted-foreground'
-                            : 'bg-primary text-foreground dark:text-muted-foreground'
+                            ? 'bg-muted text-foreground'
+                            : 'bg-muted text-foreground'
                         }`}
                       >
                         {isOwner ? (
