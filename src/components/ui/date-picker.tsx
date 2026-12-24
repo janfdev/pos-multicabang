@@ -1,7 +1,7 @@
 import * as React from "react";
 import { format, isValid, parseISO } from "date-fns";
 import { id as idLocale } from "date-fns/locale";
-import { Calendar as CalendarIcon, X } from "lucide-react";
+import { Calendar as CalendarIcon, X } from '@/components/icons';
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
