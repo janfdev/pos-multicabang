@@ -75,6 +75,8 @@ function SettingsPage() {
   const [outlets, setOutlets] = useState<AdminOutlet[]>([]);
   const [categories, setCategories] = useState<Array<{id:string;name:string;slug:string}>>([]);
   const [newCategory, setNewCategory] = useState("");
+  const [editingCategory, setEditingCategory] = useState<{id:string;name:string}|null>(null);
+  const [deletingCategoryId, setDeletingCategoryId] = useState<string|null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -422,8 +424,23 @@ function SettingsPage() {
                 <li key={c.id} className="flex items-center justify-between py-2 text-xs">
                   <span className="font-semibold text-foreground">{c.name} <span className="text-muted-foreground font-mono">({c.slug})</span></span>
                   <span className="flex gap-2">
-                    <Button size="xs" variant="outline" className="cursor-pointer" onClick={() => { const n = window.prompt("Nama kategori baru", c.name); if (n?.trim()) handleCategory("PUT", c.id, n.trim()); }}>Ubah</Button>
-                    <Button size="xs" variant="outline" className="cursor-pointer" onClick={() => { if (window.confirm(`Hapus kategori ${c.name}?`)) handleCategory("DELETE", c.id); }}>Hapus</Button>
+                    {editingCategory?.id === c.id ? (
+                      <>
+                        <input value={editingCategory.name} onChange={(e) => setEditingCategory({ id: c.id, name: e.target.value })} aria-label="Nama kategori" className="rounded-lg border border-border bg-transparent px-2 py-1 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+                        <Button size="xs" className="cursor-pointer" onClick={() => { if (editingCategory.name.trim()) { handleCategory("PUT", c.id, editingCategory.name.trim()); setEditingCategory(null); } }}>Simpan</Button>
+                        <Button size="xs" variant="outline" className="cursor-pointer" onClick={() => setEditingCategory(null)}>Batal</Button>
+                      </>
+                    ) : deletingCategoryId === c.id ? (
+                      <>
+                        <Button size="xs" variant="destructive" className="cursor-pointer" onClick={() => { handleCategory("DELETE", c.id); setDeletingCategoryId(null); }}>Ya, Hapus</Button>
+                        <Button size="xs" variant="outline" className="cursor-pointer" onClick={() => setDeletingCategoryId(null)}>Batal</Button>
+                      </>
+                    ) : (
+                      <>
+                        <Button size="xs" variant="outline" className="cursor-pointer" onClick={() => setEditingCategory({ id: c.id, name: c.name })}>Ubah</Button>
+                        <Button size="xs" variant="outline" className="cursor-pointer" onClick={() => setDeletingCategoryId(c.id)}>Hapus</Button>
+                      </>
+                    )}
                   </span>
                 </li>
               ))}
