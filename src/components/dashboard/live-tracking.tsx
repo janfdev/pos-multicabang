@@ -207,7 +207,7 @@ function CustomizePopover({
                   : "border-border bg-card border-border bg-card"
               }`}
             >
-              {checked && <Check size={11} strokeWidth={3} className="text-white dark:text-foreground" />}
+              {checked && <Check size={11} strokeWidth={3} className="text-primary-foreground" />}
             </span>
           </button>
         );
@@ -708,7 +708,7 @@ export default function LiveTrackingModule({
                     )}%20konfirmasi%20pengiriman%20${activeShipmentDetail.trackingNo}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="h-8.5 rounded-lg border border-border bg-muted px-3 text-xs font-semibold text-foreground hover:bg-muted dark:bg-foreground dark:text-muted-foreground dark:border-border inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="h-8.5 rounded-lg border border-border bg-muted px-3 text-xs font-semibold text-foreground hover:bg-muted dark:bg-muted dark:text-muted-foreground dark:border-border inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <MessageCircle size={14} />
                     <span>WhatsApp Driver</span>
