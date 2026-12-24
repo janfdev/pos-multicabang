@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { Building2, Store, Layers, RefreshCw, AlertTriangle } from "lucide-react";
+import { Building2, Store, Layers, RefreshCw, AlertTriangle } from '@/components/icons';
 import { StatsCards, StatItem } from "@/components/dashboard/stats-cards";
 import { BagTable, ColumnDef, TableRow } from "@/components/dashboard/bag-table";
 import { SalesTrendChart, SalesTrendPoint } from "@/components/dashboard/SalesTrendChart";
