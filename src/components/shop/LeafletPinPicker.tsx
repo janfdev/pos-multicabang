@@ -152,14 +152,14 @@ export function LeafletPinPicker({ latitude, longitude, onChange }: LeafletPinPi
           type="button"
           onClick={handleUseGps}
           disabled={locating}
-          className="inline-flex items-center gap-1 rounded-lg border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 px-2.5 py-1.5 text-xs font-semibold cursor-pointer disabled:opacity-50"
+          className="inline-flex items-center gap-1 rounded-lg border border-border dark:border-border bg-muted dark:bg-foreground text-foreground dark:text-muted-foreground px-2.5 py-1.5 text-xs font-semibold cursor-pointer disabled:opacity-50"
         >
           {locating ? <Loader2 className="size-3 animate-spin" /> : <Navigation className="size-3" />}
           GPS Saya
         </button>
       </div>
 
-      {geoError && <p className="text-xs text-rose-600 dark:text-rose-400">{geoError}</p>}
+      {geoError && <p className="text-xs text-destructive dark:text-destructive">{geoError}</p>}
 
       <div
         ref={mapContainerRef}
@@ -168,7 +168,7 @@ export function LeafletPinPicker({ latitude, longitude, onChange }: LeafletPinPi
 
       <div className="flex items-center justify-between text-xs text-muted-foreground font-mono">
         <span className="inline-flex items-center gap-1">
-          <MapPin className="size-3 text-emerald-600" />
+          <MapPin className="size-3 text-foreground" />
           Klik / geser pin pada peta Leaflet
         </span>
         <span>
