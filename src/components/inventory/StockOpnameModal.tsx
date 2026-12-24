@@ -146,7 +146,7 @@ export function StockOpnameModal({
           {/* Header */}
           <div className="flex items-center justify-between border-b border-border pb-3">
             <div className="flex items-center gap-2">
-              <div className="size-9 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+              <div className="size-9 rounded-xl bg-primary text-foreground dark:text-muted-foreground flex items-center justify-center">
                 <ClipboardCheck className="size-5" />
               </div>
               <div>
@@ -162,7 +162,7 @@ export function StockOpnameModal({
               type="button"
               onClick={onClose}
               aria-label="Tutup dialog stock opname"
-              className="size-7 rounded-lg hover:bg-muted flex items-center justify-center text-muted-foreground cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+              className="size-7 rounded-lg hover:bg-muted flex items-center justify-center text-muted-foreground cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
             >
               <X className="size-4" aria-hidden="true" />
             </button>
@@ -197,14 +197,14 @@ export function StockOpnameModal({
           </div>
 
           {error && (
-            <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-xl text-rose-700 dark:text-rose-400 text-xs flex items-center gap-2">
+            <div className="p-3 bg-destructive border border-destructive/40 rounded-xl text-destructive dark:text-destructive text-xs flex items-center gap-2">
               <AlertCircle className="size-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
           {successMessage && (
-            <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-emerald-700 dark:text-emerald-400 text-xs flex items-center gap-2">
+            <div className="p-3 bg-primary border border-border rounded-xl text-foreground dark:text-muted-foreground text-xs flex items-center gap-2">
               <CheckCircle2 className="size-4 shrink-0" />
               <span>{successMessage}</span>
             </div>
@@ -223,7 +223,7 @@ export function StockOpnameModal({
                     onClick={() => setSelectedOutlet('toko-1')}
                     className={`p-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                       selectedOutlet === 'toko-1'
-                        ? 'border-blue-600 bg-blue-500/10 text-blue-700 dark:text-blue-400 font-bold'
+                        ? 'border-border bg-primary text-foreground dark:text-muted-foreground font-bold'
                         : 'border-border text-muted-foreground'
                     }`}
                   >
@@ -236,7 +236,7 @@ export function StockOpnameModal({
                     onClick={() => setSelectedOutlet('toko-2')}
                     className={`p-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                       selectedOutlet === 'toko-2'
-                        ? 'border-emerald-600 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-bold'
+                        ? 'border-border bg-primary text-foreground dark:text-muted-foreground font-bold'
                         : 'border-border text-muted-foreground'
                     }`}
                   >
@@ -275,9 +275,9 @@ export function StockOpnameModal({
                   <span
                     className={`font-mono font-black text-base ${
                       difference < 0
-                        ? 'text-rose-600 dark:text-rose-400'
+                        ? 'text-destructive dark:text-destructive'
                         : difference > 0
-                        ? 'text-emerald-600 dark:text-emerald-400'
+                        ? 'text-foreground dark:text-muted-foreground'
                         : 'text-muted-foreground'
                     }`}
                   >
@@ -298,7 +298,7 @@ export function StockOpnameModal({
                   placeholder={`Contoh: ${systemStock}`}
                   value={actualStock}
                   onChange={(e) => setActualStock(e.target.value)}
-                  className="w-full bg-card border border-border rounded-xl px-3 py-2 text-xs font-mono font-bold text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus:border-amber-500"
+                  className="w-full bg-card border border-border rounded-xl px-3 py-2 text-xs font-mono font-bold text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus:border-border"
                 />
               </div>
 
@@ -360,8 +360,8 @@ export function StockOpnameModal({
                       <span
                         className={`font-mono font-bold text-xs ${
                           log.difference < 0
-                            ? 'text-rose-600 dark:text-rose-400'
-                            : 'text-emerald-600 dark:text-emerald-400'
+                            ? 'text-destructive dark:text-destructive'
+                            : 'text-foreground dark:text-muted-foreground'
                         }`}
                       >
                         {log.difference >= 0 ? `+${log.difference}` : log.difference}
