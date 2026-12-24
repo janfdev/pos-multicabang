@@ -48,18 +48,18 @@ function StatusBadge({ status }: { status: string }) {
   const isRed = ["OUT OF STOCK", "CANCELLED", "RETURN"].includes(s);
 
   const colorClass = isGreen
-    ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20"
+    ? "bg-primary text-foreground dark:text-muted-foreground border-border"
     : isAmber
-      ? "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20"
+      ? "bg-primary text-foreground dark:text-muted-foreground border-border"
       : isRed
-        ? "bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/20"
+        ? "bg-destructive text-destructive dark:text-destructive border-destructive/40"
         : "bg-muted text-foreground bg-card text-foreground border-border";
 
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold border ${colorClass}`}>
       <span
         className={`size-1.5 rounded-full ${
-          isGreen ? "bg-emerald-500" : isAmber ? "bg-amber-500 animate-pulse" : isRed ? "bg-red-500" : "bg-gray-400"
+          isGreen ? "bg-primary" : isAmber ? "bg-primary animate-pulse" : isRed ? "bg-destructive" : "bg-gray-400"
         }`}
       />
       {status}
@@ -200,7 +200,7 @@ export function BagTable({
               }}
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
-              className="w-full rounded-xl bg-muted py-1.5 pl-8 pr-8 text-base sm:text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+              className="w-full rounded-xl bg-muted py-1.5 pl-8 pr-8 text-base sm:text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
             />
             {search && (
               <button
@@ -485,7 +485,7 @@ export function BagTable({
             <button
               type="button"
               onClick={() => setSelected(new Set())}
-              className="flex items-center gap-1 text-xs font-medium text-red-500 hover:text-red-600 dark:text-red-400 cursor-pointer"
+              className="flex items-center gap-1 text-xs font-medium text-destructive hover:text-destructive dark:text-destructive cursor-pointer"
             >
               <Trash2 size={12} />
               Delete
