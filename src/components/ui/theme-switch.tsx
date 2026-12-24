@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Sun, Moon } from "lucide-react";
+import { Sun, Moon } from '@/components/icons';
 import { Switch } from "@/components/ui/switch";
 import { themeStore } from "@/lib/themeStore";
 import { cn } from "@/lib/utils";
