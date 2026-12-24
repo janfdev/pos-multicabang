@@ -40,6 +40,7 @@ function LoginPage() {
   const handleApplyAutoFill = (acc: DemoAccount) => {
     setEmail(acc.email);
     setPassword(acc.password);
+    setPassword(acc.password);
     setSelectedDemo(acc.label);
     setError(null);
   };
