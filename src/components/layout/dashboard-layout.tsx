@@ -24,7 +24,7 @@ function ToastStack({ toasts }: { toasts: Toast[] }) {
             transition={{ duration: 0.2 }}
             className="flex items-center gap-2 rounded-lg bg-primary px-3.5 py-2.5 text-xs font-semibold text-primary-foreground shadow-xl border border-border"
           >
-            <CheckCircle2 size={14} className="text-emerald-400" />
+            <CheckCircle2 size={14} className="text-muted-foreground" />
             {t.message}
           </motion.div>
         ))}
