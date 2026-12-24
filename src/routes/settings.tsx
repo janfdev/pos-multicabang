@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppSelect } from "@/components/ui/app-select";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useState, useEffect, useCallback } from "react";
 import {
   Users,
@@ -424,24 +425,9 @@ function SettingsPage() {
                 <li key={c.id} className="flex items-center justify-between py-2 text-xs">
                   <span className="font-semibold text-foreground">{c.name} <span className="text-muted-foreground font-mono">({c.slug})</span></span>
                   <span className="flex gap-2">
-                    {editingCategory?.id === c.id ? (
-                      <>
-                        <input value={editingCategory.name} onChange={(e) => setEditingCategory({ id: c.id, name: e.target.value })} aria-label="Nama kategori" className="rounded-lg border border-border bg-transparent px-2 py-1 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
-                        <Button size="xs" className="cursor-pointer" onClick={() => { if (editingCategory.name.trim()) { handleCategory("PUT", c.id, editingCategory.name.trim()); setEditingCategory(null); } }}>Simpan</Button>
-                        <Button size="xs" variant="outline" className="cursor-pointer" onClick={() => setEditingCategory(null)}>Batal</Button>
-                      </>
-                    ) : deletingCategoryId === c.id ? (
-                      <>
-                        <Button size="xs" variant="destructive" className="cursor-pointer" onClick={() => { handleCategory("DELETE", c.id); setDeletingCategoryId(null); }}>Ya, Hapus</Button>
-                        <Button size="xs" variant="outline" className="cursor-pointer" onClick={() => setDeletingCategoryId(null)}>Batal</Button>
-                      </>
-                    ) : (
-                      <>
-                        <Button size="xs" variant="outline" className="cursor-pointer" onClick={() => setEditingCategory({ id: c.id, name: c.name })}>Ubah</Button>
-                        <Button size="xs" variant="outline" className="cursor-pointer" onClick={() => setDeletingCategoryId(c.id)}>Hapus</Button>
-                      </>
-                    )}
-                  </span>
+                      <Button size="xs" variant="outline" className="cursor-pointer" onClick={() => setEditingCategory({ id: c.id, name: c.name })}>Ubah</Button>
+                      <Button size="xs" variant="outline" className="cursor-pointer" onClick={() => setDeletingCategoryId(c.id)}>Hapus</Button>
+                    </span>
                 </li>
               ))}
             </ul>
@@ -483,6 +469,36 @@ function SettingsPage() {
           </div>
         )}
       </div>
+
+
+      {/* Dialog Ubah Kategori (shadcn) */}
+      <Dialog open={editingCategory !== null} onOpenChange={(open) => { if (!open) setEditingCategory(null); }}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Ubah Kategori</DialogTitle>
+            <DialogDescription>Ganti nama kategori produk.</DialogDescription>
+          </DialogHeader>
+          <input value={editingCategory?.name ?? ""} onChange={(e) => editingCategory && setEditingCategory({ ...editingCategory, name: e.target.value })} aria-label="Nama kategori" className="w-full rounded-xl border border-border bg-transparent px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+          <DialogFooter>
+            <Button variant="outline" className="cursor-pointer" onClick={() => setEditingCategory(null)}>Batal</Button>
+            <Button className="cursor-pointer" onClick={() => { if (editingCategory?.name.trim()) { handleCategory("PUT", editingCategory.id, editingCategory.name.trim()); setEditingCategory(null); } }}>Simpan</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Dialog Hapus Kategori (shadcn) */}
+      <Dialog open={deletingCategoryId !== null} onOpenChange={(open) => { if (!open) setDeletingCategoryId(null); }}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Hapus Kategori?</DialogTitle>
+            <DialogDescription>Kategori akan dihapus dari daftar master. Produk yang sudah memakai kategori ini tidak ikut terhapus.</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" className="cursor-pointer" onClick={() => setDeletingCategoryId(null)}>Batal</Button>
+            <Button variant="destructive" className="cursor-pointer" onClick={() => { if (deletingCategoryId) { handleCategory("DELETE", deletingCategoryId); setDeletingCategoryId(null); } }}>Ya, Hapus</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* Create User Modal */}
       {showCreateUser && (
