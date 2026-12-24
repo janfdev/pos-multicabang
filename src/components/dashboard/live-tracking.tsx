@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useRef, useEffect } from "react";
+import { AppSelect } from "@/components/ui/app-select";
 import { motion, AnimatePresence } from "motion/react";
 import {
   Truck,
@@ -21,7 +22,7 @@ import {
   X,
   Check,
   ArrowRight,
-} from "lucide-react";
+} from '@/components/icons';
 import { UserProfile } from "@/lib/authStore";
 import { StatsCards, StatItem } from "@/components/dashboard/stats-cards";
 import { BagTable, ColumnDef, TableRow } from "@/components/dashboard/bag-table";
@@ -481,15 +482,7 @@ export default function LiveTrackingModule({
 
           {/* Filter Dropdown */}
           <div className="relative">
-            <select
-              value={filterType}
-              onChange={(e) => setFilterType(e.target.value as any)}
-              className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-muted cursor-pointer"
-            >
-              <option value="ALL">Semua Jenis Rute</option>
-              <option value="TRANSFER">Mutasi Pasokan Antar-Cabang</option>
-              <option value="DELIVERY">Delivery Belanja Online</option>
-            </select>
+            <AppSelect value={filterType} ariaLabel="Filter jenis rute" onValueChange={(v) => setFilterType(v as any)} options={[{value:"ALL",label:"Semua Jenis Rute"},{value:"TRANSFER",label:"Mutasi Pasokan Antar-Cabang"},{value:"DELIVERY",label:"Delivery Belanja Online"}]} className="rounded-lg text-xs font-semibold" />
           </div>
 
           {/* Show Statistics Toggle */}
@@ -970,18 +963,7 @@ export default function LiveTrackingModule({
                     <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                       Pilih Armada &amp; Pengemudi
                     </label>
-                    <select
-                      value={newDriver}
-                      onChange={(e) => setNewDriver(e.target.value)}
-                      className="mt-1.5 h-9 w-full rounded-lg border border-border bg-card px-3 text-xs font-semibold text-foreground shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      <option value="Bpk. Ahmad Subarjo (Pickup Carry)">
-                        Bpk. Ahmad Subarjo — Pickup Carry (Plat E 4821 YZ)
-                      </option>
-                      <option value="Bpk. Dedi Supriyadi (Motor Toko)">
-                        Bpk. Dedi Supriyadi — Motor Kurir Cepat (Plat E 3190 XY)
-                      </option>
-                    </select>
+                    <AppSelect value={newDriver} ariaLabel="Pilih armada dan pengemudi" onValueChange={setNewDriver} options={[{value:"Bpk. Ahmad Subarjo (Pickup Carry)",label:"Bpk. Ahmad Subarjo — Pickup Carry (Plat E 4821 YZ)"},{value:"Bpk. Dedi Supriyadi (Motor Toko)",label:"Bpk. Dedi Supriyadi — Motor Kurir Cepat (Plat E 3190 XY)"}]} className="mt-1.5 h-9 w-full rounded-lg text-xs font-semibold" />
                   </div>
 
                   <div>
