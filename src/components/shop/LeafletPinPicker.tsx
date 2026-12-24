@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { MapPin, Navigation, Search, Loader2 } from 'lucide-react';
+import { MapPin, Navigation, Search, Loader2 } from '@/components/icons';
 
 interface LeafletPinPickerProps {
   latitude: number | null;
