@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import QRCode from 'qrcode';
-import { QrCode, X, CheckCircle2, ShieldCheck, RefreshCw, AlertCircle, Clock, Lock } from 'lucide-react';
+import { QrCode, X, CheckCircle2, ShieldCheck, RefreshCw, AlertCircle, Clock, Lock } from '@/components/icons';
 import { playBeep } from '@/lib/audio';
 
 interface MidtransQrisModalProps {
