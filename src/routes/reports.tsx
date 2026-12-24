@@ -222,10 +222,10 @@ function ReportsPage() {
     }
     if (!data) {
       return [
-        { label: "Total Omzet Penjualan", value: "Memuat...", delta: "0%" },
-        { label: "Beban Pokok Penjualan (HPP)", value: "Memuat...", delta: "0%" },
-        { label: "Laba Kotor (Gross Profit)", value: "Memuat...", delta: "0%" },
-        { label: "Rata-rata Margin Laba", value: "Memuat...", delta: "0%" },
+        { label: "Total Omzet Penjualan", value: "-", delta: "0%" },
+        { label: "Beban Pokok Penjualan (HPP)", value: "-", delta: "0%" },
+        { label: "Laba Kotor (Gross Profit)", value: "-", delta: "0%" },
+        { label: "Rata-rata Margin Laba", value: "-", delta: "0%" },
       ];
     }
     return [
@@ -380,7 +380,7 @@ function ReportsPage() {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <Badge variant="secondary" className="rounded-full text-xs font-bold font-mono bg-blue-500/10 text-blue-700 dark:text-blue-300 border-0">
+                      <Badge variant="secondary" className="rounded-full text-xs font-bold font-mono bg-primary text-foreground dark:text-muted-foreground border-0">
                         {log.action}
                       </Badge>
                       <span className="font-bold text-foreground">
@@ -401,8 +401,8 @@ function ReportsPage() {
                         <span className="text-muted-foreground block mb-0.5">Nilai Lama</span>
                         {JSON.stringify(log.oldValue ?? "-")}
                       </div>
-                      <div className="rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 p-2 overflow-x-auto text-foreground">
-                        <span className="text-emerald-700 dark:text-emerald-400 block mb-0.5">Nilai Baru</span>
+                      <div className="rounded-lg bg-muted dark:bg-foreground p-2 overflow-x-auto text-foreground">
+                        <span className="text-foreground dark:text-muted-foreground block mb-0.5">Nilai Baru</span>
                         {JSON.stringify(log.newValue ?? "-")}
                       </div>
                     </div>
@@ -415,7 +415,7 @@ function ReportsPage() {
       ) : (
         <>
           {/* KPI Cards */}
-          <StatsCards stats={stats} />
+          <StatsCards stats={stats} loading={loading} />
 
           {/* Multi-Axis Filters: Outlet, Tanggal, Metode Pembayaran & CSV Export */}
           <div className="px-6 pt-5 space-y-3">
@@ -440,7 +440,7 @@ function ReportsPage() {
                       onClick={() => setOutletFilter("toko-1")}
                       className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                         outletFilter === "toko-1"
-                          ? "bg-blue-600 text-white dark:bg-blue-500 dark:text-white shadow-2xs"
+                          ? "bg-primary text-primary-foreground dark:bg-primary dark:text-primary-foreground shadow-2xs"
                           : "text-muted-foreground hover:bg-muted dark:text-muted-foreground hover:bg-muted"
                       }`}
                     >
@@ -452,7 +452,7 @@ function ReportsPage() {
                       onClick={() => setOutletFilter("toko-2")}
                       className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                         outletFilter === "toko-2"
-                          ? "bg-emerald-700 text-white dark:bg-emerald-600 dark:text-white shadow-2xs"
+                          ? "bg-primary text-primary-foreground dark:bg-primary dark:text-primary-foreground shadow-2xs"
                           : "text-muted-foreground hover:bg-muted dark:text-muted-foreground hover:bg-muted"
                       }`}
                     >
@@ -463,9 +463,9 @@ function ReportsPage() {
                 ) : (
                   <span className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-muted px-3.5 py-1.5 text-xs font-bold text-foreground">
                     {lockedOutlet === "toko-1" ? (
-                      <Building2 size={13} className="text-blue-600" />
+                      <Building2 size={13} className="text-foreground" />
                     ) : (
-                      <Store size={13} className="text-emerald-600" />
+                      <Store size={13} className="text-foreground" />
                     )}
                     <span>
                       Laporan Khusus: {lockedOutlet === "toko-1" ? "Toko 1 (Pusat & Gudang)" : "Toko 2 (Cabang Satelit)"}
@@ -537,7 +537,7 @@ function ReportsPage() {
                     onClick={() => setPaymentMethod(m.id)}
                     className={`rounded-xl px-3 py-1 text-xs font-semibold cursor-pointer transition-colors ${
                       paymentMethod === m.id
-                        ? "bg-emerald-600 text-white"
+                        ? "bg-primary text-primary-foreground"
                         : "bg-card border border-border text-muted-foreground"
                     }`}
                   >
@@ -570,7 +570,7 @@ function ReportsPage() {
                       <span className="inline-flex items-center gap-1 text-xs text-muted-foreground font-semibold">
                         <QrCode size={11} /> QRIS
                       </span>
-                      <div className="font-mono font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                      <div className="font-mono font-bold text-foreground dark:text-muted-foreground tabular-nums">
                         Rp {data.paymentBreakdown.qrisRevenue.toLocaleString("id-ID")}
                       </div>
                       <span className="text-xs text-muted-foreground">{data.paymentBreakdown.qrisCount} trx</span>
@@ -579,7 +579,7 @@ function ReportsPage() {
                       <span className="inline-flex items-center gap-1 text-xs text-muted-foreground font-semibold">
                         <ShoppingBag size={11} /> Online WA
                       </span>
-                      <div className="font-mono font-bold text-blue-700 dark:text-blue-400 tabular-nums">
+                      <div className="font-mono font-bold text-foreground dark:text-muted-foreground tabular-nums">
                         Rp {data.paymentBreakdown.onlineRevenue.toLocaleString("id-ID")}
                       </div>
                       <span className="text-xs text-muted-foreground">{data.paymentBreakdown.onlineCount} order</span>
@@ -591,7 +591,7 @@ function ReportsPage() {
               {data.topProducts && data.topProducts.length > 0 && (
                 <div className="lg:col-span-7 rounded-2xl border border-border bg-card p-4 space-y-2.5">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-foreground">
-                    <TrendingUp size={14} className="text-emerald-600" />
+                    <TrendingUp size={14} className="text-foreground" />
                     <span>Produk Terlaris (Top 5 Volume Terjual)</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
@@ -603,7 +603,7 @@ function ReportsPage() {
                         <div className="font-bold text-foreground truncate" title={tp.name}>
                           #{idx + 1} {tp.name}
                         </div>
-                        <div className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                        <div className="font-mono text-xs font-bold text-foreground dark:text-muted-foreground tabular-nums">
                           {tp.qty} terjual
                         </div>
                         <div className="font-mono text-xs text-muted-foreground tabular-nums">
