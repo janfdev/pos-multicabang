@@ -94,7 +94,7 @@ export function ShiftModal({
         {/* Header */}
         <div className="p-4 border-b border-border flex items-center justify-between bg-muted">
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
+            <span className="p-2 rounded-xl bg-primary text-foreground dark:text-muted-foreground">
               <Wallet className="size-4" />
             </span>
             <div>
@@ -120,7 +120,7 @@ export function ShiftModal({
           {step === 'CLOSED_SUMMARY' && closedSession ? (
             <div className="space-y-4">
               <div className="text-center space-y-1">
-                <div className="size-12 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+                <div className="size-12 rounded-full bg-primary text-foreground dark:text-muted-foreground flex items-center justify-center mx-auto">
                   <CheckCircle2 className="size-6" />
                 </div>
                 <h4 className="font-extrabold text-base text-foreground">
@@ -170,7 +170,7 @@ export function ShiftModal({
                     <span>Total Fisik di Laci:</span>
                     <span>Rp {(closedSession.actualCashInDrawer ?? 0).toLocaleString('id-ID')}</span>
                   </div>
-                  <div className="flex justify-between font-bold text-emerald-600 dark:text-emerald-400">
+                  <div className="flex justify-between font-bold text-foreground dark:text-muted-foreground">
                     <span>Selisih Kas:</span>
                     <span>Rp {(closedSession.cashDiscrepancy ?? 0).toLocaleString('id-ID')}</span>
                   </div>
@@ -201,8 +201,8 @@ export function ShiftModal({
           ) : !activeShift ? (
             /* Formulir Buka Shift */
             <div className="space-y-4">
-              <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-800 dark:text-amber-300 flex items-start gap-2.5">
-                <AlertCircle className="size-4 shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
+              <div className="p-3.5 rounded-2xl bg-primary border border-border text-xs text-foreground dark:text-muted-foreground flex items-start gap-2.5">
+                <AlertCircle className="size-4 shrink-0 text-foreground dark:text-muted-foreground mt-0.5" />
                 <p>
                   Belum ada shift kasir yang aktif untuk cabang ini. Masukkan kas modal awal laci untuk memulai transaksi.
                 </p>
@@ -231,7 +231,7 @@ export function ShiftModal({
                     value={initialCash || ''}
                     onChange={(e) => setInitialCash(Number(e.target.value))}
                     placeholder="200000"
-                    className="w-full pl-9 pr-3 py-2.5 bg-muted border border-border rounded-xl text-xs font-mono font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus:border-blue-600"
+                    className="w-full pl-9 pr-3 py-2.5 bg-muted border border-border rounded-xl text-xs font-mono font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus:border-border"
                   />
                 </div>
                 <div className="flex gap-1.5 pt-1">
@@ -286,19 +286,19 @@ export function ShiftModal({
                   </div>
                   <div className="p-2 bg-card rounded-xl border border-border">
                     <p className="text-muted-foreground">Penjualan Tunai</p>
-                    <p className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                    <p className="font-mono font-bold text-foreground dark:text-muted-foreground">
                       Rp {activeShift.cashSales.toLocaleString('id-ID')}
                     </p>
                   </div>
                   <div className="p-2 bg-card rounded-xl border border-border">
                     <p className="text-muted-foreground">Penjualan QRIS</p>
-                    <p className="font-mono font-bold text-blue-600 dark:text-blue-400">
+                    <p className="font-mono font-bold text-foreground dark:text-muted-foreground">
                       Rp {activeShift.qrisSales.toLocaleString('id-ID')}
                     </p>
                   </div>
                 </div>
 
-                <div className="p-2.5 bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-900/40 rounded-xl flex justify-between items-center text-xs font-bold text-blue-900 dark:text-blue-300">
+                <div className="p-2.5 bg-muted dark:bg-foreground border border-border dark:border-border rounded-xl flex justify-between items-center text-xs font-bold text-foreground dark:text-muted-foreground">
                   <span>Kas Fisik Seharusnya:</span>
                   <span className="font-mono text-sm">Rp {expectedCash.toLocaleString('id-ID')}</span>
                 </div>
@@ -309,12 +309,12 @@ export function ShiftModal({
                 <label className="text-xs font-bold text-foreground flex justify-between">
                   <span>Uang Fisik Dihitung di Laci</span>
                   {discrepancy !== 0 && (
-                    <span className={discrepancy > 0 ? 'text-blue-600 font-bold' : 'text-red-500 font-bold'}>
+                    <span className={discrepancy > 0 ? 'text-foreground font-bold' : 'text-destructive font-bold'}>
                       {discrepancy > 0 ? `+ Lebih Rp ${discrepancy.toLocaleString('id-ID')}` : `- Kurang Rp ${Math.abs(discrepancy).toLocaleString('id-ID')}`}
                     </span>
                   )}
                   {discrepancy === 0 && (
-                    <span className="text-emerald-600 font-bold inline-flex items-center gap-1">
+                    <span className="text-foreground font-bold inline-flex items-center gap-1">
                       <CheckCircle2 size={13} className="shrink-0" />
                       Seimbang (Balance)
                     </span>
@@ -326,7 +326,7 @@ export function ShiftModal({
                     type="number"
                     value={actualCash || ''}
                     onChange={(e) => setActualCash(Number(e.target.value))}
-                    className="w-full pl-9 pr-3 py-2.5 bg-muted border border-border rounded-xl text-xs font-mono font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus:border-blue-600"
+                    className="w-full pl-9 pr-3 py-2.5 bg-muted border border-border rounded-xl text-xs font-mono font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus:border-border"
                   />
                 </div>
               </div>
@@ -347,7 +347,7 @@ export function ShiftModal({
               <button
                 type="button"
                 onClick={handleCloseShift}
-                className="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs shadow-xs cursor-pointer active:scale-98"
+                className="w-full py-3 rounded-xl bg-destructive hover:bg-destructive text-primary-foreground font-extrabold text-xs shadow-xs cursor-pointer active:scale-98"
               >
                 Tutup Shift &amp; Hitung Kas Laci
               </button>
