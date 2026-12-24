@@ -274,7 +274,7 @@ export function ProductDetailPage() {
                 <h1 className="font-extrabold text-sm leading-tight text-foreground tracking-tight truncate">
                   Pasar Sembako Online
                 </h1>
-                <span className="px-1.5 py-0.5 rounded-md bg-primary text-foreground dark:text-muted-foreground text-xs font-bold uppercase tracking-wider shrink-0">
+                <span className="px-1.5 py-0.5 rounded-md bg-muted text-foreground text-xs font-bold uppercase tracking-wider shrink-0">
                   Official Store
                 </span>
               </div>
@@ -408,7 +408,7 @@ export function ProductDetailPage() {
               {/* Store Identity */}
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <div className="flex items-center gap-2">
-                  <div className="size-8 rounded-xl bg-primary text-foreground dark:text-muted-foreground flex items-center justify-center shrink-0">
+                  <div className="size-8 rounded-xl bg-muted text-foreground flex items-center justify-center shrink-0">
                     <BadgeCheck className="size-5" />
                   </div>
                   <div>
@@ -416,7 +416,7 @@ export function ProductDetailPage() {
                       <span className="font-extrabold text-xs text-foreground">
                         {product.outletName}
                       </span>
-                      <span className="px-1.5 py-0.2 rounded-md bg-primary text-foreground dark:text-muted-foreground text-xs font-bold">
+                      <span className="px-1.5 py-0.2 rounded-md bg-muted text-foreground text-xs font-bold">
                         Official Store
                       </span>
                     </div>
@@ -475,7 +475,7 @@ export function ProductDetailPage() {
                     className={`font-mono text-xs font-bold px-2 py-0.5 rounded-lg ${
                       isOutOfStock
                         ? 'bg-destructive text-destructive'
-                        : 'bg-primary text-foreground dark:text-muted-foreground'
+                        : 'bg-muted text-foreground'
                     }`}
                   >
                     {isOutOfStock ? 'Stok Habis' : `Tersedia: ${activeStock} ${product.unit}`}
@@ -497,7 +497,7 @@ export function ProductDetailPage() {
                     }}
                     className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                       selectedOutletFulfillment === 'toko-1'
-                        ? 'border-border bg-muted dark:bg-foreground shadow-2xs'
+                        ? 'border-border bg-muted dark:bg-muted shadow-2xs'
                         : 'border-border hover:bg-muted'
                     }`}
                   >
@@ -521,7 +521,7 @@ export function ProductDetailPage() {
                     }}
                     className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                       selectedOutletFulfillment === 'toko-2'
-                        ? 'border-border bg-muted dark:bg-foreground shadow-2xs'
+                        ? 'border-border bg-muted dark:bg-muted shadow-2xs'
                         : 'border-border hover:bg-muted'
                     }`}
                   >
@@ -601,7 +601,7 @@ export function ProductDetailPage() {
                 </div>
 
                 {addedToast && (
-                  <div className="p-2.5 bg-primary border border-border rounded-xl text-foreground dark:text-muted-foreground text-xs font-semibold flex items-center gap-2 animate-in fade-in slide-in-from-top-1">
+                  <div className="p-2.5 bg-primary border border-border rounded-xl text-primary-foreground dark:text-muted-foreground text-xs font-semibold flex items-center gap-2 animate-in fade-in slide-in-from-top-1">
                     <CheckCircle2 className="size-4 shrink-0" />
                     <span>{buyQty} {product.unit} berhasil ditambahkan ke keranjang belanja!</span>
                   </div>
@@ -921,7 +921,7 @@ export function ProductDetailPage() {
                         onClick={() => setPaymentMethod('QRIS')}
                         className={`p-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
                           paymentMethod === 'QRIS'
-                            ? 'border-border bg-primary text-foreground dark:text-muted-foreground'
+                            ? 'border-border bg-muted text-foreground'
                             : 'border-border text-muted-foreground'
                         }`}
                       >
@@ -934,7 +934,7 @@ export function ProductDetailPage() {
                         onClick={() => setPaymentMethod('TRANSFER')}
                         className={`p-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
                           paymentMethod === 'TRANSFER'
-                            ? 'border-border bg-primary text-foreground dark:text-muted-foreground'
+                            ? 'border-border bg-muted text-foreground'
                             : 'border-border text-muted-foreground'
                         }`}
                       >
@@ -947,7 +947,7 @@ export function ProductDetailPage() {
                         onClick={() => setPaymentMethod('CASH')}
                         className={`p-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
                           paymentMethod === 'CASH'
-                            ? 'border-border bg-primary text-foreground dark:text-muted-foreground'
+                            ? 'border-border bg-muted text-foreground'
                             : 'border-border text-muted-foreground'
                         }`}
                       >
@@ -1013,7 +1013,7 @@ export function ProductDetailPage() {
               exit={{ opacity: 0, scale: 0.94 }}
               className="bg-card rounded-3xl max-w-md w-full p-6 shadow-2xl border border-border space-y-4 text-center"
             >
-              <div className="size-14 rounded-full bg-primary text-foreground dark:text-muted-foreground flex items-center justify-center mx-auto">
+              <div className="size-14 rounded-full bg-muted text-foreground flex items-center justify-center mx-auto">
                 <CheckCircle2 className="size-8" />
               </div>
 
