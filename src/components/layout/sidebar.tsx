@@ -50,8 +50,8 @@ export function getSidebarConfig(user: UserProfile | null) {
       roleTitle: user.roleLabel,
       accent: "blue" as const,
       accentStripe: "from-muted via-muted to-transparent",
-      badgeColor: "bg-primary text-foreground dark:text-muted-foreground border border-border",
-      storeBadgeColor: "bg-primary text-foreground dark:text-muted-foreground border border-border",
+      badgeColor: "bg-muted text-foreground border border-border",
+      storeBadgeColor: "bg-muted text-foreground border border-border",
       dashboardSectionLabel: "Operasional Toko 1",
       dashboardMenu: [
         { label: "Dashboard Toko 1", path: "/dashboard", search: { outlet: "toko-1" }, icon: Building2 },
@@ -80,8 +80,8 @@ export function getSidebarConfig(user: UserProfile | null) {
       roleTitle: user.roleLabel,
       accent: "emerald" as const,
       accentStripe: "from-muted via-muted to-transparent",
-      badgeColor: "bg-primary text-foreground dark:text-muted-foreground border border-border",
-      storeBadgeColor: "bg-primary text-foreground dark:text-muted-foreground border border-border",
+      badgeColor: "bg-muted text-foreground border border-border",
+      storeBadgeColor: "bg-muted text-foreground border border-border",
       dashboardSectionLabel: "Operasional Toko 2",
       dashboardMenu: [
         { label: "Dashboard Toko 2", path: "/dashboard", search: { outlet: "toko-2" }, icon: Store },
@@ -109,8 +109,8 @@ export function getSidebarConfig(user: UserProfile | null) {
     roleTitle: user?.roleLabel || "Pemilik / Super Admin",
     accent: "purple" as const,
     accentStripe: "from-muted via-muted to-transparent",
-    badgeColor: "bg-primary text-foreground dark:text-muted-foreground border border-border",
-    storeBadgeColor: "bg-primary text-foreground dark:text-muted-foreground border border-border",
+    badgeColor: "bg-muted text-foreground border border-border",
+    storeBadgeColor: "bg-muted text-foreground border border-border",
     dashboardSectionLabel: "Dashboard per Cabang",
     dashboardMenu: [
       { label: "Dashboard HQ (Semua)", path: "/dashboard", search: { outlet: "hq" }, icon: LayoutGrid },
@@ -143,36 +143,36 @@ function getNavStyles(accent: "blue" | "emerald" | "purple") {
   if (accent === "blue") {
     return {
       activeClass:
-        "bg-muted text-foreground dark:bg-foreground dark:text-muted-foreground border border-border dark:border-border font-bold shadow-2xs",
+        "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border border-border dark:border-border font-bold shadow-2xs",
       activeIcon: "text-foreground dark:text-muted-foreground",
       activeBar: "bg-primary dark:bg-primary",
       hoverClass:
-        "text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground dark:hover:bg-foreground dark:hover:text-muted-foreground",
+        "text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground dark:hover:bg-muted dark:hover:text-muted-foreground",
       hoverIcon: "text-muted-foreground group-hover:text-foreground dark:text-muted-foreground dark:group-hover:text-muted-foreground",
-      badgeColor: "bg-primary text-foreground dark:text-muted-foreground border border-border",
+      badgeColor: "bg-muted text-foreground border border-border",
     };
   }
   if (accent === "emerald") {
     return {
       activeClass:
-        "bg-muted text-foreground dark:bg-foreground dark:text-muted-foreground border border-border dark:border-border font-bold shadow-2xs",
+        "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border border-border dark:border-border font-bold shadow-2xs",
       activeIcon: "text-foreground dark:text-muted-foreground",
       activeBar: "bg-primary dark:bg-primary",
       hoverClass:
-        "text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground dark:hover:bg-foreground dark:hover:text-muted-foreground",
+        "text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground dark:hover:bg-muted dark:hover:text-muted-foreground",
       hoverIcon: "text-muted-foreground group-hover:text-foreground dark:text-muted-foreground dark:group-hover:text-muted-foreground",
-      badgeColor: "bg-primary text-foreground dark:text-muted-foreground border border-border",
+      badgeColor: "bg-muted text-foreground border border-border",
     };
   }
   return {
     activeClass:
-      "bg-muted text-foreground dark:bg-foreground dark:text-muted-foreground border border-border dark:border-border font-bold shadow-2xs",
+      "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border border-border dark:border-border font-bold shadow-2xs",
     activeIcon: "text-foreground dark:text-muted-foreground",
     activeBar: "bg-primary dark:bg-primary",
     hoverClass:
-      "text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground dark:hover:bg-foreground dark:hover:text-muted-foreground",
+      "text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground dark:hover:bg-muted dark:hover:text-muted-foreground",
     hoverIcon: "text-muted-foreground group-hover:text-foreground dark:text-muted-foreground dark:group-hover:text-muted-foreground",
-    badgeColor: "bg-primary text-foreground dark:text-muted-foreground border border-border",
+    badgeColor: "bg-muted text-foreground border border-border",
   };
 }
 
