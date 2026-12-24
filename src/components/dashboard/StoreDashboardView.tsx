@@ -68,16 +68,24 @@ export function StoreDashboardView({
   const loadAnalytics = async () => {
     setLoading(true);
     setError(null);
-    try {
-      const res = await fetch("/api/analytics/dashboard");
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
-      setData(json);
-    } catch {
-      setError("Gagal memuat data dashboard real-time dari server.");
-    } finally {
-      setLoading(false);
+    // Retry otomatis: muatan pertama sesudah login kadang gagal sesaat
+    // (sesi/cookie baru), jangan langsung tampilkan error ke pengguna.
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const res = await fetch("/api/analytics/dashboard");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        setData(json);
+        setLoading(false);
+        return;
+      } catch {
+        if (attempt < 2) {
+          await new Promise((r) => setTimeout(r, 600 * (attempt + 1)));
+        }
+      }
     }
+    setError("Gagal memuat data dashboard real-time dari server.");
+    setLoading(false);
   };
 
   useEffect(() => {
