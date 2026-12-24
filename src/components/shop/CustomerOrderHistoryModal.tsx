@@ -13,7 +13,7 @@ import {
   AlertTriangle,
   CheckCircle2,
   ClipboardList,
-} from 'lucide-react';
+} from '@/components/icons';
 import { cartStore } from '@/lib/cartStore';
 import { playBeep } from '@/lib/audio';
 
