@@ -15,7 +15,7 @@ import {
   AlertCircle,
   RefreshCw,
   Inbox,
-} from 'lucide-react';
+} from '@/components/icons';
 import { outletStore, OutletId } from '@/lib/outletStore';
 import { authStore } from '@/lib/authStore';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
