@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "motion/react";
-import { Bell, ShoppingBag, ArrowRight, UserCheck, Menu } from "lucide-react";
+import { Bell, ShoppingBag, ArrowRight, UserCheck, Menu } from '@/components/icons';
 import { UserProfile } from "@/lib/authStore";
 import { useOnlineOrderAlerts } from "@/lib/useOnlineOrderAlerts";
 import { getSidebarConfig } from "./sidebar";
