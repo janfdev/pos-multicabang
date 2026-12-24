@@ -17,6 +17,7 @@
     "hooks": "@/hooks"
   },
   "registries": {
-    "@bagui": "https://bagui.pro/r/{name}.json"
+    "@bagui": "https://bagui.pro/r/{name}.json",
+    "@hairline": "https://hairlineui.com/r/{name}.json"
   }
 }
