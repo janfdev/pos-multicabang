@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
+import { AppSelect } from "@/components/ui/app-select";
 import { useState, useEffect, useCallback, useRef } from 'react';
 import {
   Search,
@@ -19,7 +20,7 @@ import {
   Package,
   QrCode,
   Bell,
-} from 'lucide-react';
+} from '@/components/icons';
 import { outletStore, OutletId, OUTLET_CONFIG } from '@/lib/outletStore';
 import { authStore, UserProfile } from '@/lib/authStore';
 import { playBeep } from '@/lib/audio';
@@ -808,31 +809,7 @@ function PosPage() {
                           Rp {item.price.toLocaleString('id-ID')} &times; {item.qty} {item.unitName || ''}
                         </p>
                         {item.units && item.units.length > 0 && (
-                          <select
-                            value={item.unitName || ''}
-                            onChange={(e) => {
-                              const nextUnit = e.target.value;
-                              const unitDef = item.units?.find((u) => u.unitName === nextUnit);
-                              setCart((prev) =>
-                                prev.map((it) =>
-                                  it.productId === item.productId
-                                    ? {
-                                        ...it,
-                                        unitName: nextUnit,
-                                        price: unitDef ? unitDef.sellingPrice : it.price,
-                                      }
-                                    : it
-                                )
-                              );
-                            }}
-                            className="mt-1 rounded-md border border-border bg-card px-1.5 py-0.5 text-xs font-mono"
-                          >
-                            {item.units.map((u) => (
-                              <option key={u.unitName} value={u.unitName}>
-                                {u.unitName} (Rp {u.sellingPrice.toLocaleString('id-ID')})
-                              </option>
-                            ))}
-                          </select>
+                          <AppSelect value={item.unitName || ''} ariaLabel="Satuan" onValueChange={(nextUnit) => { const unitDef = item.units?.find((u) => u.unitName === nextUnit); setCart((prev) => prev.map((it) => it.productId === item.productId ? { ...it, unitName: nextUnit, price: unitDef ? unitDef.sellingPrice : it.price } : it)); }} options={(item.units || []).map((u) => ({ value: u.unitName, label: `${u.unitName} (Rp ${u.sellingPrice.toLocaleString('id-ID')})` }))} className="mt-1 h-7 rounded-md px-1.5 text-xs font-mono" />
                         )}
                       </div>
                     </div>
