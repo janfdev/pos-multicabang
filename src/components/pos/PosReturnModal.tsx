@@ -223,8 +223,8 @@ export function PosReturnModal({
                 <div
                   className={`p-3 rounded-xl border text-xs font-semibold flex items-center gap-2 ${
                     feedback.type === 'success'
-                      ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300'
-                      : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/60 text-rose-800 dark:text-rose-300'
+                      ? 'bg-muted dark:bg-foreground border-border dark:border-border text-foreground dark:text-muted-foreground'
+                      : 'bg-destructive/10 dark:bg-destructive/10 border-destructive/40 dark:border-destructive/40 text-destructive dark:text-destructive'
                   }`}
                 >
                   {feedback.type === 'success' ? (
@@ -252,7 +252,7 @@ export function PosReturnModal({
                       key={order.id}
                       className={`p-3.5 rounded-2xl border space-y-2.5 transition-all ${
                         isVoided
-                          ? 'bg-rose-50/40 dark:bg-rose-950/15 border-rose-200/70 dark:border-rose-900/50'
+                          ? 'bg-destructive/10 dark:bg-destructive/10 border-destructive/40 dark:border-destructive/40'
                           : 'bg-card border-border'
                       }`}
                     >
@@ -263,12 +263,12 @@ export function PosReturnModal({
                               {order.id}
                             </span>
                             {isVoided ? (
-                              <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30 inline-flex items-center gap-1">
+                              <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-destructive text-destructive dark:text-destructive border border-destructive/40 inline-flex items-center gap-1">
                                 <Ban className="size-2.5" />
                                 DIRETUR / VOID
                               </span>
                             ) : (
-                              <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
+                              <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-primary text-foreground dark:text-muted-foreground border border-border">
                                 SELESAI
                               </span>
                             )}
@@ -290,7 +290,7 @@ export function PosReturnModal({
                         <span
                           className={`font-mono text-sm font-extrabold ${
                             isVoided
-                              ? 'line-through text-rose-600 dark:text-rose-400'
+                              ? 'line-through text-destructive dark:text-destructive'
                               : 'text-foreground'
                           }`}
                         >
@@ -314,7 +314,7 @@ export function PosReturnModal({
 
                       {/* Void Audit Box */}
                       {isVoided ? (
-                        <div className="p-2.5 rounded-xl bg-rose-100/60 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-800/50 text-xs text-rose-800 dark:text-rose-300 space-y-0.5">
+                        <div className="p-2.5 rounded-xl bg-destructive/10 dark:bg-destructive/10 border border-destructive/40 dark:border-destructive/40 text-xs text-destructive dark:text-destructive space-y-0.5">
                           <div className="font-bold flex items-center gap-1.5">
                             <ShieldAlert className="size-3.5" />
                             <span>Jejak Audit Retur / Void</span>
@@ -331,8 +331,8 @@ export function PosReturnModal({
                           </p>
                         </div>
                       ) : isConfirming ? (
-                        <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 space-y-2.5">
-                          <div className="text-xs font-bold text-amber-900 dark:text-amber-300 flex items-center gap-1.5">
+                        <div className="p-3 rounded-xl bg-muted dark:bg-foreground border border-border dark:border-border space-y-2.5">
+                          <div className="text-xs font-bold text-foreground dark:text-muted-foreground flex items-center gap-1.5">
                             <AlertTriangle className="size-3.5" />
                             <span>Konfirmasi Void / Retur &amp; Pengembalian Stok</span>
                           </div>
@@ -374,7 +374,7 @@ export function PosReturnModal({
                               type="button"
                               disabled={submitting}
                               onClick={() => handleConfirmVoid(order.id)}
-                              className="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                              className="px-3.5 py-1.5 rounded-xl bg-destructive hover:bg-destructive text-primary-foreground text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                             >
                               <RotateCcw className="size-3.5" />
                               <span>
@@ -404,7 +404,7 @@ export function PosReturnModal({
                               setVoidReason('');
                               setFeedback(null);
                             }}
-                            className="flex-1 py-1.5 px-3 rounded-xl border border-rose-200 dark:border-rose-800/60 bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-950/50 text-rose-700 dark:text-rose-400 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                            className="flex-1 py-1.5 px-3 rounded-xl border border-destructive/40 dark:border-destructive/40 bg-destructive/10 dark:bg-destructive/10 hover:bg-destructive/10 dark:hover:bg-destructive/10 text-destructive dark:text-destructive text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                           >
                             <RotateCcw className="size-3.5" />
                             <span>Void / Retur Barang</span>
