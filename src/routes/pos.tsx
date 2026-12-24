@@ -459,7 +459,7 @@ function PosPage() {
           <div>
             <h1 className="font-extrabold text-base text-foreground tracking-tight flex items-center gap-2">
               <span>Terminal Kasir POS</span>
-              <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-primary text-foreground dark:text-muted-foreground border border-border">
                 Live POS
               </span>
             </h1>
@@ -476,7 +476,7 @@ function PosPage() {
             to="/online-orders"
             className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-all ${
               pendingOnlineCount > 0
-                ? 'bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-400 hover:bg-rose-500/20'
+                ? 'bg-destructive border-destructive/40 text-destructive dark:text-destructive hover:bg-destructive'
                 : 'bg-card border-border text-muted-foreground hover:bg-muted'
             }`}
             title="Lihat antrean pesanan online masuk di cabang ini"
@@ -484,7 +484,7 @@ function PosPage() {
             <Bell className={`size-3.5 ${pendingOnlineCount > 0 ? 'animate-bounce' : ''}`} />
             <span className="hidden md:inline">Pesanan Online</span>
             {pendingOnlineCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-xs font-mono font-bold">
+              <span className="px-1.5 py-0.2 rounded-full bg-destructive text-primary-foreground text-xs font-mono font-bold">
                 {pendingOnlineCount}
               </span>
             )}
@@ -507,13 +507,13 @@ function PosPage() {
             onClick={() => setIsShiftModalOpen(true)}
             className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer ${
               currentShift
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
+                ? 'bg-muted dark:bg-foreground border-border dark:border-border text-foreground dark:text-muted-foreground'
                 : 'bg-muted border-border text-foreground'
             }`}
           >
             <Wallet className="size-3.5" />
             <span>{currentShift ? `Shift Aktif (${currentShift.totalTransactions} Trx)` : 'Buka Shift Kasir'}</span>
-            <span className={`size-2 rounded-full ${currentShift ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`} />
+            <span className={`size-2 rounded-full ${currentShift ? 'bg-primary animate-pulse' : 'bg-primary'}`} />
           </button>
 
           <Link
@@ -530,14 +530,14 @@ function PosPage() {
       <div
         className={`border rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs transition-colors ${
           activeOutlet === 'toko-1'
-            ? 'bg-blue-500/10 border-blue-500/20'
-            : 'bg-emerald-500/10 border-emerald-500/20'
+            ? 'bg-primary border-border'
+            : 'bg-primary border-border'
         }`}
       >
         <div className="flex items-center gap-3">
           <div
-            className={`size-10 rounded-xl flex items-center justify-center font-bold text-white shrink-0 shadow-xs ${
-              activeOutlet === 'toko-1' ? 'bg-blue-600' : 'bg-emerald-600'
+            className={`size-10 rounded-xl flex items-center justify-center font-bold text-primary-foreground shrink-0 shadow-xs ${
+              activeOutlet === 'toko-1' ? 'bg-primary' : 'bg-primary'
             }`}
           >
             {activeOutlet === 'toko-1' ? <Building2 className="size-5" /> : <Store className="size-5" />}
@@ -550,8 +550,8 @@ function PosPage() {
               <span
                 className={`text-xs font-mono px-2 py-0.5 rounded-full font-bold ${
                   activeOutlet === 'toko-1'
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-emerald-600 text-white'
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-primary text-primary-foreground'
                 }`}
               >
                 {activeOutlet === 'toko-1' ? 'Stok Fisik Gudang Pusat' : 'Stok Fisik Rak Cabang'}
@@ -580,7 +580,7 @@ function PosPage() {
                 onClick={() => outletStore.setOutlet('toko-1')}
                 className={`px-3 py-1 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
                   activeOutlet === 'toko-1'
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-primary text-primary-foreground'
                     : 'bg-card text-muted-foreground border border-border'
                 }`}
               >
@@ -591,7 +591,7 @@ function PosPage() {
                 onClick={() => outletStore.setOutlet('toko-2')}
                 className={`px-3 py-1 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
                   activeOutlet === 'toko-2'
-                    ? 'bg-emerald-600 text-white'
+                    ? 'bg-primary text-primary-foreground'
                     : 'bg-card text-muted-foreground border border-border'
                 }`}
               >
@@ -607,8 +607,8 @@ function PosPage() {
       </div>
 
       {errorMessage && (
-        <div className="p-3 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/60 rounded-xl text-xs flex items-center gap-2 text-rose-800 dark:text-rose-300 font-bold">
-          <AlertCircle className="size-4 shrink-0 text-rose-600 dark:text-rose-400" />
+        <div className="p-3 bg-destructive/10 dark:bg-destructive/10 border border-destructive/40 dark:border-destructive/40 rounded-xl text-xs flex items-center gap-2 text-destructive dark:text-destructive font-bold">
+          <AlertCircle className="size-4 shrink-0 text-destructive dark:text-destructive" />
           <span>{errorMessage}</span>
         </div>
       )}
@@ -624,7 +624,7 @@ function PosPage() {
                 placeholder={`Cari stok barang di ${currentOutletInfo.shortName} (beras, minyak, kecap)...`}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full bg-card border border-border rounded-xl pl-10 pr-4 py-2.5 text-base sm:text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 font-medium shadow-2xs"
+                className="w-full bg-card border border-border rounded-xl pl-10 pr-4 py-2.5 text-base sm:text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border font-medium shadow-2xs"
               />
             </div>
 
@@ -706,10 +706,10 @@ function PosPage() {
                       <span
                         className={`font-mono font-bold px-1.5 py-0.5 rounded-md ${
                           isOutOfStock
-                            ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400'
+                            ? 'bg-destructive text-destructive dark:text-destructive'
                             : p.isLow
-                            ? 'bg-amber-500/10 text-amber-700 dark:text-amber-400 font-black'
-                            : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                            ? 'bg-primary text-foreground dark:text-muted-foreground font-black'
+                            : 'bg-primary text-foreground dark:text-muted-foreground'
                         }`}
                       >
                         {p.stock} {p.unit}
@@ -733,7 +733,7 @@ function PosPage() {
           <div className="p-4 bg-card border border-border rounded-2xl shadow-xs space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-border">
               <div className="flex items-center gap-2">
-                <ShoppingBag className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <ShoppingBag className="size-4 text-foreground dark:text-muted-foreground" />
                 <h3 className="font-bold text-xs text-foreground">
                   Keranjang Kasir ({cart.length} Item)
                 </h3>
@@ -742,7 +742,7 @@ function PosPage() {
                 <button
                   type="button"
                   onClick={openPullModal}
-                  className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-bold hover:bg-emerald-500/20 cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-primary text-foreground dark:text-muted-foreground border border-border text-xs font-bold hover:bg-primary cursor-pointer"
                 >
                   Tarik Pesanan #SMB
                 </button>
@@ -753,7 +753,7 @@ function PosPage() {
                       setCart([]);
                       setPulledOnlineOrder(null);
                     }}
-                    className="text-xs text-rose-600 dark:text-rose-400 hover:underline cursor-pointer flex items-center gap-1 font-semibold"
+                    className="text-xs text-destructive dark:text-destructive hover:underline cursor-pointer flex items-center gap-1 font-semibold"
                   >
                     <Trash2 className="size-3" />
                     <span>Reset</span>
@@ -763,14 +763,14 @@ function PosPage() {
             </div>
 
             {pulledOnlineOrder && (
-              <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-3 py-2 text-xs flex items-center justify-between">
+              <div className="rounded-xl bg-muted dark:bg-foreground border border-border dark:border-border px-3 py-2 text-xs flex items-center justify-between">
                 <span>
                   Terhubung ke <strong className="font-mono">{pulledOnlineOrder.orderNumber}</strong> ({pulledOnlineOrder.customerName})
                 </span>
                 <button
                   type="button"
                   onClick={() => setPulledOnlineOrder(null)}
-                  className="text-rose-600 font-semibold underline cursor-pointer"
+                  className="text-destructive font-semibold underline cursor-pointer"
                 >
                   Lepas
                 </button>
@@ -838,7 +838,7 @@ function PosPage() {
                         type="button"
                         aria-label={`Hapus ${item.name} dari keranjang`}
                         onClick={() => removeFromCart(item.productId)}
-                        className="size-10 rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center cursor-pointer ml-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="size-10 rounded-lg text-destructive dark:text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 flex items-center justify-center cursor-pointer ml-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <Trash2 className="size-3.5" aria-hidden="true" />
                       </button>
@@ -862,7 +862,7 @@ function PosPage() {
               )}
               <div className="flex justify-between font-extrabold text-sm text-foreground pt-1">
                 <span>Total Bayar:</span>
-                <span className="font-mono text-emerald-600 dark:text-emerald-400">
+                <span className="font-mono text-foreground dark:text-muted-foreground">
                   Rp {totalAmount.toLocaleString('id-ID')}
                 </span>
               </div>
@@ -891,7 +891,7 @@ function PosPage() {
                   onClick={() => setPosPaymentMethod('QRIS')}
                   className={`min-h-10 p-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                     posPaymentMethod === 'QRIS'
-                      ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
+                      ? 'bg-primary text-primary-foreground border-border shadow-2xs'
                       : 'bg-card text-foreground border-border'
                   }`}
                 >
@@ -935,21 +935,21 @@ function PosPage() {
                     value={cashReceived || ''}
                     onChange={(e) => setCashReceived(Number(e.target.value))}
                     placeholder={`Contoh: ${totalAmount}`}
-                    className="w-full bg-muted border border-border rounded-xl p-2.5 text-base sm:text-xs text-foreground font-mono font-bold tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                    className="w-full bg-muted border border-border rounded-xl p-2.5 text-base sm:text-xs text-foreground font-mono font-bold tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
                   />
                 </div>
 
                 {cashReceived > 0 && (
                   <div className="flex justify-between text-xs font-bold p-2.5 rounded-xl bg-muted border border-border text-foreground">
                     <span>Kembalian:</span>
-                    <span className="tabular-nums font-black font-mono text-emerald-600 dark:text-emerald-400">
+                    <span className="tabular-nums font-black font-mono text-foreground dark:text-muted-foreground">
                       Rp {change.toLocaleString('id-ID')}
                     </span>
                   </div>
                 )}
               </>
             ) : (
-              <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-xs space-y-1">
+              <div className="p-3 rounded-xl bg-primary border border-border text-foreground dark:text-muted-foreground text-xs space-y-1">
                 <div className="flex items-center gap-1.5 font-bold">
                   <QrCode className="size-3.5" />
                   <span>Midtrans Sandbox Gateway</span>
@@ -976,20 +976,20 @@ function PosPage() {
 
           {/* Struk Digital Ringkas */}
           {lastOrder && (
-            <div className="p-4 bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 rounded-2xl text-xs space-y-2.5">
-              <div className="flex items-center justify-between border-b border-emerald-200 dark:border-emerald-800/80 pb-2">
-                <div className="flex items-center gap-1.5 font-black text-emerald-900 dark:text-emerald-200">
-                  <Receipt className="size-4 text-emerald-600 dark:text-emerald-400" />
+            <div className="p-4 bg-muted dark:bg-foreground border border-border dark:border-border rounded-2xl text-xs space-y-2.5">
+              <div className="flex items-center justify-between border-b border-border dark:border-border pb-2">
+                <div className="flex items-center gap-1.5 font-black text-foreground dark:text-muted-foreground">
+                  <Receipt className="size-4 text-foreground dark:text-muted-foreground" />
                   <span>Struk Digital Kasir</span>
                 </div>
-                <span className="font-mono text-xs text-emerald-700 dark:text-emerald-400 font-bold">
+                <span className="font-mono text-xs text-foreground dark:text-muted-foreground font-bold">
                   {lastOrder.id}
                 </span>
               </div>
 
-              <div className="text-xs text-emerald-800 dark:text-emerald-300 space-y-0.5">
+              <div className="text-xs text-foreground dark:text-muted-foreground space-y-0.5">
                 <p className="font-bold">{lastOrder.outletName}</p>
-                <p className="text-xs text-emerald-600 dark:text-emerald-400 font-mono">
+                <p className="text-xs text-foreground dark:text-muted-foreground font-mono">
                   {new Date(lastOrder.createdAt).toLocaleString('id-ID')}
                 </p>
               </div>
@@ -1005,12 +1005,12 @@ function PosPage() {
                 ))}
               </div>
 
-              <div className="border-t border-emerald-200 dark:border-emerald-800 pt-1.5 flex justify-between font-black text-xs text-emerald-950 dark:text-emerald-100">
+              <div className="border-t border-border dark:border-border pt-1.5 flex justify-between font-black text-xs text-foreground dark:text-muted-foreground">
                 <span>Total:</span>
                 <span className="font-mono">Rp {lastOrder.totalAmount.toLocaleString('id-ID')}</span>
               </div>
 
-              <div className="flex justify-between text-xs text-emerald-800 dark:text-emerald-300 font-mono">
+              <div className="flex justify-between text-xs text-foreground dark:text-muted-foreground font-mono">
                 <span>
                   {lastOrder.paymentMethod === 'CASH' ? 'Tunai' : 'QRIS Midtrans'}: Rp{' '}
                   {(lastOrder.cashReceived ?? lastOrder.totalAmount).toLocaleString('id-ID')}
@@ -1037,7 +1037,7 @@ function PosPage() {
                 <button
                   type="button"
                   onClick={() => setLastOrder(null)}
-                  className="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1 cursor-pointer shadow-xs"
+                  className="py-2 px-3 rounded-xl bg-primary hover:bg-primary text-primary-foreground font-bold text-xs flex items-center justify-center gap-1 cursor-pointer shadow-xs"
                 >
                   <RotateCcw className="size-3.5" />
                   <span>Selesai</span>
@@ -1152,10 +1152,10 @@ function PosPage() {
                     key={ord.id}
                     type="button"
                     onClick={() => handleSelectPullOrder(ord)}
-                    className="w-full text-left rounded-xl border border-border p-3 hover:border-emerald-500 transition-colors cursor-pointer space-y-1"
+                    className="w-full text-left rounded-xl border border-border p-3 hover:border-border transition-colors cursor-pointer space-y-1"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">
+                      <span className="font-mono font-bold text-foreground dark:text-muted-foreground">
                         {ord.orderNumber || `#SMB-${ord.id.slice(-6).toUpperCase()}`}
                       </span>
                       <span className="font-mono font-bold">
