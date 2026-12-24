@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AppSelect } from "@/components/ui/app-select";
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ClipboardCheck,
@@ -10,7 +11,7 @@ import {
   RefreshCw,
   History,
   FileText,
-} from 'lucide-react';
+} from '@/components/icons';
 import { playBeep } from '@/lib/audio';
 import { authStore } from '@/lib/authStore';
 
@@ -250,19 +251,7 @@ export function StockOpnameModal({
                 <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
                   Pilih Produk:
                 </label>
-                <select
-                  value={selectedProductId}
-                  onChange={(e) => setSelectedProductId(e.target.value)}
-                  className="w-full bg-muted border border-border rounded-xl px-3 py-2 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  {products.map((item) => (
-                    <option key={item.product.id} value={item.product.id}>
-                      [{item.product.sku}] {item.product.name} (Stok Sistem:{' '}
-                      {selectedOutlet === 'toko-1' ? item.toko1Stock : item.toko2Stock}{' '}
-                      {item.product.unit})
-                    </option>
-                  ))}
-                </select>
+                <AppSelect value={selectedProductId} ariaLabel="Pilih produk" onValueChange={setSelectedProductId} options={products.map((item) => ({ value: item.product.id, label: `[${item.product.sku}] ${item.product.name} (Stok Sistem: ${selectedOutlet === 'toko-1' ? item.toko1Stock : item.toko2Stock} ${item.product.unit})` }))} className="w-full rounded-xl text-xs" />
               </div>
 
               {/* System vs Physical Grid */}
