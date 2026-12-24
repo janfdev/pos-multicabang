@@ -3483,6 +3483,34 @@ app.post('/admin/categories', requireAuth, requireRoles('OWNER'), async (c) => {
   return c.json({ success: true, category: cat }, 201);
 });
 
+app.put('/admin/categories/:id', requireAuth, requireRoles('OWNER'), async (c) => {
+  const rawBody = await c.req.json().catch(() => null);
+  const parsed = adminCategorySchema.safeParse(rawBody);
+  if (!parsed.success) return c.json({ success: false, error: 'Nama kategori tidak valid' }, 400);
+  if (useDb()) {
+    try { return c.json({ success: true, category: await DbService.updateCategory(c.req.param('id')!, parsed.data.name) }); }
+    catch (err) { if (err instanceof DomainError) return c.json({ success: false, error: err.message }, err.statusCode as any); return c.json({ success: false, error: 'Gagal mengubah kategori' }, 500); }
+  }
+  const idx = CATEGORIES.findIndex((cat) => cat.id === c.req.param('id'));
+  if (idx < 0) return c.json({ success: false, error: 'Kategori tidak ditemukan' }, 404);
+  const trimmed = parsed.data.name.trim();
+  const slug = trimmed.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  if (CATEGORIES.some((cat, i) => i !== idx && cat.slug === slug)) return c.json({ success: false, error: `Kategori "${trimmed}" sudah ada` }, 409);
+  CATEGORIES[idx] = { ...CATEGORIES[idx], name: trimmed, slug };
+  return c.json({ success: true, category: CATEGORIES[idx] });
+});
+
+app.delete('/admin/categories/:id', requireAuth, requireRoles('OWNER'), async (c) => {
+  if (useDb()) {
+    try { return c.json({ success: true, ...(await DbService.deleteCategory(c.req.param('id')!)) }); }
+    catch (err) { if (err instanceof DomainError) return c.json({ success: false, error: err.message }, err.statusCode as any); return c.json({ success: false, error: 'Gagal menghapus kategori' }, 500); }
+  }
+  const idx = CATEGORIES.findIndex((cat) => cat.id === c.req.param('id'));
+  if (idx < 0) return c.json({ success: false, error: 'Kategori tidak ditemukan' }, 404);
+  CATEGORIES.splice(idx, 1);
+  return c.json({ success: true, id: c.req.param('id') });
+});
+
 app.get('/admin/products', requireAuth, requireRoles('OWNER', 'WAREHOUSE', 'BRANCH_STAFF'), async (c) => {
   if (useDb()) {
     const rows = await DbService.getProductsWithInventory();
