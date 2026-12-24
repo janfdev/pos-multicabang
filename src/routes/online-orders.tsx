@@ -19,6 +19,7 @@ import {
 import { outletStore, OutletId } from '@/lib/outletStore';
 import { authStore } from '@/lib/authStore';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
+import { ListSkeleton } from "@/components/ui/loading-skeletons";
 
 export const Route = createFileRoute('/online-orders')({
   component: OnlineOrdersPage,
@@ -158,22 +159,22 @@ function OnlineOrdersPage() {
       case 'PENDING':
         return {
           label: 'Menunggu Konfirmasi',
-          class: 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30',
+          class: 'bg-primary text-foreground dark:text-muted-foreground border-border',
         };
       case 'PROCESSING':
         return {
           label: 'Sedang Packing',
-          class: 'bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/30',
+          class: 'bg-primary text-foreground dark:text-muted-foreground border-border',
         };
       case 'READY':
         return {
           label: 'Siap Diambil / Kirim',
-          class: 'bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/30',
+          class: 'bg-primary text-foreground dark:text-muted-foreground border-border',
         };
       case 'COMPLETED':
         return {
           label: 'Selesai',
-          class: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20',
+          class: 'bg-primary text-foreground dark:text-muted-foreground border-border',
         };
       case 'CANCELLED':
         return {
@@ -195,7 +196,7 @@ function OnlineOrdersPage() {
     <DashboardLayout title="Antrean Pesanan Belanja Online">
       <div className="p-6 space-y-4">
         {loadError && (
-          <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 flex items-center justify-between gap-3 text-xs text-rose-800 dark:text-rose-300">
+          <div className="p-3.5 rounded-2xl bg-destructive/10 dark:bg-destructive/10 border border-destructive/40 dark:border-destructive/40 flex items-center justify-between gap-3 text-xs text-destructive dark:text-destructive">
             <div className="flex items-center gap-2 font-semibold">
               <AlertCircle className="size-4 shrink-0" />
               <span>{loadError}</span>
@@ -203,7 +204,7 @@ function OnlineOrdersPage() {
             <button
               type="button"
               onClick={loadOrders}
-              className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shrink-0"
+              className="px-3 py-1.5 rounded-xl bg-destructive hover:bg-destructive text-primary-foreground text-xs font-bold flex items-center gap-1.5 cursor-pointer shrink-0"
             >
               <RefreshCw className="size-3" />
               <span>Coba Lagi</span>
@@ -300,9 +301,7 @@ function OnlineOrdersPage() {
       {/* Orders List */}
       <div className="space-y-3">
         {loading && orders.length === 0 ? (
-          <div className="p-12 text-center text-xs text-muted-foreground bg-card border border-border rounded-2xl shadow-xs">
-            Memuat daftar pesanan online...
-          </div>
+<ListSkeleton count={4} />
         ) : filteredOrders.length === 0 ? (
           <div className="p-12 text-center text-xs text-muted-foreground bg-card border border-border rounded-2xl shadow-xs">
             Tidak ada pesanan online pada kategori ini.
@@ -327,8 +326,8 @@ function OnlineOrdersPage() {
                       <span
                         className={`px-2 py-0.5 rounded-md text-xs font-semibold border ${
                           isPickup
-                            ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20'
-                            : 'bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/20'
+                            ? 'bg-primary text-foreground dark:text-muted-foreground border-border'
+                            : 'bg-primary text-foreground dark:text-muted-foreground border-border'
                         }`}
                       >
                         {isPickup ? 'Ambil di Toko' : 'Kirim Kurir'}
@@ -347,7 +346,7 @@ function OnlineOrdersPage() {
                         href={`https://wa.me/${order.customerPhone.replace(/^0/, '62')}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-mono font-semibold flex items-center gap-1"
+                        className="text-xs text-foreground dark:text-muted-foreground hover:underline font-mono font-semibold flex items-center gap-1"
                       >
                         <MessageCircle className="size-3" />
                         <span>{order.customerPhone}</span>
@@ -430,7 +429,7 @@ function OnlineOrdersPage() {
                       href={getWhatsAppUrl(order)}
                       target="_blank"
                       rel="noreferrer"
-                      className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs flex items-center gap-1.5 shadow-xs cursor-pointer transition-colors"
+                      className="px-3 py-1.5 rounded-lg bg-primary hover:bg-foreground text-primary-foreground font-semibold text-xs flex items-center gap-1.5 shadow-xs cursor-pointer transition-colors"
                       title="Kirim notifikasi update status pesanan via WhatsApp"
                     >
                       <MessageCircle className="size-3.5" />
@@ -442,7 +441,7 @@ function OnlineOrdersPage() {
                           type="button"
                           onClick={() => handleUpdateStatus(order.id, 'CANCELLED')}
                           disabled={actionLoading === order.id}
-                          className="px-3 py-1.5 rounded-lg border border-rose-200 dark:border-rose-900/40 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 font-semibold text-xs cursor-pointer transition-colors"
+                          className="px-3 py-1.5 rounded-lg border border-destructive/40 dark:border-destructive/40 text-destructive dark:text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 font-semibold text-xs cursor-pointer transition-colors"
                         >
                           Tolak / Batal
                         </button>
@@ -450,7 +449,7 @@ function OnlineOrdersPage() {
                           type="button"
                           onClick={() => handleUpdateStatus(order.id, 'PROCESSING')}
                           disabled={actionLoading === order.id}
-                          className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs flex items-center gap-1.5 shadow-xs cursor-pointer transition-colors"
+                          className="px-3.5 py-1.5 rounded-lg bg-primary hover:bg-primary text-primary-foreground font-semibold text-xs flex items-center gap-1.5 shadow-xs cursor-pointer transition-colors"
                         >
                           <PackageCheck className="size-3.5" />
                           <span>Konfirmasi &amp; Potong Stok</span>
@@ -464,7 +463,7 @@ function OnlineOrdersPage() {
                           type="button"
                           onClick={() => handleUpdateStatus(order.id, 'CANCELLED')}
                           disabled={actionLoading === order.id}
-                          className="px-3 py-1.5 rounded-lg border border-rose-200 dark:border-rose-900/40 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 font-semibold text-xs cursor-pointer transition-colors"
+                          className="px-3 py-1.5 rounded-lg border border-destructive/40 dark:border-destructive/40 text-destructive dark:text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 font-semibold text-xs cursor-pointer transition-colors"
                         >
                           Batalkan (Rollback Stok)
                         </button>
@@ -472,7 +471,7 @@ function OnlineOrdersPage() {
                           type="button"
                           onClick={() => handleUpdateStatus(order.id, 'READY')}
                           disabled={actionLoading === order.id}
-                          className="px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs flex items-center gap-1.5 shadow-xs cursor-pointer transition-colors"
+                          className="px-3.5 py-1.5 rounded-lg bg-primary hover:bg-primary text-primary-foreground font-semibold text-xs flex items-center gap-1.5 shadow-xs cursor-pointer transition-colors"
                         >
                           <Truck className="size-3.5" />
                           <span>Siap Diambil / Kirim</span>
@@ -485,7 +484,7 @@ function OnlineOrdersPage() {
                         type="button"
                         onClick={() => handleUpdateStatus(order.id, 'COMPLETED')}
                         disabled={actionLoading === order.id}
-                        className="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs flex items-center gap-1.5 shadow-xs cursor-pointer transition-colors"
+                        className="px-3.5 py-1.5 rounded-lg bg-primary hover:bg-foreground text-primary-foreground font-semibold text-xs flex items-center gap-1.5 shadow-xs cursor-pointer transition-colors"
                       >
                         <CheckCircle2 className="size-3.5" />
                         <span>Selesaikan Pesanan</span>
