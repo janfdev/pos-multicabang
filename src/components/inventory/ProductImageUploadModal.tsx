@@ -109,7 +109,7 @@ export function ProductImageUploadModal({
               type="button"
               onClick={onClose}
               aria-label="Tutup dialog upload foto"
-              className="p-1.5 rounded-xl text-muted-foreground hover:bg-muted dark:text-muted-foreground cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+              className="p-1.5 rounded-xl text-muted-foreground hover:bg-muted dark:text-muted-foreground cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
             >
               <X className="size-4" aria-hidden="true" />
             </button>
@@ -120,7 +120,7 @@ export function ProductImageUploadModal({
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="w-full border-2 border-dashed border-border hover:border-gray-400 dark:hover:border-neutral-500 rounded-2xl p-4 text-center cursor-pointer transition-colors bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+              className="w-full border-2 border-dashed border-border hover:border-gray-400 dark:hover:border-neutral-500 rounded-2xl p-4 text-center cursor-pointer transition-colors bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
             >
               {previewUrl || product.image ? (
                 <img
@@ -149,14 +149,14 @@ export function ProductImageUploadModal({
             </button>
 
             {error && (
-              <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 text-xs text-rose-700 dark:text-rose-300 font-semibold flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-destructive/10 dark:bg-destructive/10 border border-destructive/40 dark:border-destructive/40 text-xs text-destructive dark:text-destructive font-semibold flex items-center gap-2">
                 <AlertTriangle className="size-4 shrink-0" />
                 <span>{error}</span>
               </div>
             )}
 
             {successMsg && (
-              <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-xs text-emerald-700 dark:text-emerald-300 font-semibold flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-muted dark:bg-foreground border border-border dark:border-border text-xs text-foreground dark:text-muted-foreground font-semibold flex items-center gap-2">
                 <CheckCircle2 className="size-4 shrink-0" />
                 <span>{successMsg}</span>
               </div>
