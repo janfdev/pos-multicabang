@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { shiftStore, type ShiftSession } from '@/lib/shiftStore';
-import { Wallet, X, Clock, CheckCircle2, AlertCircle, Printer, ArrowRight } from 'lucide-react';
+import { Wallet, X, Clock, CheckCircle2, AlertCircle, Printer, ArrowRight } from '@/components/icons';
 
 export function ShiftModal({
   isOpen,
