@@ -36,7 +36,7 @@ export function CompletedOrderModal({
             exit={{ opacity: 0, scale: 0.94 }}
             className="bg-card rounded-3xl max-w-md w-full p-6 shadow-2xl border border-border space-y-4 text-center"
           >
-            <div className="size-14 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+            <div className="size-14 rounded-full bg-primary text-foreground dark:text-muted-foreground flex items-center justify-center mx-auto">
               <CheckCircle2 className="size-8" />
             </div>
 
@@ -74,14 +74,14 @@ export function CompletedOrderModal({
               {order.fulfillmentType === 'DELIVERY' && (
                 <div className="flex justify-between">
                   <span className="text-muted-foreground font-sans">Ongkos Kirim:</span>
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                  <span className="font-bold text-foreground dark:text-muted-foreground">
                     {(order.deliveryFee ?? 0) > 0 ? formatRupiah(order.deliveryFee!) : 'GRATIS'}
                   </span>
                 </div>
               )}
               <div className="flex justify-between border-t border-border pt-1.5">
                 <span className="text-muted-foreground font-sans">Total Tagihan:</span>
-                <span className="font-extrabold text-emerald-600 dark:text-emerald-400">
+                <span className="font-extrabold text-foreground dark:text-muted-foreground">
                   {formatRupiah(order.totalAmount)}
                 </span>
               </div>
@@ -101,7 +101,7 @@ export function CompletedOrderModal({
                 }
                 target="_blank"
                 rel="noreferrer"
-                className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 bg-primary hover:bg-primary text-primary-foreground rounded-2xl text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 <MessageCircle className="size-4" />
                 <span>Kirim Rincian ke WhatsApp Toko</span>
