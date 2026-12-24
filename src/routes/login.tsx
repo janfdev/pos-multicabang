@@ -12,7 +12,7 @@ import {
   Eye,
   EyeOff,
   Sparkles,
-} from 'lucide-react';
+} from '@/components/icons';
 import { authStore, DEMO_ACCOUNTS, DemoAccount, isDemoLoginEnabled } from '@/lib/authStore';
 import { ThemeSwitch } from '@/components/ui/theme-switch';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
