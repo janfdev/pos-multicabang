@@ -14,13 +14,13 @@ import {
   Banknote,
   QrCode,
   ShoppingBag,
-} from "lucide-react";
+} from '@/components/icons';
 import { DashboardLayout } from "@/components/layout/dashboard-layout";
 import { StatsCards, StatItem } from "@/components/dashboard/stats-cards";
 import { BagTable, ColumnDef, TableRow } from "@/components/dashboard/bag-table";
 import { SalesTrendChart, SalesTrendPoint } from "@/components/dashboard/SalesTrendChart";
 import { authStore } from "@/lib/authStore";
-import { DatePicker } from "@/components/ui/date-picker";
+import { DateRangePicker } from "@/components/ui/hairline/date-range-picker";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -494,18 +494,14 @@ function ReportsPage() {
                   <Calendar size={13} />
                   <span>Periode:</span>
                 </span>
-                <DatePicker
-                  value={startDate}
-                  onChange={setStartDate}
-                  placeholder="Tanggal Mulai"
-                  ariaLabel="Tanggal Mulai"
-                />
-                <span className="text-muted-foreground">s/d</span>
-                <DatePicker
-                  value={endDate}
-                  onChange={setEndDate}
-                  placeholder="Tanggal Selesai"
-                  ariaLabel="Tanggal Selesai"
+                <DateRangePicker
+                  value={startDate && endDate ? { start: new Date(startDate + "T00:00:00"), end: new Date(endDate + "T00:00:00") } : null}
+                  onValueChange={(range) => {
+                    const fmt = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+                    setStartDate(fmt(range.start));
+                    setEndDate(fmt(range.end));
+                  }}
+                  placeholder="Pilih periode"
                 />
                 {(startDate || endDate) && (
                   <Button
