@@ -30,7 +30,7 @@ import {
   Trash2,
   ChevronRight,
   Check,
-} from 'lucide-react';
+} from '@/components/icons';
 import { themeStore, Theme } from '@/lib/themeStore';
 import { authStore, UserProfile } from '@/lib/authStore';
 import { playBeep } from '@/lib/audio';
