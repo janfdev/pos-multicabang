@@ -89,7 +89,7 @@ export function TopBar({
             >
               <Bell size={17} />
               {pendingCount > 0 && (
-                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-600 text-xs font-bold text-white motion-safe:animate-pulse">
+                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-destructive text-xs font-bold text-primary-foreground motion-safe:animate-pulse">
                   {pendingCount}
                 </span>
               )}
@@ -106,10 +106,10 @@ export function TopBar({
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
-                      <ShoppingBag size={13} className="text-rose-500" />
+                      <ShoppingBag size={13} className="text-destructive" />
                       Antrean Pesanan Online
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-destructive text-destructive dark:text-destructive">
                       {pendingCount} Menunggu
                     </span>
                   </div>
@@ -120,7 +120,7 @@ export function TopBar({
                         <span className="font-mono font-bold text-foreground">
                           {latestOrder.id}
                         </span>
-                        <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                        <span className="font-mono font-bold text-foreground dark:text-muted-foreground">
                           Rp {latestOrder.totalAmount.toLocaleString("id-ID")}
                         </span>
                       </div>
@@ -166,7 +166,7 @@ export function TopBar({
                   {currentUser.name}
                 </p>
                 <p className="text-xs text-muted-foreground flex items-center gap-1 min-w-0">
-                  <UserCheck size={10} className="shrink-0 text-emerald-500" />
+                  <UserCheck size={10} className="shrink-0 text-muted-foreground" />
                   <span className="truncate">{currentUser.roleLabel}</span>
                 </p>
               </div>
