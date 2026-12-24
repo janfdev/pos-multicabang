@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, type Variants } from "motion/react";
-import { Info, ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { Info, ArrowUpRight, ArrowDownRight } from '@/components/icons';
 
 export interface StatItem {
   label: string;
