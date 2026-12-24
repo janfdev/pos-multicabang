@@ -604,7 +604,7 @@ export default function LiveTrackingModule({
                       <div
                         className={`flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-all ${
                           step.done && !step.active
-                            ? "bg-emerald-600 text-white shadow-2xs"
+                            ? "bg-primary text-primary-foreground shadow-2xs"
                             : step.active
                               ? "bg-primary text-primary-foreground ring-4 ring-gray-900/10 dark:ring-neutral-100/10"
                               : "bg-muted text-muted-foreground bg-card dark:text-muted-foreground border border-border"
@@ -641,7 +641,7 @@ export default function LiveTrackingModule({
                     <p className="text-xs text-muted-foreground mt-0.5">
                       {activeShipmentDetail.courierVehicle}
                     </p>
-                    <p className="text-xs text-emerald-600 dark:text-emerald-400 font-mono font-bold mt-1">
+                    <p className="text-xs text-foreground dark:text-muted-foreground font-mono font-bold mt-1">
                       Telp: {activeShipmentDetail.courierPhone}
                     </p>
                   </div>
@@ -651,7 +651,7 @@ export default function LiveTrackingModule({
                       Estimasi &amp; Lokasi Tujuan
                     </p>
                     <p className="mt-0.5 text-xs font-bold text-foreground flex items-center gap-1.5">
-                      <Clock size={13} className="text-blue-500" />
+                      <Clock size={13} className="text-muted-foreground" />
                       {activeShipmentDetail.eta}
                     </p>
                     <p className="text-xs text-muted-foreground mt-0.5 truncate">
@@ -708,7 +708,7 @@ export default function LiveTrackingModule({
                     )}%20konfirmasi%20pengiriman%20${activeShipmentDetail.trackingNo}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="h-8.5 rounded-lg border border-emerald-500/30 bg-emerald-50 px-3 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-700 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="h-8.5 rounded-lg border border-border bg-muted px-3 text-xs font-semibold text-foreground hover:bg-muted dark:bg-foreground dark:text-muted-foreground dark:border-border inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <MessageCircle size={14} />
                     <span>WhatsApp Driver</span>
@@ -729,7 +729,7 @@ export default function LiveTrackingModule({
                     <button
                       type="button"
                       onClick={() => handleDispatch(activeShipmentDetail.id, activeShipmentDetail.trackingNo)}
-                      className="h-8.5 rounded-lg bg-blue-600 px-3.5 text-xs font-bold text-white shadow-2xs hover:bg-blue-700 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="h-8.5 rounded-lg bg-primary px-3.5 text-xs font-bold text-primary-foreground shadow-2xs hover:bg-primary inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <Truck size={14} />
                       <span>Serahkan ke Kurir</span>
@@ -742,7 +742,7 @@ export default function LiveTrackingModule({
                       onClick={() =>
                         handleConfirmReceived(activeShipmentDetail.id, activeShipmentDetail.trackingNo)
                       }
-                      className="h-8.5 rounded-lg bg-emerald-600 px-3.5 text-xs font-bold text-white shadow-2xs hover:bg-emerald-700 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="h-8.5 rounded-lg bg-primary px-3.5 text-xs font-bold text-primary-foreground shadow-2xs hover:bg-primary inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <CheckCircle2 size={14} />
                       <span>Konfirmasi Barang Tiba</span>
@@ -751,7 +751,7 @@ export default function LiveTrackingModule({
 
                   {activeShipmentDetail.status === "RECEIVED" && (
                     <span className="h-8.5 rounded-lg bg-muted px-3 text-xs font-bold text-muted-foreground inline-flex items-center gap-1.5">
-                      <CheckCircle2 size={14} className="text-emerald-500" />
+                      <CheckCircle2 size={14} className="text-muted-foreground" />
                       <span>Selesai &amp; Stok Masuk</span>
                     </span>
                   )}
