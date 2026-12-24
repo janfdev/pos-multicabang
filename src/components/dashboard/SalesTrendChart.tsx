@@ -8,7 +8,7 @@ import {
   CartesianGrid,
   Tooltip,
 } from "recharts";
-import { TrendingUp } from "lucide-react";
+import { TrendingUp } from '@/components/icons';
 
 export interface SalesTrendPoint {
   day: string;
