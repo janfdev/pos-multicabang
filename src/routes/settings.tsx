@@ -68,10 +68,12 @@ const ROLE_BADGE_MAP: Record<string, string> = {
 
 function SettingsPage() {
   const [currentUser, setCurrentUser] = useState(() => authStore.getUser());
-  const [activeTab, setActiveTab] = useState<"users" | "outlets">("users");
+  const [activeTab, setActiveTab] = useState<"users" | "outlets" | "categories">("users");
   const [roles, setRoles] = useState<AdminRole[]>([]);
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [outlets, setOutlets] = useState<AdminOutlet[]>([]);
+  const [categories, setCategories] = useState<Array<{id:string;name:string;slug:string}>>([]);
+  const [newCategory, setNewCategory] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -107,24 +109,37 @@ function SettingsPage() {
     setLoading(true);
     setError(null);
     try {
-      const [rRes, uRes, oRes] = await Promise.all([
+      const [rRes, uRes, oRes, cRes] = await Promise.all([
         fetch("/api/admin/roles", { credentials: "include" }),
         fetch("/api/admin/users", { credentials: "include" }),
         fetch("/api/admin/outlets", { credentials: "include" }),
+        fetch("/api/admin/categories", { credentials: "include" }),
       ]);
       if (!rRes.ok || !uRes.ok || !oRes.ok) {
         throw new Error("Gagal memuat data pengguna dan gerai dari server.");
       }
-      const [rData, uData, oData] = await Promise.all([rRes.json(), uRes.json(), oRes.json()]);
+      const [rData, uData, oData, cData] = await Promise.all([rRes.json(), uRes.json(), oRes.json(), cRes.ok ? cRes.json() : []]);
       setRoles(Array.isArray(rData) ? rData : []);
       setUsers(Array.isArray(uData) ? uData : []);
       setOutlets(Array.isArray(oData) ? oData : []);
+      setCategories(Array.isArray(cData) ? cData : []);
     } catch (err: any) {
       setError(err?.message || "Gagal memuat pengaturan.");
     } finally {
       setLoading(false);
     }
   }, [currentUser]);
+
+
+  const handleCategory = async (method: string, id: string | null, name?: string) => {
+    const res = await fetch(id ? `/api/admin/categories/${id}` : "/api/admin/categories", {
+      method, credentials: "include", headers: { "Content-Type": "application/json" },
+      body: name !== undefined ? JSON.stringify({ name }) : undefined,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) { setError(data.error || "Operasi kategori gagal."); return; }
+    setNotice("Kategori tersimpan."); setNewCategory(""); loadData();
+  };
 
   useEffect(() => {
     loadData();
@@ -302,13 +317,16 @@ function SettingsPage() {
         </div>
 
         {/* Sub-navigation Tabs */}
-        <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "users" | "outlets")}>
+        <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "users" | "outlets" | "categories")}>
           <TabsList className="rounded-xl">
             <TabsTrigger value="users" className="gap-1.5 rounded-lg text-xs font-semibold cursor-pointer">
               <Users size={14} /> Daftar Pengguna ({users.length})
             </TabsTrigger>
             <TabsTrigger value="outlets" className="gap-1.5 rounded-lg text-xs font-semibold cursor-pointer">
               <Store size={14} /> Gerai &amp; Koordinat ({outlets.length})
+            </TabsTrigger>
+            <TabsTrigger value="categories" className="gap-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+              Kategori Produk ({categories.length})
             </TabsTrigger>
           </TabsList>
         </Tabs>
@@ -391,6 +409,24 @@ function SettingsPage() {
                 )}
               </tbody>
             </table>
+          </div>
+        ) : activeTab === "categories" ? (
+          <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
+            <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (newCategory.trim()) handleCategory("POST", null, newCategory.trim()); }}>
+              <input value={newCategory} onChange={(e) => setNewCategory(e.target.value)} placeholder="Nama kategori baru" aria-label="Nama kategori baru" className="flex-1 rounded-xl border border-border bg-transparent px-3 py-2 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+              <Button type="submit" size="sm" className="cursor-pointer">Tambah Kategori</Button>
+            </form>
+            <ul className="divide-y divide-border">
+              {categories.map((c) => (
+                <li key={c.id} className="flex items-center justify-between py-2 text-xs">
+                  <span className="font-semibold text-foreground">{c.name} <span className="text-muted-foreground font-mono">({c.slug})</span></span>
+                  <span className="flex gap-2">
+                    <Button size="xs" variant="outline" className="cursor-pointer" onClick={() => { const n = window.prompt("Nama kategori baru", c.name); if (n?.trim()) handleCategory("PUT", c.id, n.trim()); }}>Ubah</Button>
+                    <Button size="xs" variant="outline" className="cursor-pointer" onClick={() => { if (window.confirm(`Hapus kategori ${c.name}?`)) handleCategory("DELETE", c.id); }}>Hapus</Button>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
