@@ -94,7 +94,7 @@ export function ShiftModal({
         {/* Header */}
         <div className="p-4 border-b border-border flex items-center justify-between bg-muted">
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-primary text-foreground dark:text-muted-foreground">
+            <span className="p-2 rounded-xl bg-muted text-foreground">
               <Wallet className="size-4" />
             </span>
             <div>
@@ -120,7 +120,7 @@ export function ShiftModal({
           {step === 'CLOSED_SUMMARY' && closedSession ? (
             <div className="space-y-4">
               <div className="text-center space-y-1">
-                <div className="size-12 rounded-full bg-primary text-foreground dark:text-muted-foreground flex items-center justify-center mx-auto">
+                <div className="size-12 rounded-full bg-muted text-foreground flex items-center justify-center mx-auto">
                   <CheckCircle2 className="size-6" />
                 </div>
                 <h4 className="font-extrabold text-base text-foreground">
@@ -201,7 +201,7 @@ export function ShiftModal({
           ) : !activeShift ? (
             /* Formulir Buka Shift */
             <div className="space-y-4">
-              <div className="p-3.5 rounded-2xl bg-primary border border-border text-xs text-foreground dark:text-muted-foreground flex items-start gap-2.5">
+              <div className="p-3.5 rounded-2xl bg-primary border border-border text-xs text-primary-foreground dark:text-muted-foreground flex items-start gap-2.5">
                 <AlertCircle className="size-4 shrink-0 text-foreground dark:text-muted-foreground mt-0.5" />
                 <p>
                   Belum ada shift kasir yang aktif untuk cabang ini. Masukkan kas modal awal laci untuk memulai transaksi.
@@ -298,7 +298,7 @@ export function ShiftModal({
                   </div>
                 </div>
 
-                <div className="p-2.5 bg-muted dark:bg-foreground border border-border dark:border-border rounded-xl flex justify-between items-center text-xs font-bold text-foreground dark:text-muted-foreground">
+                <div className="p-2.5 bg-muted dark:bg-muted border border-border dark:border-border rounded-xl flex justify-between items-center text-xs font-bold text-foreground dark:text-muted-foreground">
                   <span>Kas Fisik Seharusnya:</span>
                   <span className="font-mono text-sm">Rp {expectedCash.toLocaleString('id-ID')}</span>
                 </div>
