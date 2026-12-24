@@ -98,7 +98,7 @@ export function FinancialReportModal({
         {/* Header */}
         <div className="p-4 border-b border-border flex items-center justify-between bg-muted">
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400">
+            <span className="p-2 rounded-xl bg-primary text-foreground dark:text-muted-foreground">
               <BarChart3 className="size-4" />
             </span>
             <div>
@@ -153,7 +153,7 @@ export function FinancialReportModal({
               type="button"
               onClick={onClose}
               aria-label="Tutup laporan keuangan"
-              className="p-1.5 text-muted-foreground hover:text-foreground dark:text-muted-foreground rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+              className="p-1.5 text-muted-foreground hover:text-foreground dark:text-muted-foreground rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
             >
               <X className="size-4" aria-hidden="true" />
             </button>
@@ -186,20 +186,20 @@ export function FinancialReportModal({
                   </p>
                 </div>
 
-                <div className="p-3 bg-emerald-500/10 rounded-2xl border border-emerald-500/20">
-                  <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block">
+                <div className="p-3 bg-primary rounded-2xl border border-border">
+                  <span className="text-xs font-semibold text-foreground dark:text-muted-foreground uppercase tracking-wider block">
                     Laba Kotor
                   </span>
-                  <p className="font-mono font-bold text-sm text-emerald-700 dark:text-emerald-300 mt-0.5">
+                  <p className="font-mono font-bold text-sm text-foreground dark:text-muted-foreground mt-0.5">
                     {formatRupiah(report.grossProfit)}
                   </p>
                 </div>
 
-                <div className="p-3 bg-blue-500/10 rounded-2xl border border-blue-500/20">
-                  <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider block">
+                <div className="p-3 bg-primary rounded-2xl border border-border">
+                  <span className="text-xs font-semibold text-foreground dark:text-muted-foreground uppercase tracking-wider block">
                     Margin Keuntungan
                   </span>
-                  <p className="font-mono font-bold text-sm text-blue-700 dark:text-blue-300 mt-0.5">
+                  <p className="font-mono font-bold text-sm text-foreground dark:text-muted-foreground mt-0.5">
                     {report.grossMarginPct}%
                   </p>
                 </div>
@@ -209,7 +209,7 @@ export function FinancialReportModal({
               <div className="space-y-2 pt-2">
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs font-bold text-foreground flex items-center gap-1.5">
-                    <TrendingUp className="size-3.5 text-emerald-600" />
+                    <TrendingUp className="size-3.5 text-foreground" />
                     <span>Top 5 Produk Paling Menguntungkan</span>
                   </h4>
                   <span className="text-xs text-muted-foreground font-mono">
@@ -238,10 +238,10 @@ export function FinancialReportModal({
                           <td className="p-2.5 text-right font-mono font-semibold">
                             {formatRupiah(p.revenue)}
                           </td>
-                          <td className="p-2.5 text-right font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                          <td className="p-2.5 text-right font-mono font-bold text-foreground dark:text-muted-foreground">
                             {formatRupiah(p.profit)}
                           </td>
-                          <td className="p-2.5 text-right pr-3 font-mono text-xs font-bold text-blue-600 dark:text-blue-400">
+                          <td className="p-2.5 text-right pr-3 font-mono text-xs font-bold text-foreground dark:text-muted-foreground">
                             {p.margin}%
                           </td>
                         </tr>
