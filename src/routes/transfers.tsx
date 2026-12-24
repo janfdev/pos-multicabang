@@ -357,7 +357,7 @@ function TransfersPage() {
               className={`px-3 py-1.5 rounded-lg font-semibold text-xs transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 statusFilter === tab.value
                   ? 'bg-primary text-primary-foreground shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground'
+                  : 'text-muted-foreground hover:text-primary-foreground'
               }`}
             >
               {tab.label}
@@ -413,8 +413,8 @@ function TransfersPage() {
                       <span
                         className={`px-2 py-0.5 rounded-md text-xs font-semibold border ${
                           isReverse
-                            ? 'bg-primary text-foreground dark:text-muted-foreground border-border'
-                            : 'bg-primary text-foreground dark:text-muted-foreground border-border'
+                            ? 'bg-muted text-foreground border-border'
+                            : 'bg-muted text-foreground border-border'
                         }`}
                       >
                         {typeLabel}
@@ -447,12 +447,12 @@ function TransfersPage() {
                     variant="outline"
                     className={`rounded-full text-xs font-semibold self-start ${
                       t.status === 'REQUESTED'
-                        ? 'bg-primary text-foreground dark:text-muted-foreground border-border'
+                        ? 'bg-muted text-foreground border-border'
                         : t.status === 'DISPATCHED'
-                        ? 'bg-primary text-foreground dark:text-muted-foreground border-border'
+                        ? 'bg-muted text-foreground border-border'
                         : t.status === 'CANCELLED'
                         ? 'bg-destructive text-destructive dark:text-destructive border-destructive/40'
-                        : 'bg-primary text-foreground dark:text-muted-foreground border-border'
+                        : 'bg-muted text-foreground border-border'
                     }`}
                   >
                     {t.status === 'REQUESTED'
@@ -663,7 +663,7 @@ function TransfersPage() {
           <div className="bg-card rounded-2xl max-w-sm w-full max-h-[90dvh] overflow-y-auto p-5 shadow-2xl border border-border space-y-4">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">
-                <div className="size-8 rounded-xl bg-primary text-foreground dark:text-muted-foreground flex items-center justify-center">
+                <div className="size-8 rounded-xl bg-muted text-foreground flex items-center justify-center">
                   <Truck className="size-4" />
                 </div>
                 <div>
@@ -829,7 +829,7 @@ function TransfersPage() {
           <div className="bg-card rounded-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 shadow-2xl border border-border space-y-4">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">
-                <div className="size-8 rounded-xl bg-primary text-foreground flex items-center justify-center">
+                <div className="size-8 rounded-xl bg-primary text-primary-foreground flex items-center justify-center">
                   <CheckCircle2 className="size-4" />
                 </div>
                 <div>
