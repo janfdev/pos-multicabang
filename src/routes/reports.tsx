@@ -380,7 +380,7 @@ function ReportsPage() {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <Badge variant="secondary" className="rounded-full text-xs font-bold font-mono bg-primary text-foreground dark:text-muted-foreground border-0">
+                      <Badge variant="secondary" className="rounded-full text-xs font-bold font-mono bg-muted text-foreground border-0">
                         {log.action}
                       </Badge>
                       <span className="font-bold text-foreground">
@@ -401,7 +401,7 @@ function ReportsPage() {
                         <span className="text-muted-foreground block mb-0.5">Nilai Lama</span>
                         {JSON.stringify(log.oldValue ?? "-")}
                       </div>
-                      <div className="rounded-lg bg-muted dark:bg-foreground p-2 overflow-x-auto text-foreground">
+                      <div className="rounded-lg bg-muted dark:bg-muted p-2 overflow-x-auto text-foreground">
                         <span className="text-foreground dark:text-muted-foreground block mb-0.5">Nilai Baru</span>
                         {JSON.stringify(log.newValue ?? "-")}
                       </div>
