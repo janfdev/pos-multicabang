@@ -23,6 +23,7 @@ import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { TableSkeleton } from "@/components/ui/loading-skeletons";
 
 export const Route = createFileRoute("/settings")({
   component: SettingsPage,
@@ -61,10 +62,10 @@ interface AdminOutlet {
 }
 
 const ROLE_BADGE_MAP: Record<string, string> = {
-  OWNER: "bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300 border-purple-200 dark:border-purple-800",
-  WAREHOUSE: "bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300 border-blue-200 dark:border-blue-800",
-  CASHIER: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800",
-  BRANCH_STAFF: "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800",
+  OWNER: "bg-muted text-foreground dark:bg-foreground dark:text-muted-foreground border-border dark:border-border",
+  WAREHOUSE: "bg-muted text-foreground dark:bg-foreground dark:text-muted-foreground border-border dark:border-border",
+  CASHIER: "bg-muted text-foreground dark:bg-foreground dark:text-muted-foreground border-border dark:border-border",
+  BRANCH_STAFF: "bg-muted text-foreground dark:bg-foreground dark:text-muted-foreground border-border dark:border-border",
   CUSTOMER: "bg-muted text-foreground bg-card text-foreground border-border",
 };
 
@@ -246,13 +247,13 @@ function SettingsPage() {
     return (
       <DashboardLayout title="Pengaturan RBAC & Gerai">
         <div className="p-6 max-w-2xl mx-auto">
-          <div className="rounded-2xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/30 p-6 flex items-start gap-3">
-            <AlertTriangle className="size-5 text-amber-600 shrink-0 mt-0.5" />
+          <div className="rounded-2xl border border-border dark:border-border bg-muted dark:bg-foreground p-6 flex items-start gap-3">
+            <AlertTriangle className="size-5 text-foreground shrink-0 mt-0.5" />
             <div>
-              <h2 className="text-sm font-bold text-amber-900 dark:text-amber-200">
+              <h2 className="text-sm font-bold text-foreground dark:text-muted-foreground">
                 Akses Dibatasi untuk Pemilik / Admin
               </h2>
-              <p className="text-xs text-amber-700 dark:text-amber-300 mt-1">
+              <p className="text-xs text-foreground dark:text-muted-foreground mt-1">
                 Hanya peran Pemilik/Admin (OWNER) yang dapat mengelola akun pengguna, peran RBAC, dan koordinat gerai.
               </p>
             </div>
@@ -280,7 +281,7 @@ function SettingsPage() {
     >
       <div className="p-4 sm:p-6 max-w-6xl mx-auto space-y-5">
         {notice && (
-          <div className="flex items-center justify-between rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/40 px-4 py-2.5 text-xs font-semibold text-emerald-800 dark:text-emerald-200">
+          <div className="flex items-center justify-between rounded-xl border border-border dark:border-border bg-muted dark:bg-foreground px-4 py-2.5 text-xs font-semibold text-foreground dark:text-muted-foreground">
             <span className="flex items-center gap-2">
               <CheckCircle2 size={14} />
               {notice}
@@ -292,7 +293,7 @@ function SettingsPage() {
         )}
 
         {error && (
-          <div className="flex items-center justify-between rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-xs font-semibold text-red-700 dark:text-red-300">
+          <div className="flex items-center justify-between rounded-xl border border-destructive/40 dark:border-destructive/40 bg-destructive/10 dark:bg-destructive/10 px-4 py-3 text-xs font-semibold text-destructive dark:text-destructive">
             <span className="flex items-center gap-2">
               <AlertTriangle size={14} />
               {error}
@@ -300,7 +301,7 @@ function SettingsPage() {
             <button
               type="button"
               onClick={loadData}
-              className="inline-flex items-center gap-1 rounded-lg border border-red-300 dark:border-red-800 px-2.5 py-1 text-xs font-bold hover:bg-red-100 dark:hover:bg-red-900/40 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-lg border border-destructive/40 dark:border-destructive/40 px-2.5 py-1 text-xs font-bold hover:bg-destructive/10 dark:hover:bg-destructive/10 cursor-pointer"
             >
               <RefreshCw size={12} /> Coba Lagi
             </button>
@@ -336,9 +337,7 @@ function SettingsPage() {
         </Tabs>
 
         {loading ? (
-          <div className="rounded-2xl border border-border bg-card p-8 text-center text-xs text-muted-foreground">
-            Memuat data pengguna dan konfigurasi gerai...
-          </div>
+<TableSkeleton rows={5} cols={4} />
         ) : activeTab === "users" ? (
           <div className="rounded-2xl border border-border bg-card overflow-x-auto">
             <table className="w-full text-left border-collapse">
@@ -378,11 +377,11 @@ function SettingsPage() {
                       <td className="py-3 px-4 text-foreground">{u.outletName}</td>
                       <td className="py-3 px-4">
                         {u.isActive ? (
-                          <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold">
+                          <span className="inline-flex items-center gap-1 text-foreground dark:text-muted-foreground font-semibold">
                             <CheckCircle2 size={13} /> Aktif
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-red-600 dark:text-red-400 font-semibold">
+                          <span className="inline-flex items-center gap-1 text-destructive dark:text-destructive font-semibold">
                             <XCircle size={13} /> Nonaktif
                           </span>
                         )}
@@ -457,10 +456,10 @@ function SettingsPage() {
                 <p className="text-xs text-muted-foreground">{o.address}</p>
                 <div className="flex flex-wrap gap-3 pt-1 text-xs text-muted-foreground font-mono tabular-nums">
                   <span className="inline-flex items-center gap-1">
-                    <Phone size={12} className="text-emerald-600" /> WA: {o.officialWhatsapp || "-"}
+                    <Phone size={12} className="text-foreground" /> WA: {o.officialWhatsapp || "-"}
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <MapPin size={12} className="text-blue-600" /> {o.latitude ?? "-"}, {o.longitude ?? "-"} (max{" "}
+                    <MapPin size={12} className="text-foreground" /> {o.latitude ?? "-"}, {o.longitude ?? "-"} (max{" "}
                     {o.maxDeliveryRadiusKm ?? 5} km)
                   </span>
                 </div>
