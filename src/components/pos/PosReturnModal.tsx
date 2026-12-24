@@ -223,7 +223,7 @@ export function PosReturnModal({
                 <div
                   className={`p-3 rounded-xl border text-xs font-semibold flex items-center gap-2 ${
                     feedback.type === 'success'
-                      ? 'bg-muted dark:bg-foreground border-border dark:border-border text-foreground dark:text-muted-foreground'
+                      ? 'bg-muted dark:bg-muted border-border dark:border-border text-foreground dark:text-muted-foreground'
                       : 'bg-destructive/10 dark:bg-destructive/10 border-destructive/40 dark:border-destructive/40 text-destructive dark:text-destructive'
                   }`}
                 >
@@ -268,7 +268,7 @@ export function PosReturnModal({
                                 DIRETUR / VOID
                               </span>
                             ) : (
-                              <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-primary text-foreground dark:text-muted-foreground border border-border">
+                              <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-muted text-foreground border border-border">
                                 SELESAI
                               </span>
                             )}
@@ -331,7 +331,7 @@ export function PosReturnModal({
                           </p>
                         </div>
                       ) : isConfirming ? (
-                        <div className="p-3 rounded-xl bg-muted dark:bg-foreground border border-border dark:border-border space-y-2.5">
+                        <div className="p-3 rounded-xl bg-muted dark:bg-muted border border-border dark:border-border space-y-2.5">
                           <div className="text-xs font-bold text-foreground dark:text-muted-foreground flex items-center gap-1.5">
                             <AlertTriangle className="size-3.5" />
                             <span>Konfirmasi Void / Retur &amp; Pengembalian Stok</span>
