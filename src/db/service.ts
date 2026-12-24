@@ -471,15 +471,14 @@ export class DbService {
     ];
     const extra = await DbService.getKeyValue<Array<{ id: string; name: string; slug: string }>>('admin-categories');
     const customList = extra?.payload || [];
-    const seen = new Set(defaults.map((d) => d.slug));
-    const merged = [...defaults];
-    for (const c of customList) {
-      if (!seen.has(c.slug)) {
-        merged.push(c);
-        seen.add(c.slug);
-      }
-    }
-    return merged;
+    const byId = new Map(defaults.map((d) => [d.id, d]));
+    for (const c of customList) byId.set(c.id, c);
+    const seen = new Set<string>();
+    return [...byId.values()].filter((c) => {
+      if (seen.has(c.slug)) return false;
+      seen.add(c.slug);
+      return true;
+    });
   }
 
   static async createCategory(name: string) {
@@ -496,6 +495,32 @@ export class DbService {
       created,
     ]);
     return created;
+  }
+
+  static async updateCategory(id: string, name: string) {
+    const trimmed = name.trim();
+    const slug = trimmed.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const existing = await DbService.getCategories();
+    const target = existing.find((c) => c.id === id);
+    if (!target) throw new DomainError('Kategori tidak ditemukan', 404);
+    if (existing.some((c) => c.id !== id && c.slug === slug)) {
+      throw new DomainError(`Kategori "${trimmed}" sudah ada`, 409);
+    }
+    const updated = { ...target, name: trimmed, slug };
+    const extra = await DbService.getKeyValue<typeof existing>('admin-categories');
+    const custom = (extra?.payload || []).filter((c) => c.id !== id);
+    custom.push(updated);
+    await DbService.saveKeyValue('admin-categories', '/api/admin/categories', custom);
+    return updated;
+  }
+
+  static async deleteCategory(id: string) {
+    const existing = await DbService.getCategories();
+    if (!existing.some((c) => c.id === id)) throw new DomainError('Kategori tidak ditemukan', 404);
+    const extra = await DbService.getKeyValue<typeof existing>('admin-categories');
+    const custom = (extra?.payload || []).filter((c) => c.id !== id);
+    await DbService.saveKeyValue('admin-categories', '/api/admin/categories', custom);
+    return { id };
   }
 
   static async recordAuditLog(entry: {
