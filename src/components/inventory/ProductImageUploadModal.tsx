@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Upload, Image as ImageIcon, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { X, Upload, Image as ImageIcon, CheckCircle2, AlertTriangle } from '@/components/icons';
 
 interface ProductImageUploadModalProps {
   isOpen: boolean;
