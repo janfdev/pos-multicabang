@@ -95,10 +95,10 @@ export function StoreDashboardView({
   const stats: StatItem[] = useMemo(() => {
     if (!data) {
       return [
-        { label: "Omzet Penjualan", value: loading ? "Memuat..." : "-", delta: "Sinkronisasi" },
-        { label: "Stok Fisik", value: loading ? "Memuat..." : "-", delta: "Sinkronisasi" },
-        { label: "Mutasi & Logistik", value: loading ? "Memuat..." : "-", delta: "Sinkronisasi" },
-        { label: "Pesanan & Alert", value: loading ? "Memuat..." : "-", delta: "Sinkronisasi" },
+        { label: "Omzet Penjualan", value: "-", delta: "Sinkronisasi" },
+        { label: "Stok Fisik", value: "-", delta: "Sinkronisasi" },
+        { label: "Mutasi & Logistik", value: "-", delta: "Sinkronisasi" },
+        { label: "Pesanan & Alert", value: "-", delta: "Sinkronisasi" },
       ];
     }
 
@@ -379,7 +379,7 @@ export function StoreDashboardView({
               onClick={() => onSelectMode("hq")}
               className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                 mode === "hq"
-                  ? "bg-purple-600 text-white shadow-xs"
+                  ? "bg-primary text-primary-foreground shadow-xs"
                   : "bg-card border border-border text-muted-foreground hover:bg-muted"
               }`}
             >
@@ -394,7 +394,7 @@ export function StoreDashboardView({
               }}
               className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                 mode === "toko-1"
-                  ? "bg-blue-600 text-white shadow-xs"
+                  ? "bg-primary text-primary-foreground shadow-xs"
                   : "bg-card border border-border text-muted-foreground hover:bg-muted"
               }`}
             >
@@ -409,7 +409,7 @@ export function StoreDashboardView({
               }}
               className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                 mode === "toko-2"
-                  ? "bg-emerald-600 text-white shadow-xs"
+                  ? "bg-primary text-primary-foreground shadow-xs"
                   : "bg-card border border-border text-muted-foreground hover:bg-muted"
               }`}
             >
@@ -438,7 +438,7 @@ export function StoreDashboardView({
       </div>
 
       {error && (
-        <div className="mx-6 p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 flex items-center justify-between gap-3 text-xs text-rose-800 dark:text-rose-300">
+        <div className="mx-6 p-3.5 rounded-2xl bg-destructive/10 dark:bg-destructive/10 border border-destructive/40 dark:border-destructive/40 flex items-center justify-between gap-3 text-xs text-destructive dark:text-destructive">
           <div className="flex items-center gap-2 font-semibold">
             <AlertTriangle size={15} className="shrink-0" />
             <span>{error}</span>
@@ -446,14 +446,14 @@ export function StoreDashboardView({
           <button
             type="button"
             onClick={loadAnalytics}
-            className="px-3 py-1 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer"
+            className="px-3 py-1 rounded-xl bg-destructive hover:bg-destructive text-primary-foreground text-xs font-bold cursor-pointer"
           >
             Coba Lagi
           </button>
         </div>
       )}
 
-      <StatsCards stats={stats} />
+      <StatsCards stats={stats} loading={loading && !data} />
 
       <SalesTrendChart
         data={data?.salesTrend}
