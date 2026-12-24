@@ -62,10 +62,10 @@ interface AdminOutlet {
 }
 
 const ROLE_BADGE_MAP: Record<string, string> = {
-  OWNER: "bg-muted text-foreground dark:bg-foreground dark:text-muted-foreground border-border dark:border-border",
-  WAREHOUSE: "bg-muted text-foreground dark:bg-foreground dark:text-muted-foreground border-border dark:border-border",
-  CASHIER: "bg-muted text-foreground dark:bg-foreground dark:text-muted-foreground border-border dark:border-border",
-  BRANCH_STAFF: "bg-muted text-foreground dark:bg-foreground dark:text-muted-foreground border-border dark:border-border",
+  OWNER: "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border-border dark:border-border",
+  WAREHOUSE: "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border-border dark:border-border",
+  CASHIER: "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border-border dark:border-border",
+  BRANCH_STAFF: "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border-border dark:border-border",
   CUSTOMER: "bg-muted text-foreground bg-card text-foreground border-border",
 };
 
@@ -247,7 +247,7 @@ function SettingsPage() {
     return (
       <DashboardLayout title="Pengaturan RBAC & Gerai">
         <div className="p-6 max-w-2xl mx-auto">
-          <div className="rounded-2xl border border-border dark:border-border bg-muted dark:bg-foreground p-6 flex items-start gap-3">
+          <div className="rounded-2xl border border-border dark:border-border bg-muted dark:bg-muted p-6 flex items-start gap-3">
             <AlertTriangle className="size-5 text-foreground shrink-0 mt-0.5" />
             <div>
               <h2 className="text-sm font-bold text-foreground dark:text-muted-foreground">
@@ -281,7 +281,7 @@ function SettingsPage() {
     >
       <div className="p-4 sm:p-6 max-w-6xl mx-auto space-y-5">
         {notice && (
-          <div className="flex items-center justify-between rounded-xl border border-border dark:border-border bg-muted dark:bg-foreground px-4 py-2.5 text-xs font-semibold text-foreground dark:text-muted-foreground">
+          <div className="flex items-center justify-between rounded-xl border border-border dark:border-border bg-muted dark:bg-muted px-4 py-2.5 text-xs font-semibold text-foreground dark:text-muted-foreground">
             <span className="flex items-center gap-2">
               <CheckCircle2 size={14} />
               {notice}
