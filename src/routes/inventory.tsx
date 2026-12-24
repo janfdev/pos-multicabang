@@ -141,8 +141,8 @@ function InventoryPage() {
             <span
               className={`p-1.5 rounded-lg ${
                 targetOutletId === 'toko-1'
-                  ? 'bg-primary text-foreground dark:text-muted-foreground'
-                  : 'bg-primary text-foreground dark:text-muted-foreground'
+                  ? 'bg-muted text-foreground'
+                  : 'bg-muted text-foreground'
               }`}
             >
               <Boxes className="size-4" />
@@ -187,7 +187,7 @@ function InventoryPage() {
           </span>
 
           {lowStockCountToko2 > 0 && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary border border-border text-foreground dark:text-muted-foreground text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary border border-border text-primary-foreground dark:text-muted-foreground text-xs font-semibold">
               <AlertTriangle className="size-3.5 text-foreground dark:text-muted-foreground" />
               <span>{lowStockCountToko2} Menipis di Toko 2</span>
             </span>
@@ -244,7 +244,7 @@ function InventoryPage() {
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
                 scope === 'MATRIX'
                   ? 'bg-primary text-primary-foreground shadow-xs font-bold'
-                  : 'text-muted-foreground hover:text-foreground'
+                  : 'text-muted-foreground hover:text-primary-foreground'
               }`}
             >
               <Layers className="size-3.5" />
@@ -257,7 +257,7 @@ function InventoryPage() {
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
                 scope === 'STOCK_CARD'
                   ? 'bg-primary text-primary-foreground shadow-xs font-bold'
-                  : 'text-muted-foreground hover:text-foreground'
+                  : 'text-muted-foreground hover:text-primary-foreground'
               }`}
             >
               <ClipboardCheck className="size-3.5" />
@@ -284,7 +284,7 @@ function InventoryPage() {
             onClick={() => setOnlyLowStock(!onlyLowStock)}
             className={`px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 ${
               onlyLowStock
-                ? 'bg-primary border-border text-foreground dark:text-muted-foreground shadow-xs'
+                ? 'bg-primary border-border text-primary-foreground dark:text-muted-foreground shadow-xs'
                 : 'bg-card border-border text-muted-foreground hover:text-foreground'
             }`}
           >
@@ -483,7 +483,7 @@ function InventoryPage() {
                                 {row.product.sku}
                               </span>
                               {row.product.allowDecimal && (
-                                <span className="rounded bg-primary px-1 py-0.2 text-xs font-bold text-foreground dark:text-muted-foreground">
+                                <span className="rounded bg-primary px-1 py-0.2 text-xs font-bold text-primary-foreground dark:text-muted-foreground">
                                   CURAH
                                 </span>
                               )}
@@ -522,12 +522,12 @@ function InventoryPage() {
                       {scope === 'TOKO_1' ? (
                         <>
                           <td className="p-3.5 text-center">
-                            <span className="inline-block px-2.5 py-1 rounded-lg bg-primary text-foreground dark:text-muted-foreground font-mono font-bold tabular-nums">
+                            <span className="inline-block px-2.5 py-1 rounded-lg bg-muted text-foreground font-mono font-bold tabular-nums">
                               {row.toko1Stock} {row.product.unit}
                             </span>
                           </td>
                           <td className="p-3.5 text-center">
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary text-foreground dark:text-muted-foreground border border-border">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-muted text-foreground border border-border">
                               <CheckCircle2 className="size-3" />
                               <span>Gudang Siap</span>
                             </span>
@@ -555,8 +555,8 @@ function InventoryPage() {
                             <span
                               className={`inline-block px-2.5 py-1 rounded-lg font-mono font-bold tabular-nums ${
                                 isT2Low
-                                  ? 'bg-primary text-foreground dark:text-muted-foreground border border-border'
-                                  : 'bg-primary text-foreground dark:text-muted-foreground border border-border'
+                                  ? 'bg-muted text-foreground border border-border'
+                                  : 'bg-muted text-foreground border border-border'
                               }`}
                             >
                               {row.toko2Stock} {row.product.unit}
@@ -567,12 +567,12 @@ function InventoryPage() {
                           </td>
                           <td className="p-3.5 text-center">
                             {isT2Low ? (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary text-foreground dark:text-muted-foreground border border-border">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-muted text-foreground border border-border">
                                 <AlertTriangle className="size-3" />
                                 <span>Menipis</span>
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary text-foreground dark:text-muted-foreground border border-border">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-muted text-foreground border border-border">
                                 <CheckCircle2 className="size-3" />
                                 <span>Aman</span>
                               </span>
@@ -588,7 +588,7 @@ function InventoryPage() {
                               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors ${
                                 isT2Low
                                   ? 'bg-primary hover:bg-primary text-primary-foreground shadow-xs'
-                                  : 'bg-muted text-foreground hover:bg-muted'
+                                  : 'bg-muted text-primary-foreground hover:bg-muted'
                               }`}
                             >
                               <span>Minta Tambah</span>
@@ -602,7 +602,7 @@ function InventoryPage() {
                             <span
                               className={`inline-block px-2.5 py-1 rounded-lg font-mono font-bold tabular-nums ${
                                 isCurrentLow
-                                  ? 'bg-primary text-foreground dark:text-muted-foreground border border-border'
+                                  ? 'bg-muted text-foreground border border-border'
                                   : 'bg-muted text-foreground'
                               }`}
                             >
@@ -614,12 +614,12 @@ function InventoryPage() {
                           </td>
                           <td className="p-3.5 text-center">
                             {isCurrentLow ? (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary text-foreground dark:text-muted-foreground border border-border">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-muted text-foreground border border-border">
                                 <AlertTriangle className="size-3" />
                                 <span>Perlu Restock</span>
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary text-foreground dark:text-muted-foreground border border-border">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-muted text-foreground border border-border">
                                 <CheckCircle2 className="size-3" />
                                 <span>Stok Tersedia</span>
                               </span>
@@ -647,8 +647,8 @@ function InventoryPage() {
                             <span
                               className={`inline-block px-2.5 py-1 rounded-lg font-mono font-bold tabular-nums ${
                                 isT2Low
-                                  ? 'bg-primary text-foreground dark:text-muted-foreground border border-border'
-                                  : 'bg-primary text-foreground dark:text-muted-foreground border border-border'
+                                  ? 'bg-muted text-foreground border border-border'
+                                  : 'bg-muted text-foreground border border-border'
                               }`}
                             >
                               {row.toko2Stock} {row.product.unit}
@@ -656,12 +656,12 @@ function InventoryPage() {
                           </td>
                           <td className="p-3.5 text-center">
                             {isT2Low ? (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary text-foreground dark:text-muted-foreground border border-border">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-muted text-foreground border border-border">
                                 <AlertTriangle className="size-3 text-foreground dark:text-muted-foreground" />
                                 <span>Minta Tambah</span>
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary text-foreground dark:text-muted-foreground border border-border">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-muted text-foreground border border-border">
                                 <CheckCircle2 className="size-3 text-foreground dark:text-muted-foreground" />
                                 <span>Aman</span>
                               </span>
@@ -674,7 +674,7 @@ function InventoryPage() {
                               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
                                 isT2Low
                                   ? 'bg-primary hover:bg-primary text-primary-foreground shadow-xs'
-                                  : 'bg-muted hover:bg-muted text-foreground'
+                                  : 'bg-muted hover:bg-muted text-primary-foreground'
                               }`}
                             >
                               <span>Minta Suplai</span>
