@@ -10,7 +10,7 @@ import {
   Receipt,
   Ban,
   ShieldAlert,
-} from 'lucide-react';
+} from '@/components/icons';
 import { OutletId } from '@/lib/outletStore';
 import { playBeep } from '@/lib/audio';
 import { DatePicker } from '@/components/ui/date-picker';
