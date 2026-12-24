@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { AppSelect } from "@/components/ui/app-select";
 import { motion, AnimatePresence, type Variants } from "motion/react";
 import {
   Search,
@@ -17,7 +18,7 @@ import {
   X,
   Trash2,
   MoreHorizontal,
-} from "lucide-react";
+} from '@/components/icons';
 
 export type ColumnDef = {
   key: string;
@@ -214,21 +215,7 @@ export function BagTable({
           </div>
 
           {statusOptions.length > 2 && (
-            <select
-              value={statusFilter}
-              aria-label="Filter status"
-              onChange={(e) => {
-                setStatusFilter(e.target.value);
-                setPage(1);
-              }}
-              className="rounded-xl border border-border bg-card px-3 py-1.5 text-base sm:text-xs font-semibold text-foreground whitespace-nowrap shrink-0 min-w-[135px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
-            >
-              {statusOptions.map((opt) => (
-                <option key={opt} value={opt}>
-                  {opt === "ALL" ? "Semua Status" : opt}
-                </option>
-              ))}
-            </select>
+            <AppSelect value={statusFilter} ariaLabel="Filter status" onValueChange={(v) => { setStatusFilter(v); setPage(1); }} options={statusOptions.map((opt) => ({ value: opt, label: opt === "ALL" ? "Semua Status" : opt }))} className="rounded-xl text-xs font-semibold min-w-[135px]" />
           )}
         </div>
 
