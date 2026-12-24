@@ -193,7 +193,7 @@ export function MidtransQrisModal({
           {/* Header */}
           <div className="flex items-center justify-between border-b border-border pb-3">
             <div className="flex items-center gap-2 text-left">
-              <div className="size-8 rounded-xl bg-primary text-foreground dark:text-muted-foreground flex items-center justify-center">
+              <div className="size-8 rounded-xl bg-muted text-foreground flex items-center justify-center">
                 <QrCode className="size-4" />
               </div>
               <div>
@@ -224,7 +224,7 @@ export function MidtransQrisModal({
           )}
 
           {statusMessage && !error && (
-            <div className="p-2 bg-primary border border-border rounded-xl text-foreground dark:text-muted-foreground text-xs font-medium">
+            <div className="p-2 bg-primary border border-border rounded-xl text-primary-foreground dark:text-muted-foreground text-xs font-medium">
               {statusMessage}
             </div>
           )}
@@ -239,14 +239,14 @@ export function MidtransQrisModal({
               {formatRupiah(grossAmount)}
             </div>
             <div className="flex items-center justify-center gap-2">
-              <span className="inline-block px-2 py-0.5 rounded-full text-xs font-mono bg-primary text-foreground dark:text-muted-foreground font-bold">
+              <span className="inline-block px-2 py-0.5 rounded-full text-xs font-mono bg-muted text-foreground font-bold">
                 ID: {orderId}
               </span>
               <span
                 className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-mono font-bold tabular-nums ${
                   isExpired
                     ? 'bg-destructive text-destructive dark:text-destructive'
-                    : 'bg-primary text-foreground dark:text-muted-foreground'
+                    : 'bg-muted text-foreground'
                 }`}
               >
                 <Clock className="size-3" />
@@ -296,7 +296,7 @@ export function MidtransQrisModal({
               type="button"
               disabled={isCheckingStatus}
               onClick={handleCheckStatus}
-              className="w-full py-2 px-3 rounded-xl border border-border bg-primary hover:bg-primary text-foreground dark:text-muted-foreground font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-all disabled:opacity-50"
+              className="w-full py-2 px-3 rounded-xl border border-border bg-primary hover:bg-muted text-primary-foreground font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-all disabled:opacity-50"
             >
               <RefreshCw className={`size-3.5 ${isCheckingStatus ? 'animate-spin' : ''}`} />
               <span>{isCheckingStatus ? 'Memeriksa Status...' : 'Cek Status Pembayaran'}</span>
