@@ -20,7 +20,7 @@ import {
   LogOut,
   Crown,
   Users,
-} from "lucide-react";
+} from '@/components/icons';
 import { authStore, UserProfile } from "@/lib/authStore";
 import { OUTLET_CONFIG, outletStore } from "@/lib/outletStore";
 import { useOnlineOrderAlerts } from "@/lib/useOnlineOrderAlerts";
