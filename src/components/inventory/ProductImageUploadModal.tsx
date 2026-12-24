@@ -156,7 +156,7 @@ export function ProductImageUploadModal({
             )}
 
             {successMsg && (
-              <div className="p-3 rounded-xl bg-muted dark:bg-foreground border border-border dark:border-border text-xs text-foreground dark:text-muted-foreground font-semibold flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-muted dark:bg-muted border border-border dark:border-border text-xs text-foreground dark:text-muted-foreground font-semibold flex items-center gap-2">
                 <CheckCircle2 className="size-4 shrink-0" />
                 <span>{successMsg}</span>
               </div>
