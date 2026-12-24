@@ -459,7 +459,7 @@ function PosPage() {
           <div>
             <h1 className="font-extrabold text-base text-foreground tracking-tight flex items-center gap-2">
               <span>Terminal Kasir POS</span>
-              <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-primary text-foreground dark:text-muted-foreground border border-border">
+              <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-muted text-foreground border border-border">
                 Live POS
               </span>
             </h1>
@@ -507,7 +507,7 @@ function PosPage() {
             onClick={() => setIsShiftModalOpen(true)}
             className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer ${
               currentShift
-                ? 'bg-muted dark:bg-foreground border-border dark:border-border text-foreground dark:text-muted-foreground'
+                ? 'bg-muted dark:bg-muted border-border dark:border-border text-foreground dark:text-muted-foreground'
                 : 'bg-muted border-border text-foreground'
             }`}
           >
@@ -708,8 +708,8 @@ function PosPage() {
                           isOutOfStock
                             ? 'bg-destructive text-destructive dark:text-destructive'
                             : p.isLow
-                            ? 'bg-primary text-foreground dark:text-muted-foreground font-black'
-                            : 'bg-primary text-foreground dark:text-muted-foreground'
+                            ? 'bg-muted text-foreground font-black'
+                            : 'bg-muted text-foreground'
                         }`}
                       >
                         {p.stock} {p.unit}
@@ -742,7 +742,7 @@ function PosPage() {
                 <button
                   type="button"
                   onClick={openPullModal}
-                  className="px-2.5 py-1 rounded-lg bg-primary text-foreground dark:text-muted-foreground border border-border text-xs font-bold hover:bg-primary cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-muted text-foreground border border-border text-xs font-bold hover:bg-primary cursor-pointer"
                 >
                   Tarik Pesanan #SMB
                 </button>
@@ -763,7 +763,7 @@ function PosPage() {
             </div>
 
             {pulledOnlineOrder && (
-              <div className="rounded-xl bg-muted dark:bg-foreground border border-border dark:border-border px-3 py-2 text-xs flex items-center justify-between">
+              <div className="rounded-xl bg-muted dark:bg-muted border border-border dark:border-border px-3 py-2 text-xs flex items-center justify-between">
                 <span>
                   Terhubung ke <strong className="font-mono">{pulledOnlineOrder.orderNumber}</strong> ({pulledOnlineOrder.customerName})
                 </span>
@@ -880,7 +880,7 @@ function PosPage() {
                   className={`min-h-10 p-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                     posPaymentMethod === 'CASH'
                       ? 'bg-primary text-primary-foreground border-primary shadow-2xs'
-                      : 'bg-card text-foreground border-border'
+                      : 'bg-card text-primary-foreground border-border'
                   }`}
                 >
                   <Wallet className="size-3.5" />
@@ -892,7 +892,7 @@ function PosPage() {
                   className={`min-h-10 p-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                     posPaymentMethod === 'QRIS'
                       ? 'bg-primary text-primary-foreground border-border shadow-2xs'
-                      : 'bg-card text-foreground border-border'
+                      : 'bg-card text-primary-foreground border-border'
                   }`}
                 >
                   <QrCode className="size-3.5" />
@@ -949,7 +949,7 @@ function PosPage() {
                 )}
               </>
             ) : (
-              <div className="p-3 rounded-xl bg-primary border border-border text-foreground dark:text-muted-foreground text-xs space-y-1">
+              <div className="p-3 rounded-xl bg-primary border border-border text-primary-foreground dark:text-muted-foreground text-xs space-y-1">
                 <div className="flex items-center gap-1.5 font-bold">
                   <QrCode className="size-3.5" />
                   <span>Midtrans Sandbox Gateway</span>
@@ -976,7 +976,7 @@ function PosPage() {
 
           {/* Struk Digital Ringkas */}
           {lastOrder && (
-            <div className="p-4 bg-muted dark:bg-foreground border border-border dark:border-border rounded-2xl text-xs space-y-2.5">
+            <div className="p-4 bg-muted dark:bg-muted border border-border dark:border-border rounded-2xl text-xs space-y-2.5">
               <div className="flex items-center justify-between border-b border-border dark:border-border pb-2">
                 <div className="flex items-center gap-1.5 font-black text-foreground dark:text-muted-foreground">
                   <Receipt className="size-4 text-foreground dark:text-muted-foreground" />
