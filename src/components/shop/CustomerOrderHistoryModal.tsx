@@ -54,19 +54,19 @@ interface CustomerOrderHistoryModalProps {
 const STATUS_META: Record<string, { label: string; badgeClass: string }> = {
   PENDING: {
     label: 'Menunggu Konfirmasi',
-    badgeClass: 'bg-primary text-foreground dark:text-muted-foreground border-border',
+    badgeClass: 'bg-muted text-foreground border-border',
   },
   PROCESSING: {
     label: 'Sedang Diproses',
-    badgeClass: 'bg-primary text-foreground dark:text-muted-foreground border-border',
+    badgeClass: 'bg-muted text-foreground border-border',
   },
   READY: {
     label: 'Siap Diambil / Dikirim',
-    badgeClass: 'bg-primary text-foreground dark:text-muted-foreground border-border',
+    badgeClass: 'bg-muted text-foreground border-border',
   },
   COMPLETED: {
     label: 'Selesai',
-    badgeClass: 'bg-primary text-foreground dark:text-muted-foreground border-border',
+    badgeClass: 'bg-muted text-foreground border-border',
   },
   CANCELLED: {
     label: 'Dibatalkan',
@@ -291,7 +291,7 @@ export function CustomerOrderHistoryModal({
             <div className="flex-1 overflow-y-auto p-5 space-y-3">
               {/* Reorder Warnings / Feedback */}
               {reorderWarnings.length > 0 && (
-                <div className="p-3 rounded-xl bg-muted dark:bg-foreground border border-border dark:border-border space-y-1">
+                <div className="p-3 rounded-xl bg-muted dark:bg-muted border border-border dark:border-border space-y-1">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-foreground dark:text-muted-foreground">
                     <AlertTriangle className="size-3.5 shrink-0" />
                     <span>Catatan Validasi Ulang Stok &amp; Harga:</span>
@@ -426,7 +426,7 @@ export function CustomerOrderHistoryModal({
                           href={buildWhatsAppFollowUp(order)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 py-2 px-3 rounded-xl border border-border bg-primary hover:bg-primary text-foreground dark:text-muted-foreground text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+                          className="flex-1 py-2 px-3 rounded-xl border border-border bg-primary hover:bg-muted text-primary-foreground text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
                         >
                           <MessageCircle className="size-3.5" />
                           <span>Chat Ulang WA</span>
