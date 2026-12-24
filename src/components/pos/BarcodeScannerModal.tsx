@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Camera, X, Barcode, Check } from 'lucide-react';
+import { Camera, X, Barcode, Check } from '@/components/icons';
 import { playBeep } from '@/lib/audio';
 
 export function BarcodeScannerModal({
