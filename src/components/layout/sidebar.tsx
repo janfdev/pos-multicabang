@@ -49,9 +49,9 @@ export function getSidebarConfig(user: UserProfile | null) {
       storeAddress: info.address,
       roleTitle: user.roleLabel,
       accent: "blue" as const,
-      accentStripe: "from-blue-600 via-indigo-500 to-cyan-400",
-      badgeColor: "bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30",
-      storeBadgeColor: "bg-blue-500/20 text-blue-700 dark:text-blue-300 border border-blue-500/40",
+      accentStripe: "from-muted via-muted to-transparent",
+      badgeColor: "bg-primary text-foreground dark:text-muted-foreground border border-border",
+      storeBadgeColor: "bg-primary text-foreground dark:text-muted-foreground border border-border",
       dashboardSectionLabel: "Operasional Toko 1",
       dashboardMenu: [
         { label: "Dashboard Toko 1", path: "/dashboard", search: { outlet: "toko-1" }, icon: Building2 },
@@ -79,9 +79,9 @@ export function getSidebarConfig(user: UserProfile | null) {
       storeAddress: info.address,
       roleTitle: user.roleLabel,
       accent: "emerald" as const,
-      accentStripe: "from-emerald-500 via-teal-500 to-green-400",
-      badgeColor: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30",
-      storeBadgeColor: "bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40",
+      accentStripe: "from-muted via-muted to-transparent",
+      badgeColor: "bg-primary text-foreground dark:text-muted-foreground border border-border",
+      storeBadgeColor: "bg-primary text-foreground dark:text-muted-foreground border border-border",
       dashboardSectionLabel: "Operasional Toko 2",
       dashboardMenu: [
         { label: "Dashboard Toko 2", path: "/dashboard", search: { outlet: "toko-2" }, icon: Store },
@@ -108,9 +108,9 @@ export function getSidebarConfig(user: UserProfile | null) {
     storeAddress: "Toko 1 (Pemuda) & Toko 2 (Kesambi)",
     roleTitle: user?.roleLabel || "Pemilik / Super Admin",
     accent: "purple" as const,
-    accentStripe: "from-purple-600 via-violet-500 to-pink-500",
-    badgeColor: "bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30",
-    storeBadgeColor: "bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-500/40",
+    accentStripe: "from-muted via-muted to-transparent",
+    badgeColor: "bg-primary text-foreground dark:text-muted-foreground border border-border",
+    storeBadgeColor: "bg-primary text-foreground dark:text-muted-foreground border border-border",
     dashboardSectionLabel: "Dashboard per Cabang",
     dashboardMenu: [
       { label: "Dashboard HQ (Semua)", path: "/dashboard", search: { outlet: "hq" }, icon: LayoutGrid },
@@ -143,36 +143,36 @@ function getNavStyles(accent: "blue" | "emerald" | "purple") {
   if (accent === "blue") {
     return {
       activeClass:
-        "bg-blue-50/90 text-blue-900 dark:bg-blue-950/50 dark:text-blue-100 border border-blue-200/60 dark:border-blue-800/40 font-bold shadow-2xs",
-      activeIcon: "text-blue-600 dark:text-blue-400",
-      activeBar: "bg-blue-600 dark:bg-blue-400",
+        "bg-muted text-foreground dark:bg-foreground dark:text-muted-foreground border border-border dark:border-border font-bold shadow-2xs",
+      activeIcon: "text-foreground dark:text-muted-foreground",
+      activeBar: "bg-primary dark:bg-primary",
       hoverClass:
-        "text-muted-foreground hover:bg-blue-50/60 hover:text-blue-800 dark:text-muted-foreground dark:hover:bg-blue-950/30 dark:hover:text-blue-200",
-      hoverIcon: "text-muted-foreground group-hover:text-blue-600 dark:text-muted-foreground dark:group-hover:text-blue-400",
-      badgeColor: "bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30",
+        "text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground dark:hover:bg-foreground dark:hover:text-muted-foreground",
+      hoverIcon: "text-muted-foreground group-hover:text-foreground dark:text-muted-foreground dark:group-hover:text-muted-foreground",
+      badgeColor: "bg-primary text-foreground dark:text-muted-foreground border border-border",
     };
   }
   if (accent === "emerald") {
     return {
       activeClass:
-        "bg-emerald-50/90 text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-100 border border-emerald-200/60 dark:border-emerald-800/40 font-bold shadow-2xs",
-      activeIcon: "text-emerald-600 dark:text-emerald-400",
-      activeBar: "bg-emerald-500 dark:bg-emerald-400",
+        "bg-muted text-foreground dark:bg-foreground dark:text-muted-foreground border border-border dark:border-border font-bold shadow-2xs",
+      activeIcon: "text-foreground dark:text-muted-foreground",
+      activeBar: "bg-primary dark:bg-primary",
       hoverClass:
-        "text-muted-foreground hover:bg-emerald-50/60 hover:text-emerald-800 dark:text-muted-foreground dark:hover:bg-emerald-950/30 dark:hover:text-emerald-200",
-      hoverIcon: "text-muted-foreground group-hover:text-emerald-600 dark:text-muted-foreground dark:group-hover:text-emerald-400",
-      badgeColor: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30",
+        "text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground dark:hover:bg-foreground dark:hover:text-muted-foreground",
+      hoverIcon: "text-muted-foreground group-hover:text-foreground dark:text-muted-foreground dark:group-hover:text-muted-foreground",
+      badgeColor: "bg-primary text-foreground dark:text-muted-foreground border border-border",
     };
   }
   return {
     activeClass:
-      "bg-purple-50/90 text-purple-900 dark:bg-purple-950/50 dark:text-purple-100 border border-purple-200/60 dark:border-purple-800/40 font-bold shadow-2xs",
-    activeIcon: "text-purple-600 dark:text-purple-400",
-    activeBar: "bg-purple-600 dark:bg-purple-400",
+      "bg-muted text-foreground dark:bg-foreground dark:text-muted-foreground border border-border dark:border-border font-bold shadow-2xs",
+    activeIcon: "text-foreground dark:text-muted-foreground",
+    activeBar: "bg-primary dark:bg-primary",
     hoverClass:
-      "text-muted-foreground hover:bg-purple-50/60 hover:text-purple-800 dark:text-muted-foreground dark:hover:bg-purple-950/30 dark:hover:text-purple-200",
-    hoverIcon: "text-muted-foreground group-hover:text-purple-600 dark:text-muted-foreground dark:group-hover:text-purple-400",
-    badgeColor: "bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30",
+      "text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground dark:hover:bg-foreground dark:hover:text-muted-foreground",
+    hoverIcon: "text-muted-foreground group-hover:text-foreground dark:text-muted-foreground dark:group-hover:text-muted-foreground",
+    badgeColor: "bg-primary text-foreground dark:text-muted-foreground border border-border",
   };
 }
 
@@ -280,7 +280,7 @@ export function Sidebar({
           {item.label}
         </span>
         {item.path === "/online-orders" && pendingCount > 0 ? (
-          <span className="rounded-full px-2 py-0.2 text-xs font-bold bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30 motion-safe:animate-pulse shrink-0">
+          <span className="rounded-full px-2 py-0.2 text-xs font-bold bg-destructive text-destructive dark:text-destructive border border-destructive/40 motion-safe:animate-pulse shrink-0">
             {pendingCount} Baru
           </span>
         ) : item.badge ? (
@@ -325,7 +325,7 @@ export function Sidebar({
               type="button"
               onClick={onCloseMobile}
               aria-label="Tutup menu navigasi"
-              className="lg:hidden flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+              className="lg:hidden flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
             >
               <X size={16} aria-hidden="true" />
             </button>
@@ -360,7 +360,7 @@ export function Sidebar({
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari menu..."
             aria-label="Cari menu navigasi"
-            className="w-full rounded-lg bg-muted py-1.5 pl-8 pr-7 text-base sm:text-xs text-foreground placeholder:text-muted-foreground dark:placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+            className="w-full rounded-lg bg-muted py-1.5 pl-8 pr-7 text-base sm:text-xs text-foreground placeholder:text-muted-foreground dark:placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
           />
           {search && (
             <button
@@ -459,7 +459,7 @@ export function Sidebar({
           type="button"
           disabled={loggingOut}
           onClick={handleLogout}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-rose-200/80 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/30 px-3 py-2 text-xs font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-950/50 transition-colors cursor-pointer disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-destructive/40 dark:border-destructive/40 bg-destructive/10 dark:bg-destructive/10 px-3 py-2 text-xs font-semibold text-destructive dark:text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 transition-colors cursor-pointer disabled:opacity-50"
         >
           <LogOut size={13} />
           <span>{loggingOut ? "Keluar..." : "Keluar Akun"}</span>
