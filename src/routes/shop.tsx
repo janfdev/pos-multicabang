@@ -35,7 +35,7 @@ import {
   BadgeCheck,
   Download,
   ClipboardList,
-} from 'lucide-react';
+} from '@/components/icons';
 import { ThemeSwitch } from '@/components/ui/theme-switch';
 import { authStore, UserProfile } from '@/lib/authStore';
 import { playBeep } from '@/lib/audio';
