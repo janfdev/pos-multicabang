@@ -36,7 +36,7 @@ export function CompletedOrderModal({
             exit={{ opacity: 0, scale: 0.94 }}
             className="bg-card rounded-3xl max-w-md w-full p-6 shadow-2xl border border-border space-y-4 text-center"
           >
-            <div className="size-14 rounded-full bg-primary text-foreground dark:text-muted-foreground flex items-center justify-center mx-auto">
+            <div className="size-14 rounded-full bg-muted text-foreground flex items-center justify-center mx-auto">
               <CheckCircle2 className="size-8" />
             </div>
 
