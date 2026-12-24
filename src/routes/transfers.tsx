@@ -375,8 +375,8 @@ function TransfersPage() {
             ))}
           </div>
         ) : loadError && transfers.length === 0 ? (
-          <div className="p-10 text-center space-y-3 bg-card border border-rose-200 dark:border-rose-900/50 rounded-2xl shadow-xs">
-            <p className="text-xs font-semibold text-rose-600 dark:text-rose-400">{loadError}</p>
+          <div className="p-10 text-center space-y-3 bg-card border border-destructive/40 dark:border-destructive/40 rounded-2xl shadow-xs">
+            <p className="text-xs font-semibold text-destructive dark:text-destructive">{loadError}</p>
             <button
               type="button"
               onClick={loadData}
@@ -413,8 +413,8 @@ function TransfersPage() {
                       <span
                         className={`px-2 py-0.5 rounded-md text-xs font-semibold border ${
                           isReverse
-                            ? 'bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/20'
-                            : 'bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/20'
+                            ? 'bg-primary text-foreground dark:text-muted-foreground border-border'
+                            : 'bg-primary text-foreground dark:text-muted-foreground border-border'
                         }`}
                       >
                         {typeLabel}
@@ -447,12 +447,12 @@ function TransfersPage() {
                     variant="outline"
                     className={`rounded-full text-xs font-semibold self-start ${
                       t.status === 'REQUESTED'
-                        ? 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30'
+                        ? 'bg-primary text-foreground dark:text-muted-foreground border-border'
                         : t.status === 'DISPATCHED'
-                        ? 'bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/30'
+                        ? 'bg-primary text-foreground dark:text-muted-foreground border-border'
                         : t.status === 'CANCELLED'
-                        ? 'bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-500/30'
-                        : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20'
+                        ? 'bg-destructive text-destructive dark:text-destructive border-destructive/40'
+                        : 'bg-primary text-foreground dark:text-muted-foreground border-border'
                     }`}
                   >
                     {t.status === 'REQUESTED'
@@ -470,7 +470,7 @@ function TransfersPage() {
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                     {/* Stage 1 */}
                     <div className="flex items-start gap-2.5">
-                      <div className="size-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                      <div className="size-5 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold shrink-0">
                         1
                       </div>
                       <div>
@@ -491,7 +491,7 @@ function TransfersPage() {
                       <div
                         className={`size-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
                           t.dispatchedAt
-                            ? 'bg-blue-600 text-white'
+                            ? 'bg-primary text-primary-foreground'
                             : 'bg-muted text-muted-foreground'
                         }`}
                       >
@@ -503,7 +503,7 @@ function TransfersPage() {
                           <span>{t.dispatchedAt ? 'Dikirim via Kurir' : 'Menunggu Pengiriman'}</span>
                         </span>
                         {t.courierName && (
-                          <span className="text-xs text-blue-600 dark:text-blue-400 font-medium block">
+                          <span className="text-xs text-foreground dark:text-muted-foreground font-medium block">
                             Kurir: {t.courierName}
                           </span>
                         )}
@@ -523,7 +523,7 @@ function TransfersPage() {
                       <div
                         className={`size-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
                           t.receivedAt
-                            ? 'bg-emerald-600 text-white'
+                            ? 'bg-primary text-primary-foreground'
                             : 'bg-muted text-muted-foreground'
                         }`}
                       >
@@ -535,7 +535,7 @@ function TransfersPage() {
                           <span>{t.receivedAt ? 'Diterima & Selesai' : 'Menunggu Penerimaan'}</span>
                         </span>
                         {t.receivedBy && (
-                          <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium block">
+                          <span className="text-xs text-foreground dark:text-muted-foreground font-medium block">
                             Oleh: {t.receivedBy}
                           </span>
                         )}
@@ -568,17 +568,17 @@ function TransfersPage() {
                             Diminta: <strong className="text-foreground font-bold">{item.qtyRequested}</strong>
                           </span>
                           {item.qtyDispatched > 0 && (
-                            <span className="text-blue-600 dark:text-blue-400">
+                            <span className="text-foreground dark:text-muted-foreground">
                               Dikirim: <strong className="font-bold">{item.qtyDispatched}</strong>
                             </span>
                           )}
                           {(t.status === 'RECEIVED' || item.qtyReceived > 0) && (
-                            <span className="text-emerald-600 dark:text-emerald-400">
+                            <span className="text-foreground dark:text-muted-foreground">
                               Diterima: <strong className="font-bold">{item.qtyReceived}</strong>
                             </span>
                           )}
                           {t.status === 'RECEIVED' && item.qtyDispatched > 0 && item.qtyReceived < item.qtyDispatched && (
-                            <span className="text-rose-600 dark:text-rose-400">
+                            <span className="text-destructive dark:text-destructive">
                               Rusak/Selisih: <strong className="font-bold">{item.qtyDispatched - item.qtyReceived}</strong>
                             </span>
                           )}
@@ -612,7 +612,7 @@ function TransfersPage() {
                               variant="outline"
                               size="sm"
                               onClick={() => handleOpenRejectModal(t)}
-                              className="h-8 rounded-lg border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-semibold gap-1.5 cursor-pointer"
+                              className="h-8 rounded-lg border-destructive/40 dark:border-destructive/40 text-destructive dark:text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 text-xs font-semibold gap-1.5 cursor-pointer"
                             >
                               <Ban className="size-3.5" />
                               <span>Tolak Mutasi</span>
@@ -621,7 +621,7 @@ function TransfersPage() {
                               type="button"
                               size="sm"
                               onClick={() => handleOpenDispatchModal(t)}
-                              className="h-8 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold gap-1.5 cursor-pointer"
+                              className="h-8 rounded-lg bg-primary hover:bg-primary text-primary-foreground text-xs font-semibold gap-1.5 cursor-pointer"
                             >
                               <Send className="size-3.5" />
                               <span>Kirim Barang &amp; Input Kurir</span>
@@ -642,7 +642,7 @@ function TransfersPage() {
                             type="button"
                             size="sm"
                             onClick={() => handleOpenReceiveModal(t)}
-                            className="h-8 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold gap-1.5 cursor-pointer"
+                            className="h-8 rounded-lg bg-primary hover:bg-foreground text-primary-foreground text-xs font-semibold gap-1.5 cursor-pointer"
                           >
                             <CheckCircle2 className="size-3.5" />
                             <span>Konfirmasi Terima Barang</span>
@@ -663,7 +663,7 @@ function TransfersPage() {
           <div className="bg-card rounded-2xl max-w-sm w-full max-h-[90dvh] overflow-y-auto p-5 shadow-2xl border border-border space-y-4">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">
-                <div className="size-8 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                <div className="size-8 rounded-xl bg-primary text-foreground dark:text-muted-foreground flex items-center justify-center">
                   <Truck className="size-4" />
                 </div>
                 <div>
@@ -727,7 +727,7 @@ function TransfersPage() {
               </div>
 
               {actionError && (
-                <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-300 font-semibold">
+                <div className="p-2.5 rounded-xl bg-destructive border border-destructive/40 text-xs text-destructive dark:text-destructive font-semibold">
                   {actionError}
                 </div>
               )}
@@ -748,7 +748,7 @@ function TransfersPage() {
                   type="button"
                   onClick={handleConfirmDispatch}
                   disabled={isDispatching}
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold shadow-xs cursor-pointer disabled:opacity-50 transition-colors"
+                  className="px-4 py-2 rounded-xl bg-primary hover:bg-primary text-primary-foreground font-semibold shadow-xs cursor-pointer disabled:opacity-50 transition-colors"
                 >
                   {isDispatching ? 'Memproses...' : 'Kirim Sekarang'}
                 </button>
@@ -764,7 +764,7 @@ function TransfersPage() {
           <div className="bg-card rounded-2xl max-w-sm w-full max-h-[90dvh] overflow-y-auto p-5 shadow-2xl border border-border space-y-4">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">
-                <div className="size-8 rounded-xl bg-rose-500/10 text-rose-600 flex items-center justify-center">
+                <div className="size-8 rounded-xl bg-destructive text-destructive flex items-center justify-center">
                   <Ban className="size-4" />
                 </div>
                 <div>
@@ -784,7 +784,7 @@ function TransfersPage() {
 
             <div className="space-y-3 text-xs">
               {actionError && (
-                <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-300 font-semibold">
+                <div className="p-2.5 rounded-xl bg-destructive border border-destructive/40 text-xs text-destructive dark:text-destructive font-semibold">
                   {actionError}
                 </div>
               )}
@@ -829,7 +829,7 @@ function TransfersPage() {
           <div className="bg-card rounded-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 shadow-2xl border border-border space-y-4">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">
-                <div className="size-8 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+                <div className="size-8 rounded-xl bg-primary text-foreground flex items-center justify-center">
                   <CheckCircle2 className="size-4" />
                 </div>
                 <div>
@@ -849,7 +849,7 @@ function TransfersPage() {
 
             <div className="space-y-3 text-xs">
               {actionError && (
-                <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-300 font-semibold">
+                <div className="p-2.5 rounded-xl bg-destructive border border-destructive/40 text-xs text-destructive dark:text-destructive font-semibold">
                   {actionError}
                 </div>
               )}
@@ -882,7 +882,7 @@ function TransfersPage() {
                         />
                       </div>
                       {damaged > 0 && (
-                        <p className="text-xs font-semibold text-rose-600 dark:text-rose-400">
+                        <p className="text-xs font-semibold text-destructive dark:text-destructive">
                           Selisih {damaged} unit akan dicatat sebagai Barang Rusak (DAMAGED_LOSS) &amp; tidak dikembalikan ke T1.
                         </p>
                       )}
@@ -913,7 +913,7 @@ function TransfersPage() {
                   size="sm"
                   disabled={isReceiving}
                   onClick={handleConfirmReceive}
-                  className="bg-emerald-700 hover:bg-emerald-800 text-white cursor-pointer"
+                  className="bg-primary hover:bg-foreground text-primary-foreground cursor-pointer"
                 >
                   {isReceiving ? 'Menyimpan...' : 'Simpan Penerimaan'}
                 </Button>
@@ -949,8 +949,8 @@ function TransfersPage() {
             </div>
 
             {formError && (
-              <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-xl text-xs text-rose-700 dark:text-rose-400 font-semibold flex items-center gap-2">
-                <AlertTriangle className="size-4 text-rose-600 shrink-0" />
+              <div className="p-3 bg-destructive border border-destructive/40 rounded-xl text-xs text-destructive dark:text-destructive font-semibold flex items-center gap-2">
+                <AlertTriangle className="size-4 text-destructive shrink-0" />
                 <span>{formError}</span>
               </div>
             )}
@@ -1012,7 +1012,7 @@ function TransfersPage() {
                     <span className="text-xs text-muted-foreground block">Stok Toko 2 (Cabang):</span>
                     <span
                       className={`font-mono font-bold text-sm block tabular-nums ${
-                        selectedProductData.isToko2Low ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'
+                        selectedProductData.isToko2Low ? 'text-foreground dark:text-muted-foreground' : 'text-foreground dark:text-muted-foreground'
                       }`}
                     >
                       {selectedProductData.toko2Stock} {selectedProductData.product.unit}
