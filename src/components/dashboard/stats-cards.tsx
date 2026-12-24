@@ -54,7 +54,7 @@ export function StatsCards({ stats, loading = false }: { stats: StatItem[]; load
                 className={`inline-flex items-center gap-0.5 rounded-full border px-2 py-0.5 text-xs font-bold whitespace-nowrap ${
                   isNegative
                     ? "border-destructive/40 bg-destructive/10 text-destructive dark:border-destructive/40 dark:bg-destructive/10 dark:text-destructive"
-                    : "border-border bg-muted text-foreground dark:border-border dark:bg-foreground dark:text-muted-foreground"
+                    : "border-border bg-muted text-foreground dark:border-border dark:bg-muted dark:text-muted-foreground"
                 }`}
               >
                 {isNegative ? <ArrowDownRight size={11} /> : <ArrowUpRight size={11} />}
