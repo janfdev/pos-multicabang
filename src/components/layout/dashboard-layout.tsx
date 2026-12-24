@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "motion/react";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from '@/components/icons';
 import { Sidebar } from "./sidebar";
 import { TopBar } from "./top-bar";
 import { authStore, UserProfile } from "@/lib/authStore";
