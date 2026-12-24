@@ -9,6 +9,7 @@ import {
   Tooltip,
 } from "recharts";
 import { TrendingUp } from '@/components/icons';
+import { Skeleton } from "@/components/ui/skeleton";
 
 export interface SalesTrendPoint {
   day: string;
@@ -48,7 +49,7 @@ export function SalesTrendChart({
     >
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="size-8 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+          <div className="size-8 rounded-xl bg-muted text-foreground flex items-center justify-center shrink-0">
             <TrendingUp className="size-4" aria-hidden="true" />
           </div>
           <div className="min-w-0">
@@ -88,8 +89,9 @@ export function SalesTrendChart({
       </div>
 
       {loading || !data ? (
-        <div className="h-56 w-full rounded-xl bg-muted motion-safe:animate-pulse flex items-center justify-center text-xs text-muted-foreground">
-          Memuat grafik tren penjualan...
+        <div className="space-y-2" aria-busy="true" aria-label="Memuat grafik tren penjualan">
+          <Skeleton className="h-56 w-full rounded-xl" />
+          <div className="flex gap-2"><Skeleton className="h-3 w-16" /><Skeleton className="h-3 w-16" /></div>
         </div>
       ) : (
         <>
