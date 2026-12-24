@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { X, Package, Plus, Trash2 } from 'lucide-react';
+import { AppSelect } from "@/components/ui/app-select";
+import { X, Package, Plus, Trash2 } from '@/components/icons';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
@@ -166,17 +167,7 @@ export function AdminProductModal({
           </label>
           <label className="space-y-1">
             <span className="font-semibold text-foreground">Kategori</span>
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              className="w-full rounded-xl border border-border bg-card px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {(categories.length > 0 ? categories : ['Sembako', 'Bahan Kue', 'Minuman', 'Kebersihan']).map((cat) => (
-                <option key={cat} value={cat}>
-                  {cat}
-                </option>
-              ))}
-            </select>
+            <AppSelect value={category} ariaLabel="Kategori" onValueChange={setCategory} options={(categories.length > 0 ? categories : ['Sembako', 'Bahan Kue', 'Minuman', 'Kebersihan']).map((cat) => ({ value: cat, label: cat }))} className="w-full rounded-xl" />
           </label>
           <label className="space-y-1">
             <span className="font-semibold text-foreground">Satuan Dasar</span>
