@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { BarChart3, X, Download, Printer, TrendingUp, DollarSign, Package, Percent } from 'lucide-react';
+import { BarChart3, X, Download, Printer, TrendingUp, DollarSign, Package, Percent } from '@/components/icons';
 
 export function FinancialReportModal({
   isOpen,
