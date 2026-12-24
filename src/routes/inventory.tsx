@@ -16,7 +16,7 @@ import {
   ClipboardCheck,
   ImagePlus,
   Plus,
-} from 'lucide-react';
+} from '@/components/icons';
 import { outletStore, OutletId, OUTLET_CONFIG } from '@/lib/outletStore';
 import { authStore } from '@/lib/authStore';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
