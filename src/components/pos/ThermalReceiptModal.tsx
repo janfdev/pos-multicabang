@@ -245,7 +245,7 @@ KEMBALI  : Rp ${order.cashChange.toLocaleString('id-ID')}
             onClick={handleCopyText}
             className="flex-1 py-2.5 px-3 rounded-xl border border-border text-foreground font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-muted cursor-pointer"
           >
-            {copied ? <Check className="size-3.5 text-emerald-600" /> : <Copy className="size-3.5" />}
+            {copied ? <Check className="size-3.5 text-foreground" /> : <Copy className="size-3.5" />}
             <span>{copied ? 'Tersalin!' : 'Salin Teks'}</span>
           </button>
 
