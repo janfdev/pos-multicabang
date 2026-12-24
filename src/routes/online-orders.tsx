@@ -159,22 +159,22 @@ function OnlineOrdersPage() {
       case 'PENDING':
         return {
           label: 'Menunggu Konfirmasi',
-          class: 'bg-primary text-foreground dark:text-muted-foreground border-border',
+          class: 'bg-muted text-foreground border-border',
         };
       case 'PROCESSING':
         return {
           label: 'Sedang Packing',
-          class: 'bg-primary text-foreground dark:text-muted-foreground border-border',
+          class: 'bg-muted text-foreground border-border',
         };
       case 'READY':
         return {
           label: 'Siap Diambil / Kirim',
-          class: 'bg-primary text-foreground dark:text-muted-foreground border-border',
+          class: 'bg-muted text-foreground border-border',
         };
       case 'COMPLETED':
         return {
           label: 'Selesai',
-          class: 'bg-primary text-foreground dark:text-muted-foreground border-border',
+          class: 'bg-muted text-foreground border-border',
         };
       case 'CANCELLED':
         return {
@@ -289,7 +289,7 @@ function OnlineOrdersPage() {
               className={`px-3 py-1.5 rounded-lg font-semibold text-xs transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 statusFilter === tab.value
                   ? 'bg-primary text-primary-foreground shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground'
+                  : 'text-muted-foreground hover:text-primary-foreground'
               }`}
             >
               {tab.label}
@@ -326,8 +326,8 @@ function OnlineOrdersPage() {
                       <span
                         className={`px-2 py-0.5 rounded-md text-xs font-semibold border ${
                           isPickup
-                            ? 'bg-primary text-foreground dark:text-muted-foreground border-border'
-                            : 'bg-primary text-foreground dark:text-muted-foreground border-border'
+                            ? 'bg-muted text-foreground border-border'
+                            : 'bg-muted text-foreground border-border'
                         }`}
                       >
                         {isPickup ? 'Ambil di Toko' : 'Kirim Kurir'}
