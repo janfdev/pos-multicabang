@@ -409,7 +409,7 @@ export function PublicShopPage() {
                   <span className="sm:hidden">Sembako</span>
                   <span className="hidden sm:inline">Pasar Sembako Online</span>
                 </h1>
-                <span className="hidden sm:inline-block px-1.5 py-0.5 rounded-md bg-primary text-foreground dark:text-muted-foreground text-xs font-bold uppercase tracking-wider shrink-0">
+                <span className="hidden sm:inline-block px-1.5 py-0.5 rounded-md bg-muted text-foreground text-xs font-bold uppercase tracking-wider shrink-0">
                   Official Store
                 </span>
               </div>
@@ -605,7 +605,7 @@ export function PublicShopPage() {
 
         {/* Product Grid */}
         {loadError && (
-          <div className="mb-3 p-3 rounded-xl bg-primary border border-border flex items-center justify-between gap-3 text-xs text-foreground dark:text-muted-foreground">
+          <div className="mb-3 p-3 rounded-xl bg-primary border border-border flex items-center justify-between gap-3 text-xs text-primary-foreground dark:text-muted-foreground">
             <span>{loadError}</span>
             <button
               type="button"
@@ -723,8 +723,8 @@ export function PublicShopPage() {
                           !isAvailable
                             ? 'bg-destructive text-destructive dark:text-destructive'
                             : isLowStock
-                            ? 'bg-primary text-foreground dark:text-muted-foreground'
-                            : 'bg-primary text-foreground dark:text-muted-foreground'
+                            ? 'bg-muted text-foreground'
+                            : 'bg-muted text-foreground'
                         }`}
                       >
                         {!isAvailable ? 'Habis' : `Stok: ${p.stock} ${p.unit}`}
@@ -963,7 +963,7 @@ export function PublicShopPage() {
 
                 {/* Checkout Form */}
                 {!currentUser ? (
-                  <div className="rounded-2xl border border-border dark:border-border bg-muted dark:bg-foreground p-4 space-y-2.5 text-xs">
+                  <div className="rounded-2xl border border-border dark:border-border bg-muted dark:bg-muted p-4 space-y-2.5 text-xs">
                     <div className="flex items-start gap-2">
                       <Lock className="size-4 text-foreground shrink-0 mt-0.5" />
                       <div>
@@ -1033,7 +1033,7 @@ export function PublicShopPage() {
 
                     {/* Delivery Rule Alert Banner */}
                     {fulfillmentType === 'DELIVERY' && isDeliveryUnderMin && (
-                      <div className="p-2.5 rounded-xl bg-primary border border-border text-foreground dark:text-muted-foreground text-xs flex items-start gap-2">
+                      <div className="p-2.5 rounded-xl bg-primary border border-border text-primary-foreground dark:text-muted-foreground text-xs flex items-start gap-2">
                         <AlertCircle className="size-4 shrink-0 text-foreground dark:text-muted-foreground mt-0.5" />
                         <div>
                           <strong className="font-bold">Min. Belanja Delivery Rp 30.000:</strong>
@@ -1138,7 +1138,7 @@ export function PublicShopPage() {
                         onClick={() => setPaymentMethod('QRIS')}
                         className={`p-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
                           paymentMethod === 'QRIS'
-                            ? 'border-border bg-primary text-foreground dark:text-muted-foreground'
+                            ? 'border-border bg-muted text-foreground'
                             : 'border-border text-muted-foreground'
                         }`}
                       >
@@ -1151,7 +1151,7 @@ export function PublicShopPage() {
                         onClick={() => setPaymentMethod('TRANSFER')}
                         className={`p-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
                           paymentMethod === 'TRANSFER'
-                            ? 'border-border bg-primary text-foreground dark:text-muted-foreground'
+                            ? 'border-border bg-muted text-foreground'
                             : 'border-border text-muted-foreground'
                         }`}
                       >
@@ -1164,7 +1164,7 @@ export function PublicShopPage() {
                         onClick={() => setPaymentMethod('CASH')}
                         className={`p-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
                           paymentMethod === 'CASH'
-                            ? 'border-border bg-primary text-foreground dark:text-muted-foreground'
+                            ? 'border-border bg-muted text-foreground'
                             : 'border-border text-muted-foreground'
                         }`}
                       >
