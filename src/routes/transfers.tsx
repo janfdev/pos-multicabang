@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { AppSelect } from "@/components/ui/app-select";
 import { useState, useEffect } from 'react';
 import {
   ArrowLeftRight,
@@ -11,7 +12,7 @@ import {
   Truck,
   Ban,
   UserCheck,
-} from 'lucide-react';
+} from '@/components/icons';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { authStore } from '@/lib/authStore';
 import { Button } from '@/components/ui/button';
@@ -959,36 +960,12 @@ function TransfersPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div className="space-y-1">
                   <label className="font-semibold text-foreground block">Cabang Asal (Pengirim) *</label>
-                  <select
-                    value={fromOutletId}
-                    onChange={(e) => {
-                      const newFrom = e.target.value;
-                      setFromOutletId(newFrom);
-                      setToOutletId(newFrom === 'toko-1' ? 'toko-2' : 'toko-1');
-                      setTransferType(newFrom === 'toko-1' ? 'RESTOCK' : 'RETURN');
-                    }}
-                    className="w-full bg-card border border-border rounded-xl p-2.5 text-xs text-foreground font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <option value="toko-1">Toko 1 (Pusat &amp; Gudang)</option>
-                    <option value="toko-2">Toko 2 (Cabang Satelit)</option>
-                  </select>
+                  <AppSelect value={fromOutletId} ariaLabel="Cabang asal" onValueChange={(newFrom) => { setFromOutletId(newFrom); setToOutletId(newFrom === 'toko-1' ? 'toko-2' : 'toko-1'); setTransferType(newFrom === 'toko-1' ? 'RESTOCK' : 'RETURN'); }} options={[{value:'toko-1',label:'Toko 1 (Pusat & Gudang)'},{value:'toko-2',label:'Toko 2 (Cabang Satelit)'}]} className="w-full rounded-xl text-xs font-medium" />
                 </div>
 
                 <div className="space-y-1">
                   <label className="font-semibold text-foreground block">Cabang Tujuan (Penerima) *</label>
-                  <select
-                    value={toOutletId}
-                    onChange={(e) => {
-                      const newTo = e.target.value;
-                      setToOutletId(newTo);
-                      setFromOutletId(newTo === 'toko-1' ? 'toko-2' : 'toko-1');
-                      setTransferType(newTo === 'toko-2' ? 'RESTOCK' : 'RETURN');
-                    }}
-                    className="w-full bg-card border border-border rounded-xl p-2.5 text-xs text-foreground font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <option value="toko-2">Toko 2 (Cabang Satelit)</option>
-                    <option value="toko-1">Toko 1 (Pusat &amp; Gudang)</option>
-                  </select>
+                  <AppSelect value={toOutletId} ariaLabel="Cabang tujuan" onValueChange={(newTo) => { setToOutletId(newTo); setFromOutletId(newTo === 'toko-1' ? 'toko-2' : 'toko-1'); setTransferType(newTo === 'toko-2' ? 'RESTOCK' : 'RETURN'); }} options={[{value:'toko-2',label:'Toko 2 (Cabang Satelit)'},{value:'toko-1',label:'Toko 1 (Pusat & Gudang)'}]} className="w-full rounded-xl text-xs font-medium" />
                 </div>
               </div>
 
@@ -1019,19 +996,7 @@ function TransfersPage() {
 
               <div className="space-y-1">
                 <label className="font-semibold text-foreground block">Pilih Barang yang Dimutasi *</label>
-                <select
-                  value={selectedProductId}
-                  onChange={(e) => setSelectedProductId(e.target.value)}
-                  className="w-full bg-card border border-border rounded-xl p-2.5 text-xs text-foreground font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  required
-                >
-                  <option value="">-- Pilih Barang dari Master Katalog --</option>
-                  {products.map((row) => (
-                    <option key={row.product.id} value={row.product.id}>
-                      {row.product.name} ({row.product.sku}) — T1: {row.toko1Stock} | T2: {row.toko2Stock}
-                    </option>
-                  ))}
-                </select>
+                <AppSelect value={selectedProductId} ariaLabel="Pilih barang yang dimutasi" placeholder="-- Pilih Barang dari Master Katalog --" onValueChange={setSelectedProductId} options={products.map((row) => ({ value: row.product.id, label: `${row.product.name} (${row.product.sku}) — T1: ${row.toko1Stock} | T2: ${row.toko2Stock}` }))} className="w-full rounded-xl text-xs font-medium" />
               </div>
 
               {/* Live Stock Comparison Card */}
