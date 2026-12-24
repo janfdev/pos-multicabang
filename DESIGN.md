@@ -19,8 +19,10 @@ Diperbarui 24 Des 2026 atas keputusan Rizqi: hitam–putih saja.
      peringatan dibedakan ikon + teks + bobot, bukan hijau/kuning.
   3. Gambar produk dan QR apa adanya.
 - Status tidak pernah dibedakan warna saja: selalu label teks/ikon.
-- Audit 24 Des 2026: ratusan kelas warna lama masih ada; migrasi per
-  halaman sampai grep warna dekoratif di luar chart = 0.
+- Diterapkan 24 Des 2026: seluruh kelas warna dekoratif di luar chart
+  dimigrasi ke token netral/destructive (grep = 0 kecuali legenda/seri
+  chart). Loading memakai skeleton (`loading-skeletons.tsx`): kartu KPI,
+  chart, tabel, daftar, grid produk — bukan teks "Memuat..." atau angka 0.
 
 ## 2. Komponen: shadcn + Hairline
 
