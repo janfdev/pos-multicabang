@@ -48,9 +48,9 @@ function StatusBadge({ status }: { status: string }) {
   const isRed = ["OUT OF STOCK", "CANCELLED", "RETURN"].includes(s);
 
   const colorClass = isGreen
-    ? "bg-primary text-foreground dark:text-muted-foreground border-border"
+    ? "bg-muted text-foreground border-border"
     : isAmber
-      ? "bg-primary text-foreground dark:text-muted-foreground border-border"
+      ? "bg-muted text-foreground border-border"
       : isRed
         ? "bg-destructive text-destructive dark:text-destructive border-destructive/40"
         : "bg-muted text-foreground bg-card text-foreground border-border";
@@ -94,7 +94,7 @@ function Checkbox({
       {checked && (
         <Check
           size={11}
-          className="text-white dark:text-foreground"
+          className="text-primary-foreground"
           strokeWidth={3}
         />
       )}
