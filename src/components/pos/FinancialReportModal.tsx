@@ -98,7 +98,7 @@ export function FinancialReportModal({
         {/* Header */}
         <div className="p-4 border-b border-border flex items-center justify-between bg-muted">
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-primary text-foreground dark:text-muted-foreground">
+            <span className="p-2 rounded-xl bg-muted text-foreground">
               <BarChart3 className="size-4" />
             </span>
             <div>
