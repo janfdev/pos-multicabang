@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Printer, X, Check, Copy } from 'lucide-react';
+import { Printer, X, Check, Copy } from '@/components/icons';
 
 export type ThermalReceiptData = {
   id: string;
