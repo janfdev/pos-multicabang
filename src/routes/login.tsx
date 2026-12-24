@@ -148,7 +148,7 @@ function LoginPage() {
               <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5">
-                <Zap className="size-3 text-amber-500 fill-amber-500" />
+                <Zap className="size-3 text-muted-foreground fill-foreground" />
                 <span>Pilih Cepat &amp; Auto-Fill Akun:</span>
               </span>
               <span className="text-xs text-muted-foreground">Klik untuk isi otomatis</span>
@@ -173,10 +173,10 @@ function LoginPage() {
                       <div
                         className={`size-8 rounded-xl flex items-center justify-center shrink-0 ${
                           isOwner
-                            ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400'
+                            ? 'bg-primary text-foreground dark:text-muted-foreground'
                             : isT1
-                            ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400'
-                            : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                            ? 'bg-primary text-foreground dark:text-muted-foreground'
+                            : 'bg-primary text-foreground dark:text-muted-foreground'
                         }`}
                       >
                         {isOwner ? (
@@ -235,7 +235,7 @@ function LoginPage() {
             {error && (
               <div
                 role="alert"
-                className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-700 dark:text-rose-400 text-xs font-semibold"
+                className="p-3 rounded-xl bg-destructive border border-destructive/40 text-destructive dark:text-destructive text-xs font-semibold"
               >
                 {error}
               </div>
@@ -306,7 +306,7 @@ function LoginPage() {
                   placeholder="nama@pos.id"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-muted border border-border rounded-xl pl-10 pr-3.5 py-2.5 text-base sm:text-xs text-foreground placeholder:text-muted-foreground dark:placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 transition-colors font-mono"
+                  className="w-full bg-muted border border-border rounded-xl pl-10 pr-3.5 py-2.5 text-base sm:text-xs text-foreground placeholder:text-muted-foreground dark:placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border transition-colors font-mono"
                 />
               </div>
             </div>
@@ -326,13 +326,13 @@ function LoginPage() {
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-muted border border-border rounded-xl pl-10 pr-10 py-2.5 text-base sm:text-xs text-foreground placeholder:text-muted-foreground dark:placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 transition-colors font-mono"
+                  className="w-full bg-muted border border-border rounded-xl pl-10 pr-10 py-2.5 text-base sm:text-xs text-foreground placeholder:text-muted-foreground dark:placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border transition-colors font-mono"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground dark:text-muted-foreground cursor-pointer rounded-md p-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground dark:text-muted-foreground cursor-pointer rounded-md p-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
                 >
                   {showPassword ? <EyeOff className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
                 </button>
@@ -360,7 +360,7 @@ function LoginPage() {
             <span>Pelanggan umum?</span>
             <Link
               to="/shop"
-              className="font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
+              className="font-semibold text-foreground dark:text-muted-foreground hover:underline"
             >
               Buka Katalog Toko Online (/shop) &rarr;
             </Link>
