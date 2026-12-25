@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { AppDialog } from '@/components/ui/app-dialog';
+import { motion } from 'motion/react';
 import {
   X,
   RotateCcw,
@@ -154,16 +155,7 @@ export function PosReturnModal({
   const formatRupiah = (val: number) => `Rp ${(val || 0).toLocaleString('id-ID')}`;
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
-          />
+    <AppDialog open={isOpen} onClose={onClose} title="Riwayat dan Retur POS">
 
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -417,8 +409,6 @@ export function PosReturnModal({
               )}
             </div>
           </motion.div>
-        </div>
-      )}
-    </AnimatePresence>
+        </AppDialog>
   );
 }
