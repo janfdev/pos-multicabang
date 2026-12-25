@@ -201,7 +201,7 @@ export function StockOpnameModal({
           </div>
 
           {error && (
-            <div className="p-3 bg-destructive border border-destructive/40 rounded-xl text-destructive dark:text-destructive text-xs flex items-center gap-2">
+            <div className="p-3 bg-destructive border border-destructive/40 rounded-xl text-destructive-foreground text-xs flex items-center gap-2">
               <AlertCircle className="size-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -279,9 +279,9 @@ export function StockOpnameModal({
                   <span
                     className={`font-mono font-black text-base ${
                       difference < 0
-                        ? 'text-destructive dark:text-destructive'
+                        ? 'text-destructive'
                         : difference > 0
-                        ? 'text-foreground dark:text-muted-foreground'
+                        ? 'text-foreground'
                         : 'text-muted-foreground'
                     }`}
                   >
@@ -364,8 +364,8 @@ export function StockOpnameModal({
                       <span
                         className={`font-mono font-bold text-xs ${
                           log.difference < 0
-                            ? 'text-destructive dark:text-destructive'
-                            : 'text-foreground dark:text-muted-foreground'
+                            ? 'text-destructive'
+                            : 'text-foreground'
                         }`}
                       >
                         {log.difference >= 0 ? `+${log.difference}` : log.difference}
