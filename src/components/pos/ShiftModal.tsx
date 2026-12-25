@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { AppDialog } from '@/components/ui/app-dialog';
 import { shiftStore, type ShiftSession } from '@/lib/shiftStore';
 import { Wallet, X, Clock, CheckCircle2, AlertCircle, Printer, ArrowRight } from '@/components/icons';
 
@@ -70,7 +71,7 @@ export function ShiftModal({
   const discrepancy = actualCash - expectedCash;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <AppDialog open onClose={onClose} title="Manajemen Shift">
       {/* Shift Print Styles */}
       <style>{`
         @media print {
@@ -355,6 +356,6 @@ export function ShiftModal({
           )}
         </div>
       </div>
-    </div>
+    </AppDialog>
   );
 }
