@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
+import { Button } from '@/components/ui/button';
 import { useNavigate } from "@tanstack/react-router";
 import { Building2, Store, Layers, RefreshCw, AlertTriangle } from '@/components/icons';
 import { StatsCards, StatItem } from "@/components/dashboard/stats-cards";
@@ -374,7 +375,7 @@ export function StoreDashboardView({
       <div className="px-6 pt-5 flex flex-wrap items-center justify-between gap-3">
         {canSwitchStore ? (
           <div className="flex flex-wrap items-center gap-2">
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => onSelectMode("hq")}
               className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
@@ -385,8 +386,8 @@ export function StoreDashboardView({
             >
               <Layers size={13} />
               <span>Konsolidasi HQ</span>
-            </button>
-            <button
+            </Button>
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => {
                 outletStore.setOutlet("toko-1");
@@ -400,8 +401,8 @@ export function StoreDashboardView({
             >
               <Building2 size={13} />
               <span>Dashboard Toko 1 (Pusat)</span>
-            </button>
-            <button
+            </Button>
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => {
                 outletStore.setOutlet("toko-2");
@@ -415,7 +416,7 @@ export function StoreDashboardView({
             >
               <Store size={13} />
               <span>Dashboard Toko 2 (Cabang)</span>
-            </button>
+            </Button>
           </div>
         ) : (
           <div className="text-xs font-semibold text-muted-foreground">
@@ -426,7 +427,7 @@ export function StoreDashboardView({
           </div>
         )}
 
-        <button
+        <Button variant="unstyled" size="unstyled"
           type="button"
           onClick={loadAnalytics}
           disabled={loading}
@@ -434,7 +435,7 @@ export function StoreDashboardView({
         >
           <RefreshCw size={13} className={loading ? "animate-spin" : ""} />
           <span>Muat Ulang Data</span>
-        </button>
+        </Button>
       </div>
 
       {error && (
@@ -443,13 +444,13 @@ export function StoreDashboardView({
             <AlertTriangle size={15} className="shrink-0" />
             <span>{error}</span>
           </div>
-          <button
+          <Button variant="unstyled" size="unstyled"
             type="button"
             onClick={loadAnalytics}
             className="px-3 py-1 rounded-xl bg-destructive hover:bg-destructive text-primary-foreground text-xs font-bold cursor-pointer"
           >
             Coba Lagi
-          </button>
+          </Button>
         </div>
       )}
 
