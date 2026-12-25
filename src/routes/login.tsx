@@ -237,7 +237,7 @@ function LoginPage() {
             {error && (
               <div
                 role="alert"
-                className="p-3 rounded-xl bg-destructive border border-destructive/40 text-destructive dark:text-destructive text-xs font-semibold"
+                className="p-3 rounded-xl bg-destructive border border-destructive/40 text-destructive-foreground text-xs font-semibold"
               >
                 {error}
               </div>
@@ -334,7 +334,7 @@ function LoginPage() {
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground dark:text-muted-foreground cursor-pointer rounded-md p-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer rounded-md p-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
                 >
                   {showPassword ? <EyeOff className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
                 </Button>
@@ -362,7 +362,7 @@ function LoginPage() {
             <span>Pelanggan umum?</span>
             <Link
               to="/shop"
-              className="font-semibold text-foreground dark:text-muted-foreground hover:underline"
+              className="font-semibold text-foreground hover:underline"
             >
               Buka Katalog Toko Online (/shop) &rarr;
             </Link>
