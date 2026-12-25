@@ -1,6 +1,9 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { Table, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { AppSelect } from "@/components/ui/app-select";
 import { motion, AnimatePresence, type Variants } from "motion/react";
 import {
@@ -77,7 +80,7 @@ function Checkbox({
   ariaLabel?: string;
 }) {
   return (
-    <button
+    <Button variant="unstyled" size="unstyled"
       type="button"
       onClick={(e) => {
         e.stopPropagation();
@@ -98,7 +101,7 @@ function Checkbox({
           strokeWidth={3}
         />
       )}
-    </button>
+    </Button>
   );
 }
 
@@ -192,7 +195,7 @@ export function BagTable({
         <div className="flex items-center gap-2.5 flex-1 max-w-sm">
           <div className="relative w-full">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-            <input
+            <Input
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value);
@@ -203,14 +206,14 @@ export function BagTable({
               className="w-full rounded-xl bg-muted py-1.5 pl-8 pr-8 text-base sm:text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
             />
             {search && (
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={() => setSearch("")}
                 aria-label="Hapus pencarian"
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground dark:text-muted-foreground cursor-pointer"
               >
                 <X size={12} aria-hidden="true" />
-              </button>
+              </Button>
             )}
           </div>
 
@@ -267,7 +270,7 @@ export function BagTable({
                           const actionText = String(r.cells[c.key] ?? "");
                           return (
                             <div key={c.key} className="col-span-2 pt-1">
-                              <button
+                              <Button variant="unstyled" size="unstyled"
                                 type="button"
                                 onClick={(e) => {
                                   e.stopPropagation();
@@ -277,7 +280,7 @@ export function BagTable({
                               >
                                 <span>{actionText}</span>
                                 <ArrowUpRight size={13} aria-hidden="true" />
-                              </button>
+                              </Button>
                             </div>
                           );
                         }
@@ -305,19 +308,19 @@ export function BagTable({
 
           {/* Desktop Table (>= 768px) */}
           <div className="hidden md:block overflow-x-auto">
-            <table className="w-full min-w-[760px] border-collapse text-left">
-            <thead>
-              <tr className="border-b border-border bg-muted text-xs font-bold uppercase tracking-wider text-muted-foreground dark:text-muted-foreground">
-                <th className="w-10 py-3 pl-4">
+            <Table className="w-full min-w-[760px] border-collapse text-left">
+            <TableHeader>
+              <TableRow className="border-b border-border bg-muted text-xs font-bold uppercase tracking-wider text-muted-foreground dark:text-muted-foreground">
+                <TableHead className="w-10 py-3 pl-4">
                   <Checkbox
                     checked={pagedRows.length > 0 && selected.size === pagedRows.length}
                     onChange={toggleAll}
                     ariaLabel="Pilih semua baris di halaman ini"
                   />
-                </th>
+                </TableHead>
                 {columns.map((c) => (
-                  <th key={c.key} className="py-3 pr-4">
-                    <button
+                  <TableHead key={c.key} className="py-3 pr-4">
+                    <Button variant="unstyled" size="unstyled"
                       type="button"
                       onClick={() => handleSort(c.key)}
                       className="flex items-center gap-1 hover:text-foreground transition-colors cursor-pointer"
@@ -328,22 +331,22 @@ export function BagTable({
                       ) : (
                         <ChevronsUpDown size={11} className="opacity-30" />
                       )}
-                    </button>
-                  </th>
+                    </Button>
+                  </TableHead>
                 ))}
-              </tr>
-            </thead>
+              </TableRow>
+            </TableHeader>
 
             <motion.tbody variants={stagger} initial="hidden" animate="visible">
               {pagedRows.length === 0 ? (
-                <tr>
-                  <td
+                <TableRow>
+                  <TableCell
                     colSpan={columns.length + 1}
                     className="py-12 text-center text-xs text-muted-foreground"
                   >
                     Tidak ada data yang cocok dengan pencarian atau filter Anda.
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               ) : (
                 pagedRows.map((r) => {
                   const isSelected = selected.has(r.id);
@@ -359,28 +362,28 @@ export function BagTable({
                           : "hover:bg-muted/40"
                       }`}
                     >
-                      <td className="py-3 pl-4">
+                      <TableCell className="py-3 pl-4">
                         <Checkbox
                           checked={isSelected}
                           onChange={() => toggleSelect(r.id)}
                           ariaLabel={`Pilih ${String(r.cells[columns[0]?.key] ?? r.id)}`}
                         />
-                      </td>
+                      </TableCell>
 
                       {columns.map((c, i) => {
                         if (c.key === "status" && r.status) {
                           return (
-                            <td key={c.key} className="py-3 pr-4">
+                            <TableCell key={c.key} className="py-3 pr-4">
                               <StatusBadge status={r.status} />
-                            </td>
+                            </TableCell>
                           );
                         }
 
                         if (c.key === "action" || c.key === "tindakan" || c.label === "Tindakan") {
                           const actionText = String(r.cells[c.key] ?? "");
                           return (
-                            <td key={c.key} className="py-2.5 pr-4">
-                              <button
+                            <TableCell key={c.key} className="py-2.5 pr-4">
+                              <Button variant="unstyled" size="unstyled"
                                 type="button"
                                 onClick={(e) => {
                                   e.stopPropagation();
@@ -393,14 +396,14 @@ export function BagTable({
                                   size={13}
                                   className="text-muted-foreground group-hover:text-foreground transition-colors"
                                 />
-                              </button>
-                            </td>
+                              </Button>
+                            </TableCell>
                           );
                         }
 
                         const val = r.cells[c.key];
                         return (
-                          <td
+                          <TableCell
                             key={c.key}
                             className={`py-3 pr-4 text-sm ${
                               c.numeric ? "font-mono tabular-nums " : ""
@@ -411,7 +414,7 @@ export function BagTable({
                             }`}
                           >
                             {val ?? "—"}
-                          </td>
+                          </TableCell>
                         );
                       })}
                     </motion.tr>
@@ -419,7 +422,7 @@ export function BagTable({
                 })
               )}
             </motion.tbody>
-          </table>
+          </Table>
           </div>
 
           {/* Pagination Controls */}
@@ -430,7 +433,7 @@ export function BagTable({
             </span>
 
             <div className="flex items-center gap-1.5">
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 disabled={page <= 1}
                 aria-label="Halaman sebelumnya"
@@ -438,11 +441,11 @@ export function BagTable({
                 className="flex size-9 items-center justify-center rounded-lg border border-border bg-card hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <ChevronLeft size={14} aria-hidden="true" />
-              </button>
+              </Button>
               <span className="px-2 font-bold text-foreground">
                 Halaman {page} / {totalPages}
               </span>
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 disabled={page >= totalPages}
                 aria-label="Halaman berikutnya"
@@ -450,7 +453,7 @@ export function BagTable({
                 className="flex size-9 items-center justify-center rounded-lg border border-border bg-card hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <ChevronRight size={14} aria-hidden="true" />
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -470,41 +473,41 @@ export function BagTable({
               {selected.size} Selected
             </span>
             <span className="h-3.5 w-px bg-muted" />
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               className="text-xs font-medium text-muted-foreground hover:text-foreground dark:text-muted-foreground cursor-pointer"
             >
               Apply Code
-            </button>
-            <button
+            </Button>
+            <Button variant="unstyled" size="unstyled"
               type="button"
               className="text-xs font-medium text-muted-foreground hover:text-foreground dark:text-muted-foreground cursor-pointer"
             >
               Edit Info
-            </button>
-            <button
+            </Button>
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => setSelected(new Set())}
               className="flex items-center gap-1 text-xs font-medium text-destructive hover:text-destructive dark:text-destructive cursor-pointer"
             >
               <Trash2 size={12} />
               Delete
-            </button>
-            <button
+            </Button>
+            <Button variant="unstyled" size="unstyled"
               type="button"
               aria-label="Opsi lainnya"
               className="flex h-5 w-5 items-center justify-center rounded-md text-muted-foreground hover:bg-muted dark:text-muted-foreground"
             >
               <MoreHorizontal size={13} aria-hidden="true" />
-            </button>
-            <button
+            </Button>
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => setSelected(new Set())}
               aria-label="Batalkan pilihan"
               className="flex h-5 w-5 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground cursor-pointer"
             >
               <X size={13} aria-hidden="true" />
-            </button>
+            </Button>
           </motion.div>
         )}
       </AnimatePresence>
