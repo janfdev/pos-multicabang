@@ -1,4 +1,8 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -422,7 +426,7 @@ export function PublicShopPage() {
           <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
             {/* Install PWA Button (Native Prompt) */}
             {installPrompt && (
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={triggerInstall}
                 className="px-3 py-1.5 rounded-xl bg-primary hover:bg-foreground text-primary-foreground text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer motion-safe:animate-pulse"
@@ -430,11 +434,11 @@ export function PublicShopPage() {
               >
                 <Download className="size-3.5" />
                 <span className="hidden sm:inline">Install App</span>
-              </button>
+              </Button>
             )}
 
             {/* Customer Order History Trigger (F-22) */}
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => setIsHistoryOpen(true)}
               aria-label="Lacak status dan riwayat pesanan saya"
@@ -443,10 +447,10 @@ export function PublicShopPage() {
             >
               <ClipboardList className="size-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Pesanan Saya</span>
-            </button>
+            </Button>
 
             {/* Cart Trigger */}
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => setIsCartOpen(true)}
               aria-label="Buka keranjang belanja"
@@ -459,7 +463,7 @@ export function PublicShopPage() {
                   {totalCartCount}
                 </span>
               )}
-            </button>
+            </Button>
 
             {/* Theme Switch */}
             <ThemeSwitch compact />
@@ -523,7 +527,7 @@ export function PublicShopPage() {
           {/* Search Box */}
           <div className="relative">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-            <input
+            <Input
               type="text"
               placeholder="Cari sembako murah (beras, minyak, gula, tepung, telur, mi)..."
               value={searchQuery}
@@ -531,14 +535,14 @@ export function PublicShopPage() {
               className="w-full bg-card border border-border rounded-2xl pl-10 pr-10 py-2.5 text-xs text-foreground placeholder:text-muted-foreground dark:placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring font-medium shadow-2xs transition-all"
             />
             {searchQuery && (
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 aria-label="Hapus pencarian produk"
                 onClick={() => setSearchQuery('')}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <X className="size-3.5" aria-hidden="true" />
-              </button>
+              </Button>
             )}
           </div>
 
@@ -548,7 +552,7 @@ export function PublicShopPage() {
               <Store className="size-3" />
               Lokasi Toko:
             </span>
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => setSelectedStoreFilter('ALL')}
               className={`min-h-10 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
@@ -558,8 +562,8 @@ export function PublicShopPage() {
               }`}
             >
               Semua Toko ({products.length})
-            </button>
-            <button
+            </Button>
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => setSelectedStoreFilter('toko-1')}
               className={`min-h-10 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
@@ -570,8 +574,8 @@ export function PublicShopPage() {
             >
               <Building2 className="size-3" />
               <span>Toko 1 (Pusat &amp; Gudang)</span>
-            </button>
-            <button
+            </Button>
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => setSelectedStoreFilter('toko-2')}
               className={`min-h-10 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
@@ -582,7 +586,7 @@ export function PublicShopPage() {
             >
               <Store className="size-3" />
               <span>Toko 2 (Cabang Satelit)</span>
-            </button>
+            </Button>
           </div>
 
           {/* Category Pills (Wrap cleanly on desktop, scroll on narrow mobile) */}
@@ -594,7 +598,7 @@ export function PublicShopPage() {
                 const isActive = selectedCategory === cat;
 
                 return (
-                  <button
+                  <Button variant="unstyled" size="unstyled"
                     key={cat}
                     type="button"
                     onClick={() => setSelectedCategory(cat)}
@@ -615,7 +619,7 @@ export function PublicShopPage() {
                     >
                       {count}
                     </span>
-                  </button>
+                  </Button>
                 );
               })}
             </div>
@@ -631,13 +635,13 @@ export function PublicShopPage() {
         {loadError && (
           <div className="mb-3 p-3 rounded-xl bg-muted border border-border flex items-center justify-between gap-3 text-xs text-foreground">
             <span>{loadError}</span>
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={fetchCatalog}
               className="px-3 py-1.5 rounded-lg bg-card border border-border text-foreground font-semibold hover:bg-muted cursor-pointer shrink-0"
             >
               Coba Lagi
-            </button>
+            </Button>
           </div>
         )}
         {loading ? (
@@ -782,18 +786,18 @@ export function PublicShopPage() {
 
                       {inCartQty > 0 ? (
                         <div className="flex items-center gap-1 bg-muted p-0.5 rounded-xl border border-border">
-                          <button
+                          <Button variant="unstyled" size="unstyled"
                             type="button"
                             aria-label={`Kurangi jumlah ${p.name}`}
                             onClick={() => handleUpdateCartQty(p.id, -1)}
                             className="size-10 rounded-lg bg-card border border-border flex items-center justify-center font-bold text-foreground hover:bg-muted cursor-pointer shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
                             <Minus className="size-3.5" aria-hidden="true" />
-                          </button>
+                          </Button>
                           <span className="font-mono font-extrabold text-xs px-2 text-foreground min-w-6 text-center tabular-nums">
                             {inCartQty}
                           </span>
-                          <button
+                          <Button variant="unstyled" size="unstyled"
                             type="button"
                             aria-label={`Tambah jumlah ${p.name}`}
                             disabled={inCartQty >= p.stock}
@@ -801,10 +805,10 @@ export function PublicShopPage() {
                             className="size-10 rounded-lg bg-card border border-border flex items-center justify-center font-bold text-foreground hover:bg-muted cursor-pointer shadow-2xs disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
                             <Plus className="size-3.5" aria-hidden="true" />
-                          </button>
+                          </Button>
                         </div>
                       ) : (
-                        <button
+                        <Button variant="unstyled" size="unstyled"
                           type="button"
                           disabled={p.stock <= 0}
                           onClick={() => handleAddToCart(p)}
@@ -812,7 +816,7 @@ export function PublicShopPage() {
                         >
                           <Plus className="size-3.5 shrink-0" />
                           <span>Keranjang</span>
-                        </button>
+                        </Button>
                       )}
                     </div>
                   </div>
@@ -828,9 +832,9 @@ export function PublicShopPage() {
       <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-card/95 backdrop-blur-md sm:hidden" aria-label="Navigasi etalase">
         <div className="grid grid-cols-4 text-center text-xs font-semibold text-muted-foreground">
           <span className="py-3 text-foreground font-extrabold">Beranda</span>
-          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="py-3 cursor-pointer">Kategori</button>
-          <button type="button" onClick={() => setIsCartOpen(true)} className="py-3 cursor-pointer">Keranjang{totalCartCount > 0 ? ` (${totalCartCount})` : ''}</button>
-          <button type="button" onClick={() => setIsHistoryOpen(true)} className="py-3 cursor-pointer">Pesanan</button>
+          <Button variant="unstyled" size="unstyled" type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="py-3 cursor-pointer">Kategori</Button>
+          <Button variant="unstyled" size="unstyled" type="button" onClick={() => setIsCartOpen(true)} className="py-3 cursor-pointer">Keranjang{totalCartCount > 0 ? ` (${totalCartCount})` : ''}</Button>
+          <Button variant="unstyled" size="unstyled" type="button" onClick={() => setIsHistoryOpen(true)} className="py-3 cursor-pointer">Pesanan</Button>
         </div>
       </nav>
 
@@ -852,14 +856,14 @@ export function PublicShopPage() {
               </div>
             </div>
 
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => setIsCartOpen(true)}
               className="px-4 py-2 bg-primary hover:bg-foreground text-primary-foreground rounded-xl text-xs font-extrabold flex items-center gap-1.5 shadow-md transition-colors cursor-pointer shrink-0"
             >
               <span>Lihat &amp; Checkout</span>
               <ArrowRight className="size-3.5" />
-            </button>
+            </Button>
           </div>
         </div>
       )}
@@ -891,14 +895,14 @@ export function PublicShopPage() {
                   </div>
                 </div>
 
-                <button
+                <Button variant="unstyled" size="unstyled"
                   type="button"
                   onClick={() => setIsCartOpen(false)}
                   aria-label="Tutup keranjang belanja"
                   className="size-10 rounded-xl hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <X className="size-4" aria-hidden="true" />
-                </button>
+                </Button>
               </div>
 
               {/* Drawer Content */}
@@ -916,13 +920,13 @@ export function PublicShopPage() {
                     <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                       Daftar Barang ({cart.length} SKU):
                     </span>
-                    <button
+                    <Button variant="unstyled" size="unstyled"
                       type="button"
                       onClick={() => cartStore.clearCart()}
                       className="text-xs text-destructive hover:underline cursor-pointer"
                     >
                       Kosongkan Keranjang
-                    </button>
+                    </Button>
                   </div>
 
                   {cart.map((item) => (
@@ -963,18 +967,18 @@ export function PublicShopPage() {
                       </div>
 
                       <div className="flex items-center gap-1 shrink-0 self-end sm:self-auto">
-                        <button
+                        <Button variant="unstyled" size="unstyled"
                           type="button"
                           aria-label={`Kurangi jumlah ${item.name}`}
                           onClick={() => handleUpdateCartQty(item.productId, -1)}
                           className="size-10 rounded-lg bg-card border border-border flex items-center justify-center text-foreground font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           <Minus className="size-3.5" aria-hidden="true" />
-                        </button>
+                        </Button>
                         <span className="font-mono font-bold text-xs w-6 text-center text-foreground tabular-nums">
                           {item.qty}
                         </span>
-                        <button
+                        <Button variant="unstyled" size="unstyled"
                           type="button"
                           aria-label={`Tambah jumlah ${item.name}`}
                           disabled={item.qty >= item.maxStock}
@@ -982,15 +986,15 @@ export function PublicShopPage() {
                           className="size-10 rounded-lg bg-card border border-border flex items-center justify-center text-foreground font-bold cursor-pointer disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           <Plus className="size-3.5" aria-hidden="true" />
-                        </button>
-                        <button
+                        </Button>
+                        <Button variant="unstyled" size="unstyled"
                           type="button"
                           aria-label={`Hapus ${item.name} dari keranjang`}
                           onClick={() => cartStore.removeItem(item.productId)}
                           className="size-10 rounded-lg text-destructive dark:text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           <Trash2 className="size-3.5" aria-hidden="true" />
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   ))}
@@ -1023,15 +1027,15 @@ export function PublicShopPage() {
                   {/* Fulfillment Type */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
+                      <Label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
                         Metode Pemenuhan:
-                      </label>
+                      </Label>
                       <span className="text-xs font-medium text-foreground dark:text-muted-foreground">
                         Maksimal Radius 5 km
                       </span>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      <button
+                      <Button variant="unstyled" size="unstyled"
                         type="button"
                         onClick={() => setFulfillmentType('PICKUP')}
                         className={`p-2.5 rounded-2xl border text-xs font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
@@ -1043,8 +1047,8 @@ export function PublicShopPage() {
                         <Store className="size-4" />
                         <span>Ambil di Toko (Pickup)</span>
                         <span className="text-xs font-normal opacity-80">Tanpa Minimum • Gratis</span>
-                      </button>
-                      <button
+                      </Button>
+                      <Button variant="unstyled" size="unstyled"
                         type="button"
                         disabled={deliveryQuote?.deliveryEligible === false}
                         onClick={() => setFulfillmentType('DELIVERY')}
@@ -1063,12 +1067,12 @@ export function PublicShopPage() {
                               ? 'Gratis Ongkir'
                               : 'Ongkir Rp5.000'}
                         </span>
-                      </button>
+                      </Button>
                     </div>
 
                     {/* Delivery Rule Alert Banner */}
                     {fulfillmentType === 'DELIVERY' && isDeliveryUnderMin && (
-                      <div className="p-2.5 rounded-xl bg-primary border border-border text-primary-foreground dark:text-muted-foreground text-xs flex items-start gap-2">
+                      <div className="p-2.5 rounded-xl bg-primary border border-border text-primary-foreground text-xs flex items-start gap-2">
                         <AlertCircle className="size-4 shrink-0 text-foreground dark:text-muted-foreground mt-0.5" />
                         <div>
                           <strong className="font-bold">Min. Belanja Delivery Rp 30.000:</strong>
@@ -1084,12 +1088,12 @@ export function PublicShopPage() {
                   {/* Customer Info */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div className="space-y-1">
-                      <label className="text-xs font-bold text-muted-foreground">
+                      <Label className="text-xs font-bold text-muted-foreground">
                         Nama Pemesan *
-                      </label>
+                      </Label>
                       <div className="relative">
                         <User className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
-                        <input
+                        <Input
                           type="text"
                           required
                           placeholder="Ibu Siti / Bpk Budi"
@@ -1101,12 +1105,12 @@ export function PublicShopPage() {
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-xs font-bold text-muted-foreground">
+                      <Label className="text-xs font-bold text-muted-foreground">
                         Nomor WhatsApp *
-                      </label>
+                      </Label>
                       <div className="relative">
                         <Phone className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
-                        <input
+                        <Input
                           type="tel"
                           required
                           placeholder="08123456789"
@@ -1135,10 +1139,10 @@ export function PublicShopPage() {
                         </div>
                       )}
                       <div className="space-y-1">
-                        <label className="text-xs font-bold text-muted-foreground">
+                        <Label className="text-xs font-bold text-muted-foreground">
                           Alamat Lengkap Pengiriman *
-                        </label>
-                        <textarea
+                        </Label>
+                        <Textarea
                           required
                           rows={2}
                           placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan..."
@@ -1148,10 +1152,10 @@ export function PublicShopPage() {
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-xs font-bold text-muted-foreground">
+                        <Label className="text-xs font-bold text-muted-foreground">
                           Patokan Lokasi (Opsional)
-                        </label>
-                        <input
+                        </Label>
+                        <Input
                           type="text"
                           placeholder="Contoh: Pagar hijau depan masjid"
                           value={landmark}
@@ -1164,11 +1168,11 @@ export function PublicShopPage() {
 
                   {/* Payment Method Selector */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
+                    <Label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
                       Metode Pembayaran:
-                    </label>
+                    </Label>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
-                      <button
+                      <Button variant="unstyled" size="unstyled"
                         type="button"
                         onClick={() => setPaymentMethod('QRIS')}
                         className={`p-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
@@ -1179,9 +1183,9 @@ export function PublicShopPage() {
                       >
                         <QrCode className="size-4" />
                         <span>QRIS Instan</span>
-                      </button>
+                      </Button>
 
-                      <button
+                      <Button variant="unstyled" size="unstyled"
                         type="button"
                         onClick={() => setPaymentMethod('TRANSFER')}
                         className={`p-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
@@ -1192,9 +1196,9 @@ export function PublicShopPage() {
                       >
                         <CreditCard className="size-4" />
                         <span>Transfer Bank</span>
-                      </button>
+                      </Button>
 
-                      <button
+                      <Button variant="unstyled" size="unstyled"
                         type="button"
                         onClick={() => setPaymentMethod('CASH')}
                         className={`p-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
@@ -1205,16 +1209,16 @@ export function PublicShopPage() {
                       >
                         <Banknote className="size-4" />
                         <span>Bayar Tunai</span>
-                      </button>
+                      </Button>
                     </div>
                   </div>
 
                   {/* Order Notes */}
                   <div className="space-y-1">
-                    <label className="text-xs font-bold text-muted-foreground">
+                    <Label className="text-xs font-bold text-muted-foreground">
                       Catatan Pesanan (Opsional)
-                    </label>
-                    <input
+                    </Label>
+                    <Input
                       type="text"
                       placeholder="Contoh: Beras minta karung yang baru, telur jangan pecah..."
                       value={orderNotes}
@@ -1261,7 +1265,7 @@ export function PublicShopPage() {
                   </div>
                 </div>
 
-                <button
+                <Button variant="unstyled" size="unstyled"
                   type="submit"
                   form="checkout-form"
                   disabled={isSubmitting || cart.length === 0 || isDeliveryUnderMin}
@@ -1277,7 +1281,7 @@ export function PublicShopPage() {
                       <ArrowRight className="size-3.5" />
                     </>
                   )}
-                </button>
+                </Button>
               </div>
             </motion.div>
           </div>
