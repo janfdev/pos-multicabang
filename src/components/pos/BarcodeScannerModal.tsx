@@ -96,7 +96,7 @@ export function BarcodeScannerModal({
             type="button"
             onClick={onClose}
             aria-label="Tutup pemindai barcode"
-            className="p-1.5 text-muted-foreground hover:text-foreground dark:text-muted-foreground rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
+            className="p-1.5 text-muted-foreground hover:text-foreground rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
           >
             <X className="size-4" aria-hidden="true" />
           </Button>
@@ -130,7 +130,7 @@ export function BarcodeScannerModal({
         {/* Manual Barcode Input Fallback */}
         <div className="p-4 space-y-3">
           {errorMsg && (
-            <p className="text-xs font-semibold text-destructive bg-destructive/10 dark:bg-destructive/10 p-2 rounded-lg border border-destructive/40 dark:border-destructive/40">
+            <p className="text-xs font-semibold text-destructive bg-destructive/10 p-2 rounded-lg border border-destructive/40">
               {errorMsg}
             </p>
           )}
