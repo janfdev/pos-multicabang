@@ -145,35 +145,35 @@ function getNavStyles(accent: "blue" | "emerald" | "purple") {
   if (accent === "blue") {
     return {
       activeClass:
-        "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border border-border dark:border-border font-bold shadow-2xs",
-      activeIcon: "text-foreground dark:text-muted-foreground",
-      activeBar: "bg-primary dark:bg-primary",
+        "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border border-border font-bold shadow-2xs",
+      activeIcon: "text-foreground",
+      activeBar: "bg-primary",
       hoverClass:
-        "text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground dark:hover:bg-muted dark:hover:text-muted-foreground",
-      hoverIcon: "text-muted-foreground group-hover:text-foreground dark:text-muted-foreground dark:group-hover:text-muted-foreground",
+        "text-muted-foreground hover:bg-muted hover:text-foreground dark:hover:bg-muted dark:hover:text-muted-foreground",
+      hoverIcon: "text-muted-foreground group-hover:text-foreground dark:group-hover:text-muted-foreground",
       badgeColor: "bg-muted text-foreground border border-border",
     };
   }
   if (accent === "emerald") {
     return {
       activeClass:
-        "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border border-border dark:border-border font-bold shadow-2xs",
-      activeIcon: "text-foreground dark:text-muted-foreground",
-      activeBar: "bg-primary dark:bg-primary",
+        "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border border-border font-bold shadow-2xs",
+      activeIcon: "text-foreground",
+      activeBar: "bg-primary",
       hoverClass:
-        "text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground dark:hover:bg-muted dark:hover:text-muted-foreground",
-      hoverIcon: "text-muted-foreground group-hover:text-foreground dark:text-muted-foreground dark:group-hover:text-muted-foreground",
+        "text-muted-foreground hover:bg-muted hover:text-foreground dark:hover:bg-muted dark:hover:text-muted-foreground",
+      hoverIcon: "text-muted-foreground group-hover:text-foreground dark:group-hover:text-muted-foreground",
       badgeColor: "bg-muted text-foreground border border-border",
     };
   }
   return {
     activeClass:
-      "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border border-border dark:border-border font-bold shadow-2xs",
-    activeIcon: "text-foreground dark:text-muted-foreground",
-    activeBar: "bg-primary dark:bg-primary",
+      "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border border-border font-bold shadow-2xs",
+    activeIcon: "text-foreground",
+    activeBar: "bg-primary",
     hoverClass:
-      "text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground dark:hover:bg-muted dark:hover:text-muted-foreground",
-    hoverIcon: "text-muted-foreground group-hover:text-foreground dark:text-muted-foreground dark:group-hover:text-muted-foreground",
+      "text-muted-foreground hover:bg-muted hover:text-foreground dark:hover:bg-muted dark:hover:text-muted-foreground",
+    hoverIcon: "text-muted-foreground group-hover:text-foreground dark:group-hover:text-muted-foreground",
     badgeColor: "bg-muted text-foreground border border-border",
   };
 }
@@ -282,7 +282,7 @@ export function Sidebar({
           {item.label}
         </span>
         {item.path === "/online-orders" && pendingCount > 0 ? (
-          <span className="rounded-full px-2 py-0.2 text-xs font-bold bg-destructive text-destructive dark:text-destructive border border-destructive/40 motion-safe:animate-pulse shrink-0">
+          <span className="rounded-full px-2 py-0.2 text-xs font-bold bg-destructive text-destructive-foreground border border-destructive/40 motion-safe:animate-pulse shrink-0">
             {pendingCount} Baru
           </span>
         ) : item.badge ? (
@@ -327,7 +327,7 @@ export function Sidebar({
               type="button"
               onClick={onCloseMobile}
               aria-label="Tutup menu navigasi"
-              className="lg:hidden flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
+              className="lg:hidden flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
             >
               <X size={16} aria-hidden="true" />
             </Button>
@@ -461,7 +461,7 @@ export function Sidebar({
           type="button"
           disabled={loggingOut}
           onClick={handleLogout}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-destructive/40 dark:border-destructive/40 bg-destructive/10 dark:bg-destructive/10 px-3 py-2 text-xs font-semibold text-destructive dark:text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 transition-colors cursor-pointer disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs font-semibold text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 transition-colors cursor-pointer disabled:opacity-50"
         >
           <LogOut size={13} />
           <span>{loggingOut ? "Keluar..." : "Keluar Akun"}</span>
