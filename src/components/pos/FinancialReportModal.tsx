@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Button } from '@/components/ui/button';
 import { AppDialog } from '@/components/ui/app-dialog';
 import { BarChart3, X, Download, Printer, TrendingUp, DollarSign, Package, Percent } from '@/components/icons';
 
@@ -115,7 +117,7 @@ export function FinancialReportModal({
           <div className="flex items-center gap-1.5">
             {/* Scope Selector */}
             <div className="flex bg-muted p-0.5 rounded-lg text-xs font-bold">
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={() => setOutletId('ALL')}
                 className={`px-2 py-1 rounded-md transition-all cursor-pointer ${
@@ -125,8 +127,8 @@ export function FinancialReportModal({
                 }`}
               >
                 Gabungan
-              </button>
-              <button
+              </Button>
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={() => setOutletId('toko-1')}
                 className={`px-2 py-1 rounded-md transition-all cursor-pointer ${
@@ -136,8 +138,8 @@ export function FinancialReportModal({
                 }`}
               >
                 Toko 1
-              </button>
-              <button
+              </Button>
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={() => setOutletId('toko-2')}
                 className={`px-2 py-1 rounded-md transition-all cursor-pointer ${
@@ -147,17 +149,17 @@ export function FinancialReportModal({
                 }`}
               >
                 Toko 2
-              </button>
+              </Button>
             </div>
 
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={onClose}
               aria-label="Tutup laporan keuangan"
               className="p-1.5 text-muted-foreground hover:text-foreground dark:text-muted-foreground rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
             >
               <X className="size-4" aria-hidden="true" />
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -187,7 +189,7 @@ export function FinancialReportModal({
                   </p>
                 </div>
 
-                <div className="p-3 bg-primary rounded-2xl border border-border">
+                <div className="p-3 bg-muted rounded-2xl border border-border">
                   <span className="text-xs font-semibold text-foreground dark:text-muted-foreground uppercase tracking-wider block">
                     Laba Kotor
                   </span>
@@ -196,7 +198,7 @@ export function FinancialReportModal({
                   </p>
                 </div>
 
-                <div className="p-3 bg-primary rounded-2xl border border-border">
+                <div className="p-3 bg-muted rounded-2xl border border-border">
                   <span className="text-xs font-semibold text-foreground dark:text-muted-foreground uppercase tracking-wider block">
                     Margin Keuntungan
                   </span>
@@ -219,36 +221,36 @@ export function FinancialReportModal({
                 </div>
 
                 <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-2xs">
-                  <table className="w-full text-left text-xs">
-                    <thead className="bg-muted border-b border-border text-xs text-muted-foreground font-bold uppercase tracking-wider">
-                      <tr>
-                        <th className="p-2.5 px-3">Nama Produk</th>
-                        <th className="p-2.5 text-center">Terjual</th>
-                        <th className="p-2.5 text-right">Omzet</th>
-                        <th className="p-2.5 text-right">Laba Kotor</th>
-                        <th className="p-2.5 text-right pr-3">Margin</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
+                  <Table className="w-full text-left text-xs">
+                    <TableHeader className="bg-muted border-b border-border text-xs text-muted-foreground font-bold uppercase tracking-wider">
+                      <TableRow>
+                        <TableHead className="p-2.5 px-3">Nama Produk</TableHead>
+                        <TableHead className="p-2.5 text-center">Terjual</TableHead>
+                        <TableHead className="p-2.5 text-right">Omzet</TableHead>
+                        <TableHead className="p-2.5 text-right">Laba Kotor</TableHead>
+                        <TableHead className="p-2.5 text-right pr-3">Margin</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                       {report.topProducts.map((p: any, idx: number) => (
-                        <tr key={idx} className="hover:bg-muted/40">
-                          <td className="p-2.5 px-3 font-medium text-foreground truncate max-w-[180px]">
+                        <TableRow key={idx} className="hover:bg-muted/40">
+                          <TableCell className="p-2.5 px-3 font-medium text-foreground truncate max-w-[180px]">
                             {p.name}
-                          </td>
-                          <td className="p-2.5 text-center font-mono">{p.qty}</td>
-                          <td className="p-2.5 text-right font-mono font-semibold">
+                          </TableCell>
+                          <TableCell className="p-2.5 text-center font-mono">{p.qty}</TableCell>
+                          <TableCell className="p-2.5 text-right font-mono font-semibold">
                             {formatRupiah(p.revenue)}
-                          </td>
-                          <td className="p-2.5 text-right font-mono font-bold text-foreground dark:text-muted-foreground">
+                          </TableCell>
+                          <TableCell className="p-2.5 text-right font-mono font-bold text-foreground dark:text-muted-foreground">
                             {formatRupiah(p.profit)}
-                          </td>
-                          <td className="p-2.5 text-right pr-3 font-mono text-xs font-bold text-foreground dark:text-muted-foreground">
+                          </TableCell>
+                          <TableCell className="p-2.5 text-right pr-3 font-mono text-xs font-bold text-foreground dark:text-muted-foreground">
                             {p.margin}%
-                          </td>
-                        </tr>
+                          </TableCell>
+                        </TableRow>
                       ))}
-                    </tbody>
-                  </table>
+                    </TableBody>
+                  </Table>
                 </div>
               </div>
             </>
@@ -257,7 +259,7 @@ export function FinancialReportModal({
 
         {/* Footer Actions */}
         <div className="p-4 border-t border-border bg-card flex gap-2">
-          <button
+          <Button variant="unstyled" size="unstyled"
             type="button"
             onClick={handleDownloadCsv}
             disabled={!report}
@@ -265,9 +267,9 @@ export function FinancialReportModal({
           >
             <Download className="size-3.5" />
             <span>Download CSV (Excel)</span>
-          </button>
+          </Button>
 
-          <button
+          <Button variant="unstyled" size="unstyled"
             type="button"
             onClick={handlePrint}
             disabled={!report}
@@ -275,7 +277,7 @@ export function FinancialReportModal({
           >
             <Printer className="size-3.5" />
             <span>Cetak Laporan (PDF)</span>
-          </button>
+          </Button>
         </div>
       </div>
     </AppDialog>
