@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Button } from '@/components/ui/button';
 import { AppDialog } from '@/components/ui/app-dialog';
 import { motion } from 'motion/react';
 import QRCode from 'qrcode';
@@ -205,7 +206,7 @@ export function MidtransQrisModal({
                 </span>
               </div>
             </div>
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               disabled={isCancelling}
               onClick={handleCancelCharge}
@@ -213,7 +214,7 @@ export function MidtransQrisModal({
               className="size-8 rounded-lg hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <X className="size-4" />
-            </button>
+            </Button>
           </div>
 
           {error && (
@@ -224,7 +225,7 @@ export function MidtransQrisModal({
           )}
 
           {statusMessage && !error && (
-            <div className="p-2 bg-primary border border-border rounded-xl text-primary-foreground dark:text-muted-foreground text-xs font-medium">
+            <div className="p-2 bg-primary border border-border rounded-xl text-primary-foreground text-xs font-medium">
               {statusMessage}
             </div>
           )}
@@ -292,18 +293,18 @@ export function MidtransQrisModal({
 
           {/* Actions */}
           <div className="pt-1 space-y-2">
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               disabled={isCheckingStatus}
               onClick={handleCheckStatus}
-              className="w-full py-2 px-3 rounded-xl border border-border bg-primary hover:bg-muted text-primary-foreground font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-all disabled:opacity-50"
+              className="w-full py-2 px-3 rounded-xl border border-border bg-primary hover:bg-muted text-foreground font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-all disabled:opacity-50"
             >
               <RefreshCw className={`size-3.5 ${isCheckingStatus ? 'animate-spin' : ''}`} />
               <span>{isCheckingStatus ? 'Memeriksa Status...' : 'Cek Status Pembayaran'}</span>
-            </button>
+            </Button>
 
             {mode !== 'live_sandbox' && (
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 disabled={isSimulating || isExpired}
                 onClick={handleSimulateSettlement}
@@ -320,17 +321,17 @@ export function MidtransQrisModal({
                     <span>Simulasi Pembayaran Berhasil (Settlement)</span>
                   </>
                 )}
-              </button>
+              </Button>
             )}
 
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               disabled={isCancelling || isSimulating}
               onClick={handleCancelCharge}
               className="w-full min-h-10 py-2 rounded-xl border border-border text-xs text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer font-semibold disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {isCancelling ? 'Membatalkan tagihan QRIS...' : 'Batal & Pilih Tunai'}
-            </button>
+            </Button>
           </div>
         </motion.div>
       </AppDialog>
