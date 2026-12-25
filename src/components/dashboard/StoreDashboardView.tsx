@@ -439,7 +439,7 @@ export function StoreDashboardView({
       </div>
 
       {error && (
-        <div className="mx-6 p-3.5 rounded-2xl bg-destructive/10 dark:bg-destructive/10 border border-destructive/40 dark:border-destructive/40 flex items-center justify-between gap-3 text-xs text-destructive dark:text-destructive">
+        <div className="mx-6 p-3.5 rounded-2xl bg-destructive/10 border border-destructive/40 flex items-center justify-between gap-3 text-xs text-destructive">
           <div className="flex items-center gap-2 font-semibold">
             <AlertTriangle size={15} className="shrink-0" />
             <span>{error}</span>
