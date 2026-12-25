@@ -140,7 +140,7 @@ export function AdminProductModal({
         </div>
 
         {error && (
-          <div className="rounded-xl border border-destructive/40 dark:border-destructive/40 bg-destructive/10 dark:bg-destructive/10 px-3 py-2 text-xs text-destructive dark:text-destructive">
+          <div className="rounded-xl border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive">
             {error}
           </div>
         )}
@@ -292,7 +292,7 @@ export function AdminProductModal({
                 type="button"
                 aria-label={`Hapus konversi satuan ${u.unitName || idx + 1}`}
                 onClick={() => setUnits((prev) => prev.filter((_, i) => i !== idx))}
-                className="col-span-1 size-8 text-destructive dark:text-destructive hover:text-destructive cursor-pointer flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
+                className="col-span-1 size-8 text-destructive hover:text-destructive cursor-pointer flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
               >
                 <Trash2 className="size-3.5" aria-hidden="true" />
               </Button>
