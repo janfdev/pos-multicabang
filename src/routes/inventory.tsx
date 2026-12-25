@@ -1,4 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { useState, useEffect, useMemo } from 'react';
 import {
   PackageSearch,
@@ -161,7 +164,7 @@ function InventoryPage() {
 
         <div className="flex items-center gap-2">
           {currentUser?.role === 'OWNER' && (
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => {
                 setEditingProduct(null);
@@ -171,24 +174,24 @@ function InventoryPage() {
             >
               <Plus className="size-3.5" />
               <span>Tambah Produk</span>
-            </button>
+            </Button>
           )}
-          <button
+          <Button variant="unstyled" size="unstyled"
             type="button"
             onClick={() => setIsOpnameModalOpen(true)}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary hover:bg-primary text-primary-foreground text-xs font-bold shadow-xs cursor-pointer transition-all"
           >
             <ClipboardCheck className="size-3.5" />
             <span>Stock Opname</span>
-          </button>
+          </Button>
 
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-muted border border-border text-foreground text-xs font-medium">
             <span className="font-mono font-bold text-foreground">{totalSkuCount}</span> Total SKU
           </span>
 
           {lowStockCountToko2 > 0 && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary border border-border text-primary-foreground dark:text-muted-foreground text-xs font-semibold">
-              <AlertTriangle className="size-3.5 text-foreground dark:text-muted-foreground" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary border border-border text-primary-foreground text-xs font-semibold">
+              <AlertTriangle className="size-3.5 text-primary-foreground" />
               <span>{lowStockCountToko2} Menipis di Toko 2</span>
             </span>
           )}
@@ -199,7 +202,7 @@ function InventoryPage() {
         {/* Scope Selector */}
         <div className="overflow-x-auto max-w-full scrollbar-none py-0.5">
           <div className="flex items-center gap-1 p-1 bg-muted rounded-xl border border-border text-xs font-semibold w-fit shrink-0 shadow-xs">
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => setScope('ACTIVE_STORE')}
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
@@ -210,9 +213,9 @@ function InventoryPage() {
             >
               <Store className="size-3.5" />
               <span>Toko Aktif ({targetOutletInfo.shortName})</span>
-            </button>
+            </Button>
 
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => setScope('TOKO_1')}
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
@@ -223,9 +226,9 @@ function InventoryPage() {
             >
               <Building2 className="size-3.5" />
               <span>Hanya Toko 1 (Gudang)</span>
-            </button>
+            </Button>
 
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => setScope('TOKO_2')}
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
@@ -236,9 +239,9 @@ function InventoryPage() {
             >
               <Store className="size-3.5" />
               <span>Hanya Toko 2 (Cabang)</span>
-            </button>
+            </Button>
 
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => setScope('MATRIX')}
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
@@ -249,9 +252,9 @@ function InventoryPage() {
             >
               <Layers className="size-3.5" />
               <span>Matriks Lengkap (T1 &amp; T2)</span>
-            </button>
+            </Button>
 
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => setScope('STOCK_CARD')}
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
@@ -262,7 +265,7 @@ function InventoryPage() {
             >
               <ClipboardCheck className="size-3.5" />
               <span>Kartu Stok</span>
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -270,7 +273,7 @@ function InventoryPage() {
         <div className="flex items-center gap-2">
           <div className="relative flex-1 min-w-[240px]">
             <Search className="size-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
+            <Input
               type="text"
               placeholder="Cari SKU, nama produk, kategori..."
               value={search}
@@ -279,18 +282,18 @@ function InventoryPage() {
             />
           </div>
 
-          <button
+          <Button variant="unstyled" size="unstyled"
             type="button"
             onClick={() => setOnlyLowStock(!onlyLowStock)}
             className={`px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 ${
               onlyLowStock
-                ? 'bg-primary border-border text-primary-foreground dark:text-muted-foreground shadow-xs'
+                ? 'bg-primary border-border text-primary-foreground shadow-xs'
                 : 'bg-card border-border text-muted-foreground hover:text-foreground'
             }`}
           >
             <Filter className="size-3.5" />
             <span>Stok Kritis Saja</span>
-          </button>
+          </Button>
 
           {scope === 'STOCK_CARD' && (
             <DatePicker
@@ -306,144 +309,144 @@ function InventoryPage() {
       {scope === 'STOCK_CARD' ? (
         <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-muted border-b border-border text-xs text-muted-foreground font-semibold uppercase tracking-wider">
-                <tr>
-                  <th className="p-3.5 px-4">Waktu</th>
-                  <th className="p-3.5">Gerai &amp; Produk</th>
-                  <th className="p-3.5">Sumber / Referensi</th>
-                  <th className="p-3.5 text-right">Sebelum</th>
-                  <th className="p-3.5 text-right">Perubahan</th>
-                  <th className="p-3.5 text-right">Sesudah</th>
-                  <th className="p-3.5 px-4">Pelaku &amp; Alasan</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/70">
+            <Table className="w-full text-left text-xs">
+              <TableHeader className="bg-muted border-b border-border text-xs text-muted-foreground font-semibold uppercase tracking-wider">
+                <TableRow>
+                  <TableHead className="p-3.5 px-4">Waktu</TableHead>
+                  <TableHead className="p-3.5">Gerai &amp; Produk</TableHead>
+                  <TableHead className="p-3.5">Sumber / Referensi</TableHead>
+                  <TableHead className="p-3.5 text-right">Sebelum</TableHead>
+                  <TableHead className="p-3.5 text-right">Perubahan</TableHead>
+                  <TableHead className="p-3.5 text-right">Sesudah</TableHead>
+                  <TableHead className="p-3.5 px-4">Pelaku &amp; Alasan</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody className="divide-y divide-zinc-100 dark:divide-zinc-800/70">
                 {movementsLoading ? (
-                  <tr>
-                    <td colSpan={7} className="p-4">
+                  <TableRow>
+                    <TableCell colSpan={7} className="p-4">
                       <TableSkeleton rows={4} cols={7} />
-                    </td>
-                  </tr>
+                    </TableCell>
+                  </TableRow>
                 ) : movements.filter((m) => !movementDate || String(m.createdAt).slice(0, 10) === movementDate).length === 0 ? (
-                  <tr>
-                    <td colSpan={7} className="p-10 text-center text-muted-foreground">
+                  <TableRow>
+                    <TableCell colSpan={7} className="p-10 text-center text-muted-foreground">
                       Belum ada riwayat pergerakan stok yang tercatat pada filter ini.
-                    </td>
-                  </tr>
+                    </TableCell>
+                  </TableRow>
                 ) : (
                   movements
                     .filter((m) => !movementDate || String(m.createdAt).slice(0, 10) === movementDate)
                     .map((m) => (
-                    <tr key={m.id} className="hover:bg-muted/40">
-                      <td className="p-3.5 px-4 font-mono text-xs text-muted-foreground whitespace-nowrap">
+                    <TableRow key={m.id} className="hover:bg-muted/40">
+                      <TableCell className="p-3.5 px-4 font-mono text-xs text-muted-foreground whitespace-nowrap">
                         {new Date(m.createdAt).toLocaleString('id-ID')}
-                      </td>
-                      <td className="p-3.5">
+                      </TableCell>
+                      <TableCell className="p-3.5">
                         <div className="font-semibold text-foreground">{m.productName}</div>
                         <div className="text-xs font-mono text-muted-foreground uppercase">{m.outletId}</div>
-                      </td>
-                      <td className="p-3.5">
+                      </TableCell>
+                      <TableCell className="p-3.5">
                         <Badge variant="secondary" className="rounded-md text-xs font-bold">
                           {m.source}
                         </Badge>
                         <div className="text-xs font-mono text-muted-foreground mt-0.5">{m.referenceId}</div>
-                      </td>
-                      <td className="p-3.5 text-right font-mono tabular-nums text-muted-foreground">{m.beforeQty}</td>
-                      <td
+                      </TableCell>
+                      <TableCell className="p-3.5 text-right font-mono tabular-nums text-muted-foreground">{m.beforeQty}</TableCell>
+                      <TableCell
                         className={`p-3.5 text-right font-mono font-bold tabular-nums ${
                           m.deltaQty >= 0 ? 'text-foreground' : 'text-destructive'
                         }`}
                       >
                         {m.deltaQty >= 0 ? `+${m.deltaQty}` : m.deltaQty}
-                      </td>
-                      <td className="p-3.5 text-right font-mono font-bold tabular-nums text-foreground">
+                      </TableCell>
+                      <TableCell className="p-3.5 text-right font-mono font-bold tabular-nums text-foreground">
                         {m.afterQty}
-                      </td>
-                      <td className="p-3.5 px-4">
+                      </TableCell>
+                      <TableCell className="p-3.5 px-4">
                         <div className="font-semibold text-foreground">{m.actorName}</div>
                         <div className="text-xs text-muted-foreground">{m.reason}</div>
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   ))
                 )}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
         </div>
       ) : (
       <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-muted border-b border-border text-xs text-muted-foreground font-semibold uppercase tracking-wider">
-              <tr>
-                <th className="p-3.5 px-4">Kode &amp; Nama Barang</th>
-                <th className="p-3.5">Kategori</th>
-                <th className="p-3.5">Harga Jual</th>
+          <Table className="w-full text-left text-xs">
+            <TableHeader className="bg-muted border-b border-border text-xs text-muted-foreground font-semibold uppercase tracking-wider">
+              <TableRow>
+                <TableHead className="p-3.5 px-4">Kode &amp; Nama Barang</TableHead>
+                <TableHead className="p-3.5">Kategori</TableHead>
+                <TableHead className="p-3.5">Harga Jual</TableHead>
 
                 {/* Scope-dependent column headers */}
                 {scope === 'TOKO_1' ? (
                   <>
-                    <th className="p-3.5 text-center">Stok Toko 1 (Gudang)</th>
-                    <th className="p-3.5 text-center">Status Gudang Pusat</th>
-                    <th className="p-3.5 text-center">Stok Cabang T2</th>
-                    <th className="p-3.5 text-right px-4">Tindakan Logistik</th>
+                    <TableHead className="p-3.5 text-center">Stok Toko 1 (Gudang)</TableHead>
+                    <TableHead className="p-3.5 text-center">Status Gudang Pusat</TableHead>
+                    <TableHead className="p-3.5 text-center">Stok Cabang T2</TableHead>
+                    <TableHead className="p-3.5 text-right px-4">Tindakan Logistik</TableHead>
                   </>
                 ) : scope === 'TOKO_2' ? (
                   <>
-                    <th className="p-3.5 text-center">Stok Toko 2 (Cabang)</th>
-                    <th className="p-3.5 text-center">Batas Minimum</th>
-                    <th className="p-3.5 text-center">Kesiapan Stok Cabang</th>
-                    <th className="p-3.5 text-center">Stok di Pusat</th>
-                    <th className="p-3.5 text-right px-4">Aksi Pasokan</th>
+                    <TableHead className="p-3.5 text-center">Stok Toko 2 (Cabang)</TableHead>
+                    <TableHead className="p-3.5 text-center">Batas Minimum</TableHead>
+                    <TableHead className="p-3.5 text-center">Kesiapan Stok Cabang</TableHead>
+                    <TableHead className="p-3.5 text-center">Stok di Pusat</TableHead>
+                    <TableHead className="p-3.5 text-right px-4">Aksi Pasokan</TableHead>
                   </>
                 ) : scope === 'ACTIVE_STORE' ? (
                   <>
-                    <th className="p-3.5 text-center">
+                    <TableHead className="p-3.5 text-center">
                       Stok Fisik {targetOutletInfo.shortName}
-                    </th>
-                    <th className="p-3.5 text-center">Batas Minimum</th>
-                    <th className="p-3.5 text-center">Status Ketersediaan</th>
-                    <th className="p-3.5 text-right px-4">Aksi</th>
+                    </TableHead>
+                    <TableHead className="p-3.5 text-center">Batas Minimum</TableHead>
+                    <TableHead className="p-3.5 text-center">Status Ketersediaan</TableHead>
+                    <TableHead className="p-3.5 text-right px-4">Aksi</TableHead>
                   </>
                 ) : (
                   <>
-                    <th className="p-3.5 text-center">Stok Toko 1 (Gudang)</th>
-                    <th className="p-3.5 text-center">Stok Toko 2 (Cabang)</th>
-                    <th className="p-3.5 text-center">Status Toko 2</th>
-                    <th className="p-3.5 text-right px-4">Aksi Suplai</th>
+                    <TableHead className="p-3.5 text-center">Stok Toko 1 (Gudang)</TableHead>
+                    <TableHead className="p-3.5 text-center">Stok Toko 2 (Cabang)</TableHead>
+                    <TableHead className="p-3.5 text-center">Status Toko 2</TableHead>
+                    <TableHead className="p-3.5 text-right px-4">Aksi Suplai</TableHead>
                   </>
                 )}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/70">
+              </TableRow>
+            </TableHeader>
+            <TableBody className="divide-y divide-zinc-100 dark:divide-zinc-800/70">
               {loading && data.length === 0 ? (
                 [1, 2, 3, 4, 5].map((idx) => (
-                  <tr key={idx}>
-                    <td colSpan={7} className="p-3.5 px-4">
+                  <TableRow key={idx}>
+                    <TableCell colSpan={7} className="p-3.5 px-4">
                       <div className="h-9 w-full rounded-xl bg-muted motion-safe:animate-pulse" />
-                    </td>
-                  </tr>
+                    </TableCell>
+                  </TableRow>
                 ))
               ) : loadError && data.length === 0 ? (
-                <tr>
-                  <td colSpan={7} className="p-10 text-center space-y-3">
+                <TableRow>
+                  <TableCell colSpan={7} className="p-10 text-center space-y-3">
                     <p className="text-xs font-semibold text-destructive dark:text-destructive">{loadError}</p>
-                    <button
+                    <Button variant="unstyled" size="unstyled"
                       type="button"
                       onClick={loadMonitoring}
                       className="px-3.5 py-1.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold cursor-pointer"
                     >
                       Coba Lagi
-                    </button>
-                  </td>
-                </tr>
+                    </Button>
+                  </TableCell>
+                </TableRow>
               ) : filteredData.length === 0 ? (
-                <tr>
-                  <td colSpan={7} className="p-12 text-center text-xs text-muted-foreground">
+                <TableRow>
+                  <TableCell colSpan={7} className="p-12 text-center text-xs text-muted-foreground">
                     Tidak ada barang yang cocok dengan kriteria filter pencarian.
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               ) : (
                 filteredData.map((row) => {
                   const isT2Low = row.isToko2Low;
@@ -452,13 +455,13 @@ function InventoryPage() {
                   const isCurrentLow = isCurrentToko1 ? row.isToko1Low : row.isToko2Low;
 
                   return (
-                    <tr
+                    <TableRow
                       key={row.product.id}
                       className="hover:bg-muted/40 transition-colors"
                     >
-                      <td className="p-3.5 px-4">
+                      <TableCell className="p-3.5 px-4">
                         <div className="flex items-center gap-2.5">
-                          <button
+                          <Button variant="unstyled" size="unstyled"
                             type="button"
                             onClick={() => setUploadTargetProduct(row.product)}
                             title="Upload / Ganti Foto Produk (S3)"
@@ -476,19 +479,19 @@ function InventoryPage() {
                             <span className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
                               <ImagePlus className="size-3.5" />
                             </span>
-                          </button>
+                          </Button>
                           <div>
                             <div className="flex items-center gap-1.5">
                               <span className="font-mono text-xs text-muted-foreground">
                                 {row.product.sku}
                               </span>
                               {row.product.allowDecimal && (
-                                <span className="rounded bg-primary px-1 py-0.2 text-xs font-bold text-primary-foreground dark:text-muted-foreground">
+                                <span className="rounded bg-primary px-1 py-0.2 text-xs font-bold text-primary-foreground">
                                   CURAH
                                 </span>
                               )}
                               {currentUser?.role === 'OWNER' && (
-                                <button
+                                <Button variant="unstyled" size="unstyled"
                                   type="button"
                                   onClick={() => {
                                     setEditingProduct({
@@ -500,7 +503,7 @@ function InventoryPage() {
                                   className="text-xs font-semibold text-muted-foreground hover:text-foreground underline cursor-pointer"
                                 >
                                   Edit Master
-                                </button>
+                                </Button>
                               )}
                             </div>
                             <strong className="font-semibold text-foreground text-xs block">
@@ -508,37 +511,37 @@ function InventoryPage() {
                             </strong>
                           </div>
                         </div>
-                      </td>
-                      <td className="p-3.5 text-muted-foreground font-medium">
+                      </TableCell>
+                      <TableCell className="p-3.5 text-muted-foreground font-medium">
                         <span className="px-2 py-0.5 rounded-md bg-muted text-xs text-muted-foreground font-medium">
                           {row.product.category}
                         </span>
-                      </td>
-                      <td className="p-3.5 font-mono font-semibold text-foreground tabular-nums">
+                      </TableCell>
+                      <TableCell className="p-3.5 font-mono font-semibold text-foreground tabular-nums">
                         Rp {row.product.sellingPrice.toLocaleString('id-ID')}
-                      </td>
+                      </TableCell>
 
                       {/* Scope-dependent columns */}
                       {scope === 'TOKO_1' ? (
                         <>
-                          <td className="p-3.5 text-center">
+                          <TableCell className="p-3.5 text-center">
                             <span className="inline-block px-2.5 py-1 rounded-lg bg-muted text-foreground font-mono font-bold tabular-nums">
                               {row.toko1Stock} {row.product.unit}
                             </span>
-                          </td>
-                          <td className="p-3.5 text-center">
+                          </TableCell>
+                          <TableCell className="p-3.5 text-center">
                             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-muted text-foreground border border-border">
                               <CheckCircle2 className="size-3" />
                               <span>Gudang Siap</span>
                             </span>
-                          </td>
-                          <td className="p-3.5 text-center font-mono text-muted-foreground">
+                          </TableCell>
+                          <TableCell className="p-3.5 text-center font-mono text-muted-foreground">
                             {row.toko2Stock} {row.product.unit}
                             {isT2Low && (
                               <span className="block text-xs text-foreground font-bold">Minta Tambah</span>
                             )}
-                          </td>
-                          <td className="p-3.5 text-right px-4">
+                          </TableCell>
+                          <TableCell className="p-3.5 text-right px-4">
                             <Link
                               to="/transfers"
                               search={{ requestProductId: row.product.id } as any}
@@ -547,11 +550,11 @@ function InventoryPage() {
                               <span>Kirim ke T2</span>
                               <ArrowRight className="size-3" />
                             </Link>
-                          </td>
+                          </TableCell>
                         </>
                       ) : scope === 'TOKO_2' ? (
                         <>
-                          <td className="p-3.5 text-center">
+                          <TableCell className="p-3.5 text-center">
                             <span
                               className={`inline-block px-2.5 py-1 rounded-lg font-mono font-bold tabular-nums ${
                                 isT2Low
@@ -561,11 +564,11 @@ function InventoryPage() {
                             >
                               {row.toko2Stock} {row.product.unit}
                             </span>
-                          </td>
-                          <td className="p-3.5 text-center font-mono text-muted-foreground">
+                          </TableCell>
+                          <TableCell className="p-3.5 text-center font-mono text-muted-foreground">
                             {row.minAlertQty} {row.product.unit}
-                          </td>
-                          <td className="p-3.5 text-center">
+                          </TableCell>
+                          <TableCell className="p-3.5 text-center">
                             {isT2Low ? (
                               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-muted text-foreground border border-border">
                                 <AlertTriangle className="size-3" />
@@ -577,28 +580,28 @@ function InventoryPage() {
                                 <span>Aman</span>
                               </span>
                             )}
-                          </td>
-                          <td className="p-3.5 text-center font-mono text-muted-foreground">
+                          </TableCell>
+                          <TableCell className="p-3.5 text-center font-mono text-muted-foreground">
                             {row.toko1Stock} {row.product.unit}
-                          </td>
-                          <td className="p-3.5 text-right px-4">
+                          </TableCell>
+                          <TableCell className="p-3.5 text-right px-4">
                             <Link
                               to="/transfers"
                               search={{ requestProductId: row.product.id } as any}
                               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors ${
                                 isT2Low
                                   ? 'bg-primary hover:bg-primary text-primary-foreground shadow-xs'
-                                  : 'bg-muted text-primary-foreground hover:bg-muted'
+                                  : 'bg-muted text-foreground hover:bg-muted'
                               }`}
                             >
                               <span>Minta Tambah</span>
                               <ArrowRight className="size-3" />
                             </Link>
-                          </td>
+                          </TableCell>
                         </>
                       ) : scope === 'ACTIVE_STORE' ? (
                         <>
-                          <td className="p-3.5 text-center">
+                          <TableCell className="p-3.5 text-center">
                             <span
                               className={`inline-block px-2.5 py-1 rounded-lg font-mono font-bold tabular-nums ${
                                 isCurrentLow
@@ -608,11 +611,11 @@ function InventoryPage() {
                             >
                               {activeStock} {row.product.unit}
                             </span>
-                          </td>
-                          <td className="p-3.5 text-center font-mono text-muted-foreground">
+                          </TableCell>
+                          <TableCell className="p-3.5 text-center font-mono text-muted-foreground">
                             {row.minAlertQty} {row.product.unit}
-                          </td>
-                          <td className="p-3.5 text-center">
+                          </TableCell>
+                          <TableCell className="p-3.5 text-center">
                             {isCurrentLow ? (
                               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-muted text-foreground border border-border">
                                 <AlertTriangle className="size-3" />
@@ -624,8 +627,8 @@ function InventoryPage() {
                                 <span>Stok Tersedia</span>
                               </span>
                             )}
-                          </td>
-                          <td className="p-3.5 text-right px-4">
+                          </TableCell>
+                          <TableCell className="p-3.5 text-right px-4">
                             <Link
                               to="/transfers"
                               search={{ requestProductId: row.product.id } as any}
@@ -634,16 +637,16 @@ function InventoryPage() {
                               <span>Mutasi</span>
                               <ArrowRight className="size-3" />
                             </Link>
-                          </td>
+                          </TableCell>
                         </>
                       ) : (
                         <>
-                          <td className="p-3.5 text-center">
+                          <TableCell className="p-3.5 text-center">
                             <span className="inline-block px-2.5 py-1 rounded-lg bg-muted text-foreground font-mono font-bold tabular-nums">
                               {row.toko1Stock} {row.product.unit}
                             </span>
-                          </td>
-                          <td className="p-3.5 text-center">
+                          </TableCell>
+                          <TableCell className="p-3.5 text-center">
                             <span
                               className={`inline-block px-2.5 py-1 rounded-lg font-mono font-bold tabular-nums ${
                                 isT2Low
@@ -653,8 +656,8 @@ function InventoryPage() {
                             >
                               {row.toko2Stock} {row.product.unit}
                             </span>
-                          </td>
-                          <td className="p-3.5 text-center">
+                          </TableCell>
+                          <TableCell className="p-3.5 text-center">
                             {isT2Low ? (
                               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-muted text-foreground border border-border">
                                 <AlertTriangle className="size-3 text-foreground dark:text-muted-foreground" />
@@ -666,29 +669,29 @@ function InventoryPage() {
                                 <span>Aman</span>
                               </span>
                             )}
-                          </td>
-                          <td className="p-3.5 text-right px-4">
+                          </TableCell>
+                          <TableCell className="p-3.5 text-right px-4">
                             <Link
                               to="/transfers"
                               search={{ requestProductId: row.product.id } as any}
                               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
                                 isT2Low
                                   ? 'bg-primary hover:bg-primary text-primary-foreground shadow-xs'
-                                  : 'bg-muted hover:bg-muted text-primary-foreground'
+                                  : 'bg-muted hover:bg-muted text-foreground'
                               }`}
                             >
                               <span>Minta Suplai</span>
                               <ArrowRight className="size-3" />
                             </Link>
-                          </td>
+                          </TableCell>
                         </>
                       )}
-                    </tr>
+                    </TableRow>
                   );
                 })
               )}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </div>
       </div>
       )}
