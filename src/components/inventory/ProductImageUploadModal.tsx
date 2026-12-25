@@ -1,4 +1,6 @@
 import { useState, useRef } from 'react';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { AppDialog } from '@/components/ui/app-dialog';
 import { motion } from 'motion/react';
 import { X, Upload, Image as ImageIcon, CheckCircle2, AlertTriangle } from '@/components/icons';
@@ -98,19 +100,19 @@ export function ProductImageUploadModal({
                 </p>
               </div>
             </div>
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={onClose}
               aria-label="Tutup dialog upload foto"
               className="p-1.5 rounded-xl text-muted-foreground hover:bg-muted dark:text-muted-foreground cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
             >
               <X className="size-4" aria-hidden="true" />
-            </button>
+            </Button>
           </div>
 
           <div className="p-5 space-y-4">
             {/* Preview Box */}
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => inputRef.current?.click()}
               className="w-full border-2 border-dashed border-border hover:border-gray-400 dark:hover:border-neutral-500 rounded-2xl p-4 text-center cursor-pointer transition-colors bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
@@ -132,14 +134,14 @@ export function ProductImageUploadModal({
               <p className="text-xs text-muted-foreground mt-2">
                 Format: JPG, PNG, WebP, GIF (Maks. 5 MB)
               </p>
-              <input
+              <Input
                 ref={inputRef}
                 type="file"
                 accept="image/jpeg,image/png,image/webp,image/gif"
                 onChange={handleFileChange}
                 className="hidden"
               />
-            </button>
+            </Button>
 
             {error && (
               <div className="p-3 rounded-xl bg-destructive/10 dark:bg-destructive/10 border border-destructive/40 dark:border-destructive/40 text-xs text-destructive dark:text-destructive font-semibold flex items-center gap-2">
@@ -156,14 +158,14 @@ export function ProductImageUploadModal({
             )}
 
             <div className="flex items-center justify-end gap-2 pt-1">
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={onClose}
                 className="px-4 py-2 rounded-xl border border-border text-xs font-semibold text-foreground cursor-pointer"
               >
                 Tutup
-              </button>
-              <button
+              </Button>
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 disabled={uploading || !selectedFile}
                 onClick={handleUpload}
@@ -171,7 +173,7 @@ export function ProductImageUploadModal({
               >
                 <Upload className="size-3.5" />
                 <span>{uploading ? 'Mengunggah...' : 'Unggah ke S3'}</span>
-              </button>
+              </Button>
             </div>
           </div>
         </motion.div>
