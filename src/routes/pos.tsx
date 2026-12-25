@@ -67,6 +67,7 @@ function PosPage() {
   });
   const [products, setProducts] = useState<any[]>([]);
   const [search, setSearch] = useState('');
+  const [activeCategory, setActiveCategory] = useState<string>('Semua');
   const [cart, setCart] = useState<CartItem[]>([]);
   const attemptKeyRef = useRef<string>('');
   const [cashReceived, setCashReceived] = useState<number>(0);
@@ -172,7 +173,13 @@ function PosPage() {
   }, [loadProducts, sessionChecked, currentUser, search]);
 
   const normalizedSearch = search.trim().toLowerCase();
-  const visibleProducts = normalizedSearch
+  const categoryCounts = products.reduce<Record<string, number>>((acc, p) => {
+    const c = p.category || 'Lainnya';
+    acc[c] = (acc[c] || 0) + 1;
+    return acc;
+  }, {});
+  const categoryChips = ['Semua', ...Object.keys(categoryCounts).sort()];
+  const visibleProducts = (normalizedSearch
     ? products.filter(
         (p) =>
           p.name?.toLowerCase().includes(normalizedSearch) ||
@@ -180,7 +187,8 @@ function PosPage() {
           p.barcode?.toLowerCase().includes(normalizedSearch) ||
           p.category?.toLowerCase().includes(normalizedSearch)
       )
-    : products;
+    : products
+  ).filter((p) => activeCategory === 'Semua' || (p.category || 'Lainnya') === activeCategory);
 
   const addToCart = useCallback((prod: any) => {
     const available = prod.stock ?? 0;
@@ -530,8 +538,8 @@ function PosPage() {
       <div
         className={`border rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs transition-colors ${
           activeOutlet === 'toko-1'
-            ? 'bg-primary border-border'
-            : 'bg-primary border-border'
+            ? 'bg-card border-border'
+            : 'bg-card border-border'
         }`}
       >
         <div className="flex items-center gap-3">
@@ -615,7 +623,7 @@ function PosPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Left: Product Catalog & Search */}
-        <div className="lg:col-span-7 space-y-3">
+        <div className="lg:col-span-8 space-y-3">
           <div className="flex gap-2">
             <div className="relative flex-1">
               <Search className="size-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -639,17 +647,33 @@ function PosPage() {
             </button>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          
+          {/* Chip kategori ala CHILI POS */}
+          <div className="flex gap-2 overflow-x-auto scrollbar-none pb-0.5" role="tablist" aria-label="Kategori produk">
+            {categoryChips.map((c) => {
+              const count = c === 'Semua' ? products.length : categoryCounts[c];
+              const active = activeCategory === c;
+              return (
+                <button key={c} type="button" role="tab" aria-selected={active} onClick={() => setActiveCategory(c)}
+                  className={`min-h-11 shrink-0 rounded-2xl border px-4 py-2 text-left cursor-pointer transition-colors ${active ? 'border-2 border-foreground bg-card' : 'border-border bg-card hover:bg-muted'}`}>
+                  <span className="block text-xs font-extrabold text-foreground">{c}</span>
+                  <span className="block text-xs text-muted-foreground">{count} item</span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3">
             {visibleProducts.map((p) => {
               const isOutOfStock = p.stock <= 0;
               const otherBranchStock = activeOutlet === 'toko-2' ? p.t1Stock : p.t2Stock;
               const imgUrl = p.image || FALLBACK_PRODUCT_IMAGES[p.id];
+              const inCartQty = cart.find((it) => it.productId === p.id)?.qty || 0;
 
               return (
                 <div
                   key={p.id}
                   onClick={() => !isOutOfStock && addToCart(p)}
-                  className={`group p-2.5 bg-card border border-border rounded-2xl flex flex-col justify-between transition-all select-none ${
+                  className={`group p-3 bg-card rounded-2xl flex flex-col justify-between transition-all select-none ${inCartQty > 0 ? 'border-2 border-foreground' : 'border border-border'} ${
                     isOutOfStock
                       ? 'opacity-50 cursor-not-allowed bg-background'
                       : 'hover:border-foreground/30 hover:shadow-sm cursor-pointer active:scale-[0.98]'
@@ -694,11 +718,19 @@ function PosPage() {
                   </div>
 
                   <div className="mt-2.5 pt-2 border-t border-border space-y-1.5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs text-muted-foreground">Harga:</span>
-                      <span className="font-mono font-bold text-xs text-foreground">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono font-extrabold text-sm text-foreground tabular-nums">
                         Rp {p.sellingPrice.toLocaleString('id-ID')}
                       </span>
+                      {!isOutOfStock && (inCartQty > 0 ? (
+                        <span className="inline-flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                          <button type="button" aria-label={`Kurangi ${p.name}`} onClick={() => updateQty(p.id, -1)} className="size-8 rounded-full border border-border bg-card font-bold cursor-pointer">−</button>
+                          <b className="tabular-nums">{inCartQty}</b>
+                          <button type="button" aria-label={`Tambah ${p.name}`} onClick={() => addToCart(p)} className="size-8 rounded-full bg-primary text-primary-foreground font-bold cursor-pointer">+</button>
+                        </span>
+                      ) : (
+                        <span className="rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground">Tambah</span>
+                      ))}
                     </div>
 
                     <div className="flex items-center justify-between text-xs">
@@ -729,7 +761,7 @@ function PosPage() {
         </div>
 
         {/* Right: Cart & Checkout Panel */}
-        <div className="lg:col-span-5 space-y-3">
+        <div className="lg:col-span-4 space-y-3 lg:sticky lg:top-4">
           <div className="p-4 bg-card border border-border rounded-2xl shadow-xs space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-border">
               <div className="flex items-center gap-2">
@@ -860,9 +892,9 @@ function PosPage() {
                   <span className="font-mono">Rp {pulledDeliveryFee.toLocaleString('id-ID')}</span>
                 </div>
               )}
-              <div className="flex justify-between font-extrabold text-sm text-foreground pt-1">
-                <span>Total Bayar:</span>
-                <span className="font-mono text-foreground dark:text-muted-foreground">
+              <div className="flex items-center justify-between rounded-2xl bg-muted px-4 py-3">
+                <span className="font-bold text-foreground">Total</span>
+                <span className="font-mono font-extrabold text-xl text-foreground tabular-nums">
                   Rp {totalAmount.toLocaleString('id-ID')}
                 </span>
               </div>
@@ -880,7 +912,7 @@ function PosPage() {
                   className={`min-h-10 p-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                     posPaymentMethod === 'CASH'
                       ? 'bg-primary text-primary-foreground border-primary shadow-2xs'
-                      : 'bg-card text-primary-foreground border-border'
+                      : 'bg-card text-foreground border-border'
                   }`}
                 >
                   <Wallet className="size-3.5" />
@@ -892,7 +924,7 @@ function PosPage() {
                   className={`min-h-10 p-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                     posPaymentMethod === 'QRIS'
                       ? 'bg-primary text-primary-foreground border-border shadow-2xs'
-                      : 'bg-card text-primary-foreground border-border'
+                      : 'bg-card text-foreground border-border'
                   }`}
                 >
                   <QrCode className="size-3.5" />
@@ -949,7 +981,7 @@ function PosPage() {
                 )}
               </>
             ) : (
-              <div className="p-3 rounded-xl bg-primary border border-border text-primary-foreground dark:text-muted-foreground text-xs space-y-1">
+              <div className="p-3 rounded-xl bg-muted border border-border text-foreground text-xs space-y-1">
                 <div className="flex items-center gap-1.5 font-bold">
                   <QrCode className="size-3.5" />
                   <span>Midtrans Sandbox Gateway</span>
@@ -964,13 +996,11 @@ function PosPage() {
               type="button"
               disabled={cart.length === 0 || isSubmitting}
               onClick={handleCheckout}
-              className="w-full min-h-11 py-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs shadow-xs disabled:opacity-40 transition-colors cursor-pointer enabled:active:scale-[0.96]"
+              className="w-full min-h-12 py-3.5 rounded-2xl text-sm bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs shadow-xs disabled:opacity-40 transition-colors cursor-pointer enabled:active:scale-[0.96]"
             >
               {isSubmitting
                 ? 'Memproses Transaksi...'
-                : posPaymentMethod === 'CASH'
-                ? 'Selesaikan Transaksi Tunai & Struk'
-                : 'Buka QRIS Midtrans Sandbox'}
+                : `Bayar Rp ${totalAmount.toLocaleString('id-ID')}`}
             </button>
           </div>
 
