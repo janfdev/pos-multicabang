@@ -401,8 +401,8 @@ function ReportsPage() {
                         <span className="text-muted-foreground block mb-0.5">Nilai Lama</span>
                         {JSON.stringify(log.oldValue ?? "-")}
                       </div>
-                      <div className="rounded-lg bg-muted dark:bg-muted p-2 overflow-x-auto text-foreground">
-                        <span className="text-foreground dark:text-muted-foreground block mb-0.5">Nilai Baru</span>
+                      <div className="rounded-lg bg-muted p-2 overflow-x-auto text-foreground">
+                        <span className="text-foreground block mb-0.5">Nilai Baru</span>
                         {JSON.stringify(log.newValue ?? "-")}
                       </div>
                     </div>
@@ -570,7 +570,7 @@ function ReportsPage() {
                       <span className="inline-flex items-center gap-1 text-xs text-muted-foreground font-semibold">
                         <QrCode size={11} /> QRIS
                       </span>
-                      <div className="font-mono font-bold text-foreground dark:text-muted-foreground tabular-nums">
+                      <div className="font-mono font-bold text-foreground tabular-nums">
                         Rp {data.paymentBreakdown.qrisRevenue.toLocaleString("id-ID")}
                       </div>
                       <span className="text-xs text-muted-foreground">{data.paymentBreakdown.qrisCount} trx</span>
@@ -579,7 +579,7 @@ function ReportsPage() {
                       <span className="inline-flex items-center gap-1 text-xs text-muted-foreground font-semibold">
                         <ShoppingBag size={11} /> Online WA
                       </span>
-                      <div className="font-mono font-bold text-foreground dark:text-muted-foreground tabular-nums">
+                      <div className="font-mono font-bold text-foreground tabular-nums">
                         Rp {data.paymentBreakdown.onlineRevenue.toLocaleString("id-ID")}
                       </div>
                       <span className="text-xs text-muted-foreground">{data.paymentBreakdown.onlineCount} order</span>
@@ -603,7 +603,7 @@ function ReportsPage() {
                         <div className="font-bold text-foreground truncate" title={tp.name}>
                           #{idx + 1} {tp.name}
                         </div>
-                        <div className="font-mono text-xs font-bold text-foreground dark:text-muted-foreground tabular-nums">
+                        <div className="font-mono text-xs font-bold text-foreground tabular-nums">
                           {tp.qty} terjual
                         </div>
                         <div className="font-mono text-xs text-muted-foreground tabular-nums">
