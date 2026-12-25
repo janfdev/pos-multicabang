@@ -484,7 +484,7 @@ function PosPage() {
             to="/online-orders"
             className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-all ${
               pendingOnlineCount > 0
-                ? 'bg-destructive border-destructive/40 text-destructive dark:text-destructive hover:bg-destructive'
+                ? 'bg-destructive border-destructive text-white hover:bg-destructive/90'
                 : 'bg-card border-border text-muted-foreground hover:bg-muted'
             }`}
             title="Lihat antrean pesanan online masuk di cabang ini"
@@ -724,8 +724,8 @@ function PosPage() {
                       </span>
                       {!isOutOfStock && (inCartQty > 0 ? (
                         <span className="inline-flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-                          <button type="button" aria-label={`Kurangi ${p.name}`} onClick={() => updateQty(p.id, -1)} className="size-8 rounded-full border border-border bg-card font-bold cursor-pointer">−</button>
-                          <b className="tabular-nums">{inCartQty}</b>
+                          <button type="button" aria-label={`Kurangi ${p.name}`} onClick={() => updateQty(p.id, -1)} className="size-8 rounded-full border border-border bg-card text-foreground font-bold cursor-pointer">−</button>
+                          <b className="tabular-nums text-foreground">{inCartQty}</b>
                           <button type="button" aria-label={`Tambah ${p.name}`} onClick={() => addToCart(p)} className="size-8 rounded-full bg-primary text-primary-foreground font-bold cursor-pointer">+</button>
                         </span>
                       ) : (
@@ -774,7 +774,7 @@ function PosPage() {
                 <button
                   type="button"
                   onClick={openPullModal}
-                  className="px-2.5 py-1 rounded-lg bg-muted text-foreground border border-border text-xs font-bold hover:bg-primary cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-muted text-foreground border border-border text-xs font-bold hover:bg-accent cursor-pointer"
                 >
                   Tarik Pesanan #SMB
                 </button>
