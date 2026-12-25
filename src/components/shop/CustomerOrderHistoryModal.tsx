@@ -73,7 +73,7 @@ const STATUS_META: Record<string, { label: string; badgeClass: string }> = {
   },
   CANCELLED: {
     label: 'Dibatalkan',
-    badgeClass: 'bg-destructive text-destructive dark:text-destructive border-destructive/40',
+    badgeClass: 'bg-destructive text-destructive-foreground border-destructive/40',
   },
 };
 
@@ -285,19 +285,19 @@ export function CustomerOrderHistoryModal({
             <div className="flex-1 overflow-y-auto p-5 space-y-3">
               {/* Reorder Warnings / Feedback */}
               {reorderWarnings.length > 0 && (
-                <div className="p-3 rounded-xl bg-muted dark:bg-muted border border-border dark:border-border space-y-1">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-foreground dark:text-muted-foreground">
+                <div className="p-3 rounded-xl bg-muted border border-border space-y-1">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-foreground">
                     <AlertTriangle className="size-3.5 shrink-0" />
                     <span>Catatan Validasi Ulang Stok &amp; Harga:</span>
                   </div>
-                  <ul className="list-disc pl-5 text-xs text-foreground dark:text-muted-foreground space-y-0.5">
+                  <ul className="list-disc pl-5 text-xs text-foreground space-y-0.5">
                     {reorderWarnings.map((w, idx) => (
                       <li key={idx}>{w}</li>
                     ))}
                   </ul>
                   {reorderSuccessMsg && (
                     <div className="pt-2 flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-foreground dark:text-muted-foreground flex items-center gap-1">
+                      <span className="text-xs font-semibold text-foreground flex items-center gap-1">
                         <CheckCircle2 className="size-3.5" />
                         {reorderSuccessMsg}
                       </span>
@@ -331,9 +331,9 @@ export function CustomerOrderHistoryModal({
                   Memuat riwayat pesanan...
                 </div>
               ) : fetchError ? (
-                <div className="p-4 rounded-xl bg-destructive/10 dark:bg-destructive/10 border border-destructive/40 dark:border-destructive/40 text-center space-y-2.5">
+                <div className="p-4 rounded-xl bg-destructive/10 border border-destructive/40 text-center space-y-2.5">
                   <AlertTriangle className="size-6 text-destructive mx-auto" />
-                  <p className="text-xs font-semibold text-destructive dark:text-destructive">{fetchError}</p>
+                  <p className="text-xs font-semibold text-destructive">{fetchError}</p>
                   <Button variant="unstyled" size="unstyled"
                     type="button"
                     onClick={() => fetchOrdersByPhone(phoneQuery)}
