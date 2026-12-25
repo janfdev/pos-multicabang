@@ -197,7 +197,7 @@ function OnlineOrdersPage() {
     <DashboardLayout title="Antrean Pesanan Belanja Online">
       <div className="p-6 space-y-4">
         {loadError && (
-          <div className="p-3.5 rounded-2xl bg-destructive/10 dark:bg-destructive/10 border border-destructive/40 dark:border-destructive/40 flex items-center justify-between gap-3 text-xs text-destructive dark:text-destructive">
+          <div className="p-3.5 rounded-2xl bg-destructive/10 border border-destructive/40 flex items-center justify-between gap-3 text-xs text-destructive">
             <div className="flex items-center gap-2 font-semibold">
               <AlertCircle className="size-4 shrink-0" />
               <span>{loadError}</span>
@@ -347,7 +347,7 @@ function OnlineOrdersPage() {
                         href={`https://wa.me/${order.customerPhone.replace(/^0/, '62')}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-xs text-foreground dark:text-muted-foreground hover:underline font-mono font-semibold flex items-center gap-1"
+                        className="text-xs text-foreground hover:underline font-mono font-semibold flex items-center gap-1"
                       >
                         <MessageCircle className="size-3" />
                         <span>{order.customerPhone}</span>
@@ -442,7 +442,7 @@ function OnlineOrdersPage() {
                           type="button"
                           onClick={() => handleUpdateStatus(order.id, 'CANCELLED')}
                           disabled={actionLoading === order.id}
-                          className="px-3 py-1.5 rounded-lg border border-destructive/40 dark:border-destructive/40 text-destructive dark:text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 font-semibold text-xs cursor-pointer transition-colors"
+                          className="px-3 py-1.5 rounded-lg border border-destructive/40 text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 font-semibold text-xs cursor-pointer transition-colors"
                         >
                           Tolak / Batal
                         </Button>
@@ -464,7 +464,7 @@ function OnlineOrdersPage() {
                           type="button"
                           onClick={() => handleUpdateStatus(order.id, 'CANCELLED')}
                           disabled={actionLoading === order.id}
-                          className="px-3 py-1.5 rounded-lg border border-destructive/40 dark:border-destructive/40 text-destructive dark:text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 font-semibold text-xs cursor-pointer transition-colors"
+                          className="px-3 py-1.5 rounded-lg border border-destructive/40 text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 font-semibold text-xs cursor-pointer transition-colors"
                         >
                           Batalkan (Rollback Stok)
                         </Button>
