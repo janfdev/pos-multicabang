@@ -66,3 +66,5 @@ Diperbarui 24 Des 2026 atas keputusan Rizqi: hitam–putih saja.
 - [ ] `bun test` + typecheck hijau
 
 <!-- redeploy trigger 2026-12-25: textarea present, local build verified -->
+
+<!-- deploy: inventory session subscribe fix b22e944 -->
