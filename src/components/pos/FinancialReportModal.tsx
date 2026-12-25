@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { AppDialog } from '@/components/ui/app-dialog';
 import { BarChart3, X, Download, Printer, TrendingUp, DollarSign, Package, Percent } from '@/components/icons';
 
 export function FinancialReportModal({
@@ -75,7 +76,7 @@ export function FinancialReportModal({
   const formatRupiah = (val: number) => `Rp ${(val || 0).toLocaleString('id-ID')}`;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <AppDialog open onClose={onClose} title="Laporan Keuangan">
       {/* Print styles */}
       <style>{`
         @media print {
@@ -277,6 +278,6 @@ export function FinancialReportModal({
           </button>
         </div>
       </div>
-    </div>
+    </AppDialog>
   );
 }
