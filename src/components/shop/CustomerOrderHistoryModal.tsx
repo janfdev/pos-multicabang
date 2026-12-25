@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { AppDialog } from '@/components/ui/app-dialog';
 import { motion } from 'motion/react';
 import {
@@ -243,14 +245,14 @@ export function CustomerOrderHistoryModal({
                   </p>
                 </div>
               </div>
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={onClose}
                 aria-label="Tutup riwayat pesanan"
                 className="size-8 rounded-xl flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <X className="size-4" aria-hidden="true" />
-              </button>
+              </Button>
             </div>
 
             {/* Phone Search Form */}
@@ -260,7 +262,7 @@ export function CustomerOrderHistoryModal({
             >
               <div className="relative flex-1">
                 <Phone className="size-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
+                <Input
                   type="tel"
                   required
                   placeholder="Masukkan nomor WhatsApp Anda (cth: 0812...)"
@@ -269,14 +271,14 @@ export function CustomerOrderHistoryModal({
                   className="w-full bg-card border border-border rounded-xl pl-8 pr-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 />
               </div>
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="submit"
                 disabled={loading}
                 className="px-4 py-2 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 <Search className="size-3.5" />
                 <span>{loading ? 'Mencari...' : 'Cari'}</span>
-              </button>
+              </Button>
             </form>
 
             {/* Body */}
@@ -299,7 +301,7 @@ export function CustomerOrderHistoryModal({
                         <CheckCircle2 className="size-3.5" />
                         {reorderSuccessMsg}
                       </span>
-                      <button
+                      <Button variant="unstyled" size="unstyled"
                         type="button"
                         onClick={() => {
                           onClose();
@@ -308,7 +310,7 @@ export function CustomerOrderHistoryModal({
                         className="px-3 py-1 rounded-lg bg-primary text-primary-foreground text-xs font-bold cursor-pointer shrink-0"
                       >
                         Buka Keranjang
-                      </button>
+                      </Button>
                     </div>
                   )}
                 </div>
@@ -332,13 +334,13 @@ export function CustomerOrderHistoryModal({
                 <div className="p-4 rounded-xl bg-destructive/10 dark:bg-destructive/10 border border-destructive/40 dark:border-destructive/40 text-center space-y-2.5">
                   <AlertTriangle className="size-6 text-destructive mx-auto" />
                   <p className="text-xs font-semibold text-destructive dark:text-destructive">{fetchError}</p>
-                  <button
+                  <Button variant="unstyled" size="unstyled"
                     type="button"
                     onClick={() => fetchOrdersByPhone(phoneQuery)}
                     className="px-3.5 py-1.5 rounded-xl bg-destructive hover:bg-destructive text-primary-foreground text-xs font-bold cursor-pointer"
                   >
                     Coba Lagi
-                  </button>
+                  </Button>
                 </div>
               ) : orders.length === 0 ? (
                 <div className="py-10 text-center space-y-1.5">
@@ -418,12 +420,12 @@ export function CustomerOrderHistoryModal({
                           href={buildWhatsAppFollowUp(order)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 py-2 px-3 rounded-xl border border-border bg-primary hover:bg-muted text-primary-foreground text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+                          className="flex-1 py-2 px-3 rounded-xl border border-border bg-primary hover:bg-muted text-foreground text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
                         >
                           <MessageCircle className="size-3.5" />
                           <span>Chat Ulang WA</span>
                         </a>
-                        <button
+                        <Button variant="unstyled" size="unstyled"
                           type="button"
                           onClick={() => handleReorder(order)}
                           disabled={reorderLoadingId === order.id}
@@ -431,7 +433,7 @@ export function CustomerOrderHistoryModal({
                         >
                           <RotateCcw className="size-3.5" />
                           <span>{reorderLoadingId === order.id ? 'Validasi...' : 'Pesan Lagi'}</span>
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   );
