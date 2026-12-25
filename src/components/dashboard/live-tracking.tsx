@@ -1,6 +1,10 @@
 "use client";
 
 import { useState, useMemo, useRef, useEffect } from "react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { Button } from '@/components/ui/button';
 import { AppSelect } from "@/components/ui/app-select";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -25,7 +29,7 @@ import {
 } from '@/components/icons';
 import { UserProfile } from "@/lib/authStore";
 import { StatsCards, StatItem } from "@/components/dashboard/stats-cards";
-import { BagTable, ColumnDef, TableRow } from "@/components/dashboard/bag-table";
+import { BagTable, ColumnDef, TableRow as BagTableRow } from "@/components/dashboard/bag-table";
 
 export interface ShipmentRecord {
   id: string;
@@ -141,7 +145,7 @@ function Toggle({
   onChange: (v: boolean) => void;
 }) {
   return (
-    <button
+    <Button variant="unstyled" size="unstyled"
       type="button"
       role="switch"
       aria-checked={checked}
@@ -155,7 +159,7 @@ function Toggle({
           checked ? "translate-x-4.5" : "translate-x-1"
         }`}
       />
-    </button>
+    </Button>
   );
 }
 
@@ -193,7 +197,7 @@ function CustomizePopover({
       {columns.map((c) => {
         const checked = visibleCols[c] !== false;
         return (
-          <button
+          <Button variant="unstyled" size="unstyled"
             key={c}
             type="button"
             onClick={() => toggleCol(c)}
@@ -209,7 +213,7 @@ function CustomizePopover({
             >
               {checked && <Check size={11} strokeWidth={3} className="text-primary-foreground" />}
             </span>
-          </button>
+          </Button>
         );
       })}
     </motion.div>
@@ -438,7 +442,7 @@ export default function LiveTrackingModule({
     return allColumns.filter((c) => visibleCols[c.label] !== false);
   }, [visibleCols]);
 
-  const tableRows: TableRow[] = useMemo(() => {
+  const tableRows: BagTableRow[] = useMemo(() => {
     const data = filterType === "ALL" ? shipments : shipments.filter((s) => s.type === filterType);
     return data.map((s) => {
       const totalUnits = s.items.reduce((acc, it) => acc + it.qty, 0);
@@ -456,7 +460,7 @@ export default function LiveTrackingModule({
     });
   }, [shipments, filterType]);
 
-  const handleActionClick = (_actionText: string, row: TableRow) => {
+  const handleActionClick = (_actionText: string, row: BagTableRow) => {
     const found = shipments.find((s) => s.id === row.id);
     if (found) {
       setActiveShipmentDetail(found);
@@ -470,14 +474,14 @@ export default function LiveTrackingModule({
         <div className="flex flex-wrap items-center gap-2">
           {/* Table View Button */}
           <div className="relative">
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground shadow-2xs hover:bg-muted cursor-pointer"
             >
               <LayoutGrid size={14} className="text-muted-foreground" />
               <span>Table View</span>
               <ChevronDown size={13} className="text-muted-foreground" />
-            </button>
+            </Button>
           </div>
 
           {/* Filter Dropdown */}
@@ -496,32 +500,32 @@ export default function LiveTrackingModule({
 
         {/* Right Action Buttons */}
         <div className="flex items-center gap-2">
-          <button
+          <Button variant="unstyled" size="unstyled"
             type="button"
             onClick={() => setIsCustomizeOpen((o) => !o)}
             className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground shadow-2xs hover:bg-muted cursor-pointer"
           >
             <SlidersHorizontal size={14} className="text-muted-foreground" />
             <span>Customize</span>
-          </button>
+          </Button>
 
-          <button
+          <Button variant="unstyled" size="unstyled"
             type="button"
             onClick={handleExportCSV}
             className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground shadow-2xs hover:bg-muted cursor-pointer"
           >
             <Download size={14} className="text-muted-foreground" />
             <span>Export CSV</span>
-          </button>
+          </Button>
 
-          <button
+          <Button variant="unstyled" size="unstyled"
             type="button"
             onClick={() => setIsCreateModalOpen(true)}
             className="flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-bold text-primary-foreground shadow-2xs hover:bg-primary/90 cursor-pointer"
           >
             <Plus size={14} />
             <span>Tambah Pengiriman</span>
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -581,14 +585,14 @@ export default function LiveTrackingModule({
                   </p>
                 </div>
 
-                <button
+                <Button variant="unstyled" size="unstyled"
                   type="button"
                   onClick={() => setActiveShipmentDetail(null)}
                   aria-label="Tutup detail pengiriman"
                   className="flex size-7 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground transition-colors cursor-pointer"
                 >
                   <X size={16} aria-hidden="true" />
-                </button>
+                </Button>
               </div>
 
               {/* Dialog Body */}
@@ -670,31 +674,31 @@ export default function LiveTrackingModule({
                     <span className="text-xs text-muted-foreground">Kondisi: Tersegel Rapi</span>
                   </div>
                   <div className="rounded-lg border border-border overflow-hidden">
-                    <table className="w-full text-left text-xs border-collapse">
-                      <thead>
-                        <tr className="border-b border-border bg-muted text-xs font-bold uppercase text-muted-foreground">
-                          <th className="py-2 px-3">SKU</th>
-                          <th className="py-2 px-3">Nama Barang</th>
-                          <th className="py-2 px-3 text-right">Qty</th>
-                          <th className="py-2 px-3">Satuan</th>
-                        </tr>
-                      </thead>
-                      <tbody>
+                    <Table className="w-full text-left text-xs border-collapse">
+                      <TableHeader>
+                        <TableRow className="border-b border-border bg-muted text-xs font-bold uppercase text-muted-foreground">
+                          <TableHead className="py-2 px-3">SKU</TableHead>
+                          <TableHead className="py-2 px-3">Nama Barang</TableHead>
+                          <TableHead className="py-2 px-3 text-right">Qty</TableHead>
+                          <TableHead className="py-2 px-3">Satuan</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
                         {activeShipmentDetail.items.map((it) => (
-                          <tr
+                          <TableRow
                             key={it.sku}
                             className="border-b border-border text-foreground last:border-0"
                           >
-                            <td className="py-2 px-3 font-mono font-bold text-foreground">
+                            <TableCell className="py-2 px-3 font-mono font-bold text-foreground">
                               {it.sku}
-                            </td>
-                            <td className="py-2 px-3">{it.name}</td>
-                            <td className="py-2 px-3 text-right font-bold">{it.qty}</td>
-                            <td className="py-2 px-3 text-muted-foreground">{it.unit}</td>
-                          </tr>
+                            </TableCell>
+                            <TableCell className="py-2 px-3">{it.name}</TableCell>
+                            <TableCell className="py-2 px-3 text-right font-bold">{it.qty}</TableCell>
+                            <TableCell className="py-2 px-3 text-muted-foreground">{it.unit}</TableCell>
+                          </TableRow>
                         ))}
-                      </tbody>
-                    </table>
+                      </TableBody>
+                    </Table>
                   </div>
                 </div>
               </div>
@@ -714,30 +718,30 @@ export default function LiveTrackingModule({
                     <span>WhatsApp Driver</span>
                   </a>
 
-                  <button
+                  <Button variant="unstyled" size="unstyled"
                     type="button"
                     onClick={() => setSelectedForPrint(activeShipmentDetail)}
                     className="h-8.5 rounded-lg border border-border bg-card px-3 text-xs font-semibold text-foreground shadow-2xs hover:bg-muted inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <Printer size={14} />
                     <span>Cetak Surat Jalan</span>
-                  </button>
+                  </Button>
                 </div>
 
                 <div className="flex items-center gap-2">
                   {activeShipmentDetail.status === "PACKED" && (
-                    <button
+                    <Button variant="unstyled" size="unstyled"
                       type="button"
                       onClick={() => handleDispatch(activeShipmentDetail.id, activeShipmentDetail.trackingNo)}
                       className="h-8.5 rounded-lg bg-primary px-3.5 text-xs font-bold text-primary-foreground shadow-2xs hover:bg-primary inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <Truck size={14} />
                       <span>Serahkan ke Kurir</span>
-                    </button>
+                    </Button>
                   )}
 
                   {activeShipmentDetail.status === "IN_TRANSIT" && (
-                    <button
+                    <Button variant="unstyled" size="unstyled"
                       type="button"
                       onClick={() =>
                         handleConfirmReceived(activeShipmentDetail.id, activeShipmentDetail.trackingNo)
@@ -746,7 +750,7 @@ export default function LiveTrackingModule({
                     >
                       <CheckCircle2 size={14} />
                       <span>Konfirmasi Barang Tiba</span>
-                    </button>
+                    </Button>
                   )}
 
                   {activeShipmentDetail.status === "RECEIVED" && (
@@ -781,14 +785,14 @@ export default function LiveTrackingModule({
                     Dokumen Resmi Surat Jalan &amp; Pengiriman
                   </h3>
                 </div>
-                <button
+                <Button variant="unstyled" size="unstyled"
                   type="button"
                   onClick={() => setSelectedForPrint(null)}
                   aria-label="Tutup pratinjau surat jalan"
                   className="flex size-7 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground transition-colors cursor-pointer"
                 >
                   <X size={16} aria-hidden="true" />
-                </button>
+                </Button>
               </div>
 
               {/* Printable Body */}
@@ -824,30 +828,30 @@ export default function LiveTrackingModule({
 
                   <div>
                     <p className="font-bold text-foreground mb-2">RINCIAN BARANG:</p>
-                    <table className="w-full text-left border-collapse border border-border">
-                      <thead>
-                        <tr className="bg-muted">
-                          <th className="p-2 border border-border">No</th>
-                          <th className="p-2 border border-border">SKU</th>
-                          <th className="p-2 border border-border">Nama Barang</th>
-                          <th className="p-2 border border-border text-right">Qty</th>
-                          <th className="p-2 border border-border">Satuan</th>
-                        </tr>
-                      </thead>
-                      <tbody>
+                    <Table className="w-full text-left border-collapse border border-border">
+                      <TableHeader>
+                        <TableRow className="bg-muted">
+                          <TableHead className="p-2 border border-border">No</TableHead>
+                          <TableHead className="p-2 border border-border">SKU</TableHead>
+                          <TableHead className="p-2 border border-border">Nama Barang</TableHead>
+                          <TableHead className="p-2 border border-border text-right">Qty</TableHead>
+                          <TableHead className="p-2 border border-border">Satuan</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
                         {selectedForPrint.items.map((it, idx) => (
-                          <tr key={it.sku}>
-                            <td className="p-2 border border-border">{idx + 1}</td>
-                            <td className="p-2 border border-border font-mono">{it.sku}</td>
-                            <td className="p-2 border border-border font-medium">{it.name}</td>
-                            <td className="p-2 border border-border text-right font-bold">
+                          <TableRow key={it.sku}>
+                            <TableCell className="p-2 border border-border">{idx + 1}</TableCell>
+                            <TableCell className="p-2 border border-border font-mono">{it.sku}</TableCell>
+                            <TableCell className="p-2 border border-border font-medium">{it.name}</TableCell>
+                            <TableCell className="p-2 border border-border text-right font-bold">
                               {it.qty}
-                            </td>
-                            <td className="p-2 border border-border">{it.unit}</td>
-                          </tr>
+                            </TableCell>
+                            <TableCell className="p-2 border border-border">{it.unit}</TableCell>
+                          </TableRow>
                         ))}
-                      </tbody>
-                    </table>
+                      </TableBody>
+                    </Table>
                   </div>
 
                   <div className="grid grid-cols-3 gap-2 text-center pt-4 border-t border-border">
@@ -869,14 +873,14 @@ export default function LiveTrackingModule({
 
               {/* Dialog Footer Actions */}
               <div className="flex items-center justify-end gap-2 border-t border-border px-6 py-3.5 bg-muted shrink-0">
-                <button
+                <Button variant="unstyled" size="unstyled"
                   type="button"
                   onClick={() => setSelectedForPrint(null)}
                   className="h-8.5 rounded-lg border border-border bg-card px-3.5 text-xs font-semibold text-foreground shadow-2xs hover:bg-muted transition-colors cursor-pointer"
                 >
                   Tutup
-                </button>
-                <button
+                </Button>
+                <Button variant="unstyled" size="unstyled"
                   type="button"
                   onClick={() => {
                     window.print();
@@ -886,7 +890,7 @@ export default function LiveTrackingModule({
                 >
                   <Printer size={14} />
                   <span>Print Dokumen</span>
-                </button>
+                </Button>
               </div>
             </motion.div>
           </div>
@@ -914,25 +918,25 @@ export default function LiveTrackingModule({
                     Buat jadwal pengiriman mutasi cabang atau order online
                   </p>
                 </div>
-                <button
+                <Button variant="unstyled" size="unstyled"
                   type="button"
                   onClick={() => setIsCreateModalOpen(false)}
                   aria-label="Tutup dialog surat jalan"
                   className="flex size-7 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground transition-colors cursor-pointer"
                 >
                   <X size={16} aria-hidden="true" />
-                </button>
+                </Button>
               </div>
 
               {/* Form Body */}
               <form onSubmit={handleCreateShipment}>
                 <div className="px-6 py-5 space-y-4">
                   <div>
-                    <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                    <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                       Jenis Rute Pengiriman
-                    </label>
+                    </Label>
                     <div className="grid grid-cols-2 gap-2 mt-1.5">
-                      <button
+                      <Button variant="unstyled" size="unstyled"
                         type="button"
                         onClick={() => setNewType("TRANSFER")}
                         className={`flex items-center justify-center gap-1.5 rounded-lg p-2.5 text-xs font-bold border transition-all cursor-pointer ${
@@ -943,8 +947,8 @@ export default function LiveTrackingModule({
                       >
                         <Building2 size={13} />
                         <span>Mutasi Antar-Cabang</span>
-                      </button>
-                      <button
+                      </Button>
+                      <Button variant="unstyled" size="unstyled"
                         type="button"
                         onClick={() => setNewType("DELIVERY")}
                         className={`flex items-center justify-center gap-1.5 rounded-lg p-2.5 text-xs font-bold border transition-all cursor-pointer ${
@@ -955,22 +959,22 @@ export default function LiveTrackingModule({
                       >
                         <Store size={13} />
                         <span>Delivery Online</span>
-                      </button>
+                      </Button>
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                    <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                       Pilih Armada &amp; Pengemudi
-                    </label>
+                    </Label>
                     <AppSelect value={newDriver} ariaLabel="Pilih armada dan pengemudi" onValueChange={setNewDriver} options={[{value:"Bpk. Ahmad Subarjo (Pickup Carry)",label:"Bpk. Ahmad Subarjo — Pickup Carry (Plat E 4821 YZ)"},{value:"Bpk. Dedi Supriyadi (Motor Toko)",label:"Bpk. Dedi Supriyadi — Motor Kurir Cepat (Plat E 3190 XY)"}]} className="mt-1.5 h-9 w-full rounded-lg text-xs font-semibold" />
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                    <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                       Catatan Pengiriman
-                    </label>
-                    <textarea
+                    </Label>
+                    <Textarea
                       rows={2}
                       value={newNotes}
                       onChange={(e) => setNewNotes(e.target.value)}
@@ -982,20 +986,20 @@ export default function LiveTrackingModule({
 
                 {/* Dialog Footer Actions */}
                 <div className="flex items-center justify-end gap-2 border-t border-border px-6 py-3.5 bg-muted shrink-0">
-                  <button
+                  <Button variant="unstyled" size="unstyled"
                     type="button"
                     onClick={() => setIsCreateModalOpen(false)}
                     className="h-8.5 rounded-lg border border-border bg-card px-3.5 text-xs font-semibold text-foreground shadow-2xs hover:bg-muted transition-colors cursor-pointer"
                   >
                     Batal
-                  </button>
-                  <button
+                  </Button>
+                  <Button variant="unstyled" size="unstyled"
                     type="submit"
                     className="h-8.5 rounded-lg bg-primary px-4 text-xs font-bold text-primary-foreground shadow-2xs hover:bg-primary/90 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <Check size={14} />
                     <span>Terbitkan Surat Jalan</span>
-                  </button>
+                  </Button>
                 </div>
               </form>
             </motion.div>
