@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { AppDialog } from '@/components/ui/app-dialog';
 import { AppSelect } from "@/components/ui/app-select";
 import { X, Package, Plus, Trash2 } from '@/components/icons';
 import { Switch } from '@/components/ui/switch';
@@ -115,7 +116,7 @@ export function AdminProductModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <AppDialog open onClose={onClose} title="Produk">
       <form
         onSubmit={handleSubmit}
         className="w-full max-w-lg rounded-2xl border border-border bg-card p-5 space-y-4 shadow-xl max-h-[90dvh] overflow-y-auto"
@@ -315,6 +316,6 @@ export function AdminProductModal({
           </button>
         </div>
       </form>
-    </div>
+    </AppDialog>
   );
 }
