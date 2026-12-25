@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { AppDialog } from '@/components/ui/app-dialog';
 import { Camera, X, Barcode, Check } from '@/components/icons';
 import { playBeep } from '@/lib/audio';
 
@@ -70,7 +71,7 @@ export function BarcodeScannerModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Pemindai Barcode Kasir">
+    <AppDialog open onClose={onClose} title="Pemindai Barcode Kasir">
       <div className="bg-card rounded-3xl max-w-sm w-full shadow-2xl border border-border overflow-hidden flex flex-col">
         {/* Header */}
         <div className="p-4 border-b border-border flex items-center justify-between bg-muted">
@@ -174,6 +175,6 @@ export function BarcodeScannerModal({
           </div>
         </div>
       </div>
-    </div>
+    </AppDialog>
   );
 }
