@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Button } from '@/components/ui/button';
 import { useState, useEffect, useMemo } from "react";
 import {
   Download,
@@ -21,7 +22,6 @@ import { BagTable, ColumnDef, TableRow } from "@/components/dashboard/bag-table"
 import { SalesTrendChart, SalesTrendPoint } from "@/components/dashboard/SalesTrendChart";
 import { authStore } from "@/lib/authStore";
 import { DateRangePicker } from "@/components/ui/hairline/date-range-picker";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -329,7 +329,7 @@ function ReportsPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-1.5">
               {Object.entries(AUDIT_ACTION_LABELS).map(([key, label]) => (
-                <button
+                <Button variant="unstyled" size="unstyled"
                   key={key}
                   type="button"
                   onClick={() => setAuditAction(key)}
@@ -340,7 +340,7 @@ function ReportsPage() {
                   }`}
                 >
                   {label}
-                </button>
+                </Button>
               ))}
             </div>
             <Button
@@ -423,7 +423,7 @@ function ReportsPage() {
               <div className="flex flex-wrap items-center gap-2">
                 {isOwner ? (
                   <>
-                    <button
+                    <Button variant="unstyled" size="unstyled"
                       type="button"
                       onClick={() => setOutletFilter("ALL")}
                       className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
@@ -434,8 +434,8 @@ function ReportsPage() {
                     >
                       <Layers size={13} />
                       Konsolidasi Semua Cabang
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="unstyled" size="unstyled"
                       type="button"
                       onClick={() => setOutletFilter("toko-1")}
                       className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
@@ -446,8 +446,8 @@ function ReportsPage() {
                     >
                       <Building2 size={13} />
                       Toko 1 (Pusat &amp; Gudang)
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="unstyled" size="unstyled"
                       type="button"
                       onClick={() => setOutletFilter("toko-2")}
                       className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
@@ -458,7 +458,7 @@ function ReportsPage() {
                     >
                       <Store size={13} />
                       Toko 2 (Cabang Satelit)
-                    </button>
+                    </Button>
                   </>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-muted px-3.5 py-1.5 text-xs font-bold text-foreground">
@@ -531,7 +531,7 @@ function ReportsPage() {
                     { id: "QRIS_MIDTRANS", label: "QRIS Midtrans" },
                   ] as const
                 ).map((m) => (
-                  <button
+                  <Button variant="unstyled" size="unstyled"
                     key={m.id}
                     type="button"
                     onClick={() => setPaymentMethod(m.id)}
@@ -542,7 +542,7 @@ function ReportsPage() {
                     }`}
                   >
                     {m.label}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>
