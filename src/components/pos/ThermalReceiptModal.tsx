@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AppDialog } from '@/components/ui/app-dialog';
 import { Printer, X, Check, Copy } from '@/components/icons';
 
 export type ThermalReceiptData = {
@@ -71,7 +72,7 @@ KEMBALI  : Rp ${order.cashChange.toLocaleString('id-ID')}
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <AppDialog open onClose={onClose} title="Struk Thermal">
       {/* Print styles injected for this modal */}
       <style>{`
         @media print {
@@ -259,6 +260,6 @@ KEMBALI  : Rp ${order.cashChange.toLocaleString('id-ID')}
           </button>
         </div>
       </div>
-    </div>
+    </AppDialog>
   );
 }
