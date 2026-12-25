@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { Button } from '@/components/ui/button';
 import { AppDialog } from '@/components/ui/app-dialog';
 import { CheckCircle2, MessageCircle } from '@/components/icons';
 
@@ -107,13 +108,13 @@ export function CompletedOrderModal({
                 <span>Kirim Rincian ke WhatsApp Toko</span>
               </a>
 
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={onClose}
                 className="w-full py-2.5 rounded-xl border border-border text-xs font-semibold hover:bg-muted text-muted-foreground cursor-pointer"
               >
                 Tutup &amp; Kembali Belanja
-              </button>
+              </Button>
             </div>
           </motion.div>
         </AppDialog>
