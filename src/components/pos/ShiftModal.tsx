@@ -1,4 +1,7 @@
 import { useState, useEffect } from 'react';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { AppDialog } from '@/components/ui/app-dialog';
 import { shiftStore, type ShiftSession } from '@/lib/shiftStore';
 import { Wallet, X, Clock, CheckCircle2, AlertCircle, Printer, ArrowRight } from '@/components/icons';
@@ -106,14 +109,14 @@ export function ShiftModal({
             </div>
           </div>
 
-          <button
+          <Button variant="unstyled" size="unstyled"
             type="button"
             onClick={onClose}
             aria-label="Tutup modal shift kasir"
             className="size-8 flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <X className="size-4" aria-hidden="true" />
-          </button>
+          </Button>
         </div>
 
         {/* Content */}
@@ -179,15 +182,15 @@ export function ShiftModal({
               </div>
 
               <div className="flex gap-2">
-                <button
+                <Button variant="unstyled" size="unstyled"
                   type="button"
                   onClick={handlePrintShiftReport}
                   className="flex-1 py-2.5 px-3 rounded-xl border border-border font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-muted cursor-pointer"
                 >
                   <Printer className="size-3.5" />
                   <span>Cetak Rekap</span>
-                </button>
-                <button
+                </Button>
+                <Button variant="unstyled" size="unstyled"
                   type="button"
                   onClick={() => {
                     setStep('VIEW');
@@ -196,13 +199,13 @@ export function ShiftModal({
                   className="flex-1 py-2.5 px-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   <span>Selesai</span>
-                </button>
+                </Button>
               </div>
             </div>
           ) : !activeShift ? (
             /* Formulir Buka Shift */
             <div className="space-y-4">
-              <div className="p-3.5 rounded-2xl bg-primary border border-border text-xs text-primary-foreground dark:text-muted-foreground flex items-start gap-2.5">
+              <div className="p-3.5 rounded-2xl bg-primary border border-border text-xs text-primary-foreground flex items-start gap-2.5">
                 <AlertCircle className="size-4 shrink-0 text-foreground dark:text-muted-foreground mt-0.5" />
                 <p>
                   Belum ada shift kasir yang aktif untuk cabang ini. Masukkan kas modal awal laci untuk memulai transaksi.
@@ -210,10 +213,10 @@ export function ShiftModal({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-foreground">
+                <Label className="text-xs font-bold text-foreground">
                   Nama Kasir yang Bertugas
-                </label>
-                <input
+                </Label>
+                <Input
                   type="text"
                   value={cashierName}
                   disabled
@@ -222,12 +225,12 @@ export function ShiftModal({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-foreground">
+                <Label className="text-xs font-bold text-foreground">
                   Modal Kas Awal di Laci (Float Cash)
-                </label>
+                </Label>
                 <div className="relative">
                   <span className="absolute left-3 top-2.5 text-xs font-bold text-muted-foreground">Rp</span>
-                  <input
+                  <Input
                     type="number"
                     value={initialCash || ''}
                     onChange={(e) => setInitialCash(Number(e.target.value))}
@@ -237,26 +240,26 @@ export function ShiftModal({
                 </div>
                 <div className="flex gap-1.5 pt-1">
                   {[100000, 200000, 300000, 500000].map((amt) => (
-                    <button
+                    <Button variant="unstyled" size="unstyled"
                       key={amt}
                       type="button"
                       onClick={() => setInitialCash(amt)}
                       className="px-2 py-1 rounded-lg bg-muted text-xs font-bold text-muted-foreground hover:bg-muted cursor-pointer"
                     >
                       {(amt / 1000).toLocaleString('id-ID')}k
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
 
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={handleOpenShift}
                 className="w-full py-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs shadow-xs cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <span>Mulai Buka Shift Kasir</span>
                 <ArrowRight className="size-3.5" />
-              </button>
+              </Button>
             </div>
           ) : (
             /* Monitoring Shift Aktif & Formulir Tutup Shift */
@@ -307,7 +310,7 @@ export function ShiftModal({
 
               {/* Hitung Uang Fisik Kasir */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-foreground flex justify-between">
+                <Label className="text-xs font-bold text-foreground flex justify-between">
                   <span>Uang Fisik Dihitung di Laci</span>
                   {discrepancy !== 0 && (
                     <span className={discrepancy > 0 ? 'text-foreground font-bold' : 'text-destructive font-bold'}>
@@ -320,10 +323,10 @@ export function ShiftModal({
                       Seimbang (Balance)
                     </span>
                   )}
-                </label>
+                </Label>
                 <div className="relative">
                   <span className="absolute left-3 top-2.5 text-xs font-bold text-muted-foreground">Rp</span>
-                  <input
+                  <Input
                     type="number"
                     value={actualCash || ''}
                     onChange={(e) => setActualCash(Number(e.target.value))}
@@ -333,10 +336,10 @@ export function ShiftModal({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-foreground">
+                <Label className="text-xs font-bold text-foreground">
                   Catatan Tutup Shift (Opsional)
-                </label>
-                <input
+                </Label>
+                <Input
                   type="text"
                   value={closingNotes}
                   onChange={(e) => setClosingNotes(e.target.value)}
@@ -345,13 +348,13 @@ export function ShiftModal({
                 />
               </div>
 
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={handleCloseShift}
                 className="w-full py-3 rounded-xl bg-destructive hover:bg-destructive text-primary-foreground font-extrabold text-xs shadow-xs cursor-pointer active:scale-98"
               >
                 Tutup Shift &amp; Hitung Kas Laci
-              </button>
+              </Button>
             </div>
           )}
         </div>
