@@ -400,7 +400,7 @@ export function PublicShopPage() {
     <div style={font} className="min-h-screen bg-background text-foreground font-sans pb-28 transition-colors">
       {/* Top Navigation Bar */}
       <header className="sticky top-0 z-30 bg-card/90 backdrop-blur-md border-b border-border shadow-2xs">
-        <div className="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
           <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
             <img src="/brand-logo.svg" alt="POS Logo" className="size-8 sm:size-9 rounded-xl shadow-xs shrink-0 object-contain" />
             <div className="min-w-0">
@@ -498,7 +498,26 @@ export function PublicShopPage() {
       </header>
 
       {/* Main Container */}
-      <main className="max-w-5xl mx-auto px-4 py-5 space-y-4">
+      <main className="max-w-7xl mx-auto px-4 py-5 space-y-4">
+
+        {/* Sapaan + banner ala grocery app */}
+        <section className="space-y-3">
+          <div>
+            <p className="text-xs text-muted-foreground">Halo{currentUser ? `, ${currentUser.name}` : ''}</p>
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground">Belanja Sembako</h2>
+          </div>
+          <div className="grid gap-3 lg:grid-cols-3">
+            <div className="lg:col-span-2 rounded-3xl bg-primary text-primary-foreground p-5 sm:p-6">
+              <p className="text-lg sm:text-xl font-extrabold">Antar radius 5 km dari toko</p>
+              <p className="text-xs sm:text-sm opacity-80 mt-1">Gratis ongkir belanja ≥ Rp50.000 · minimum antar Rp30.000 · ambil di toko tanpa minimum</p>
+            </div>
+            <div className="rounded-3xl border border-border bg-card p-5">
+              <p className="font-extrabold text-foreground">Dua toko, satu etalase</p>
+              <p className="text-xs text-muted-foreground mt-1">Toko 1 Pusat &amp; Gudang · Toko 2 Cabang Satelit. Stok dan harga tampil apa adanya.</p>
+            </div>
+          </div>
+        </section>
+
         {/* Search Bar & Sticky Category & Store Filter */}
         <div className="space-y-2.5 sticky top-14 z-20 bg-background backdrop-blur-md pt-2 pb-1">
           {/* Search Box */}
@@ -603,9 +622,14 @@ export function PublicShopPage() {
           </div>
         </div>
 
+        <div className="flex items-center justify-between pt-1">
+          <h3 className="text-base font-extrabold text-foreground">Pilihan Populer</h3>
+          <span className="text-xs text-muted-foreground">{filteredProducts.length} produk</span>
+        </div>
+
         {/* Product Grid */}
         {loadError && (
-          <div className="mb-3 p-3 rounded-xl bg-primary border border-border flex items-center justify-between gap-3 text-xs text-primary-foreground dark:text-muted-foreground">
+          <div className="mb-3 p-3 rounded-xl bg-muted border border-border flex items-center justify-between gap-3 text-xs text-foreground">
             <span>{loadError}</span>
             <button
               type="button"
@@ -617,7 +641,7 @@ export function PublicShopPage() {
           </div>
         )}
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5" aria-busy="true" aria-label="Memuat produk">
+          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-3.5" aria-busy="true" aria-label="Memuat produk">
             {[1, 2, 3, 4, 5, 6].map((slot) => (
               <div key={slot} className="bg-card rounded-2xl border border-border overflow-hidden animate-pulse">
                 <div className="aspect-[16/10] bg-muted" />
@@ -638,7 +662,7 @@ export function PublicShopPage() {
             Tidak ada produk yang cocok dengan pencarian atau filter toko yang dipilih.
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-3.5">
             {filteredProducts.map((p) => {
               const cartItem = cart.find((item) => item.productId === p.id);
               const inCartQty = cartItem?.qty || 0;
@@ -799,9 +823,20 @@ export function PublicShopPage() {
         )}
       </main>
 
+
+      {/* Navigasi bawah mobile ala grocery app */}
+      <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-card/95 backdrop-blur-md sm:hidden" aria-label="Navigasi etalase">
+        <div className="grid grid-cols-4 text-center text-xs font-semibold text-muted-foreground">
+          <span className="py-3 text-foreground font-extrabold">Beranda</span>
+          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="py-3 cursor-pointer">Kategori</button>
+          <button type="button" onClick={() => setIsCartOpen(true)} className="py-3 cursor-pointer">Keranjang{totalCartCount > 0 ? ` (${totalCartCount})` : ''}</button>
+          <button type="button" onClick={() => setIsHistoryOpen(true)} className="py-3 cursor-pointer">Pesanan</button>
+        </div>
+      </nav>
+
       {/* Floating Bottom Cart Bar */}
       {totalCartCount > 0 && (
-        <div className="fixed bottom-4 left-0 right-0 z-40 px-4 pointer-events-none">
+        <div className="fixed bottom-16 sm:bottom-4 left-0 right-0 z-40 px-4 pointer-events-none">
           <div className="max-w-xl mx-auto bg-primary/95 backdrop-blur-md text-primary-foreground p-3.5 rounded-2xl shadow-xl flex items-center justify-between gap-4 pointer-events-auto border border-primary-foreground/15">
             <div className="flex items-center gap-3 min-w-0">
               <div className="size-9 rounded-xl bg-card/10 dark:bg-black/10 flex items-center justify-center shrink-0">
