@@ -55,7 +55,7 @@ function StatusBadge({ status }: { status: string }) {
     : isAmber
       ? "bg-muted text-foreground border-border"
       : isRed
-        ? "bg-destructive text-destructive dark:text-destructive border-destructive/40"
+        ? "bg-destructive text-destructive-foreground border-destructive/40"
         : "bg-muted text-foreground bg-card text-foreground border-border";
 
   return (
@@ -210,7 +210,7 @@ export function BagTable({
                 type="button"
                 onClick={() => setSearch("")}
                 aria-label="Hapus pencarian"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground dark:text-muted-foreground cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
               >
                 <X size={12} aria-hidden="true" />
               </Button>
@@ -310,7 +310,7 @@ export function BagTable({
           <div className="hidden md:block overflow-x-auto">
             <Table className="w-full min-w-[760px] border-collapse text-left">
             <TableHeader>
-              <TableRow className="border-b border-border bg-muted text-xs font-bold uppercase tracking-wider text-muted-foreground dark:text-muted-foreground">
+              <TableRow className="border-b border-border bg-muted text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 <TableHead className="w-10 py-3 pl-4">
                   <Checkbox
                     checked={pagedRows.length > 0 && selected.size === pagedRows.length}
@@ -475,20 +475,20 @@ export function BagTable({
             <span className="h-3.5 w-px bg-muted" />
             <Button variant="unstyled" size="unstyled"
               type="button"
-              className="text-xs font-medium text-muted-foreground hover:text-foreground dark:text-muted-foreground cursor-pointer"
+              className="text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer"
             >
               Apply Code
             </Button>
             <Button variant="unstyled" size="unstyled"
               type="button"
-              className="text-xs font-medium text-muted-foreground hover:text-foreground dark:text-muted-foreground cursor-pointer"
+              className="text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer"
             >
               Edit Info
             </Button>
             <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => setSelected(new Set())}
-              className="flex items-center gap-1 text-xs font-medium text-destructive hover:text-destructive dark:text-destructive cursor-pointer"
+              className="flex items-center gap-1 text-xs font-medium text-destructive hover:text-destructive cursor-pointer"
             >
               <Trash2 size={12} />
               Delete
@@ -504,7 +504,7 @@ export function BagTable({
               type="button"
               onClick={() => setSelected(new Set())}
               aria-label="Batalkan pilihan"
-              className="flex h-5 w-5 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground cursor-pointer"
+              className="flex h-5 w-5 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
             >
               <X size={13} aria-hidden="true" />
             </Button>
