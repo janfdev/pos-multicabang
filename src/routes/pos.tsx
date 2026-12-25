@@ -518,7 +518,7 @@ function PosPage() {
             onClick={() => setIsShiftModalOpen(true)}
             className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer ${
               currentShift
-                ? 'bg-muted dark:bg-muted border-border dark:border-border text-foreground dark:text-muted-foreground'
+                ? 'bg-muted border-border text-foreground'
                 : 'bg-muted border-border text-foreground'
             }`}
           >
@@ -618,8 +618,8 @@ function PosPage() {
       </div>
 
       {errorMessage && (
-        <div className="p-3 bg-destructive/10 dark:bg-destructive/10 border border-destructive/40 dark:border-destructive/40 rounded-xl text-xs flex items-center gap-2 text-destructive dark:text-destructive font-bold">
-          <AlertCircle className="size-4 shrink-0 text-destructive dark:text-destructive" />
+        <div className="p-3 bg-destructive/10 border border-destructive/40 rounded-xl text-xs flex items-center gap-2 text-destructive font-bold">
+          <AlertCircle className="size-4 shrink-0 text-destructive" />
           <span>{errorMessage}</span>
         </div>
       )}
@@ -741,7 +741,7 @@ function PosPage() {
                       <span
                         className={`font-mono font-bold px-1.5 py-0.5 rounded-md ${
                           isOutOfStock
-                            ? 'bg-destructive text-destructive dark:text-destructive'
+                            ? 'bg-destructive text-destructive-foreground'
                             : p.isLow
                             ? 'bg-muted text-foreground font-black'
                             : 'bg-muted text-foreground'
@@ -768,7 +768,7 @@ function PosPage() {
           <div className="p-4 bg-card border border-border rounded-2xl shadow-xs space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-border">
               <div className="flex items-center gap-2">
-                <ShoppingBag className="size-4 text-foreground dark:text-muted-foreground" />
+                <ShoppingBag className="size-4 text-foreground" />
                 <h3 className="font-bold text-xs text-foreground">
                   Keranjang Kasir ({cart.length} Item)
                 </h3>
@@ -788,7 +788,7 @@ function PosPage() {
                       setCart([]);
                       setPulledOnlineOrder(null);
                     }}
-                    className="text-xs text-destructive dark:text-destructive hover:underline cursor-pointer flex items-center gap-1 font-semibold"
+                    className="text-xs text-destructive hover:underline cursor-pointer flex items-center gap-1 font-semibold"
                   >
                     <Trash2 className="size-3" />
                     <span>Reset</span>
@@ -798,7 +798,7 @@ function PosPage() {
             </div>
 
             {pulledOnlineOrder && (
-              <div className="rounded-xl bg-muted dark:bg-muted border border-border dark:border-border px-3 py-2 text-xs flex items-center justify-between">
+              <div className="rounded-xl bg-muted border border-border px-3 py-2 text-xs flex items-center justify-between">
                 <span>
                   Terhubung ke <strong className="font-mono">{pulledOnlineOrder.orderNumber}</strong> ({pulledOnlineOrder.customerName})
                 </span>
@@ -873,7 +873,7 @@ function PosPage() {
                         type="button"
                         aria-label={`Hapus ${item.name} dari keranjang`}
                         onClick={() => removeFromCart(item.productId)}
-                        className="size-10 rounded-lg text-destructive dark:text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 flex items-center justify-center cursor-pointer ml-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="size-10 rounded-lg text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 flex items-center justify-center cursor-pointer ml-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <Trash2 className="size-3.5" aria-hidden="true" />
                       </Button>
@@ -977,7 +977,7 @@ function PosPage() {
                 {cashReceived > 0 && (
                   <div className="flex justify-between text-xs font-bold p-2.5 rounded-xl bg-muted border border-border text-foreground">
                     <span>Kembalian:</span>
-                    <span className="tabular-nums font-black font-mono text-foreground dark:text-muted-foreground">
+                    <span className="tabular-nums font-black font-mono text-foreground">
                       Rp {change.toLocaleString('id-ID')}
                     </span>
                   </div>
@@ -1009,20 +1009,20 @@ function PosPage() {
 
           {/* Struk Digital Ringkas */}
           {lastOrder && (
-            <div className="p-4 bg-muted dark:bg-muted border border-border dark:border-border rounded-2xl text-xs space-y-2.5">
-              <div className="flex items-center justify-between border-b border-border dark:border-border pb-2">
-                <div className="flex items-center gap-1.5 font-black text-foreground dark:text-muted-foreground">
-                  <Receipt className="size-4 text-foreground dark:text-muted-foreground" />
+            <div className="p-4 bg-muted border border-border rounded-2xl text-xs space-y-2.5">
+              <div className="flex items-center justify-between border-b border-border pb-2">
+                <div className="flex items-center gap-1.5 font-black text-foreground">
+                  <Receipt className="size-4 text-foreground" />
                   <span>Struk Digital Kasir</span>
                 </div>
-                <span className="font-mono text-xs text-foreground dark:text-muted-foreground font-bold">
+                <span className="font-mono text-xs text-foreground font-bold">
                   {lastOrder.id}
                 </span>
               </div>
 
-              <div className="text-xs text-foreground dark:text-muted-foreground space-y-0.5">
+              <div className="text-xs text-foreground space-y-0.5">
                 <p className="font-bold">{lastOrder.outletName}</p>
-                <p className="text-xs text-foreground dark:text-muted-foreground font-mono">
+                <p className="text-xs text-foreground font-mono">
                   {new Date(lastOrder.createdAt).toLocaleString('id-ID')}
                 </p>
               </div>
@@ -1038,12 +1038,12 @@ function PosPage() {
                 ))}
               </div>
 
-              <div className="border-t border-border dark:border-border pt-1.5 flex justify-between font-black text-xs text-foreground dark:text-muted-foreground">
+              <div className="border-t border-border pt-1.5 flex justify-between font-black text-xs text-foreground">
                 <span>Total:</span>
                 <span className="font-mono">Rp {lastOrder.totalAmount.toLocaleString('id-ID')}</span>
               </div>
 
-              <div className="flex justify-between text-xs text-foreground dark:text-muted-foreground font-mono">
+              <div className="flex justify-between text-xs text-foreground font-mono">
                 <span>
                   {lastOrder.paymentMethod === 'CASH' ? 'Tunai' : 'QRIS Midtrans'}: Rp{' '}
                   {(lastOrder.cashReceived ?? lastOrder.totalAmount).toLocaleString('id-ID')}
@@ -1188,7 +1188,7 @@ function PosPage() {
                     className="w-full text-left rounded-xl border border-border p-3 hover:border-border transition-colors cursor-pointer space-y-1"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono font-bold text-foreground dark:text-muted-foreground">
+                      <span className="font-mono font-bold text-foreground">
                         {ord.orderNumber || `#SMB-${ord.id.slice(-6).toUpperCase()}`}
                       </span>
                       <span className="font-mono font-bold">
