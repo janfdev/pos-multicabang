@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
 import {
   ShoppingBag,
@@ -201,14 +202,14 @@ function OnlineOrdersPage() {
               <AlertCircle className="size-4 shrink-0" />
               <span>{loadError}</span>
             </div>
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={loadOrders}
               className="px-3 py-1.5 rounded-xl bg-destructive hover:bg-destructive text-primary-foreground text-xs font-bold flex items-center gap-1.5 cursor-pointer shrink-0"
             >
               <RefreshCw className="size-3" />
               <span>Coba Lagi</span>
-            </button>
+            </Button>
           </div>
         )}
         {/* Page Header */}
@@ -231,7 +232,7 @@ function OnlineOrdersPage() {
           {/* Scope Toggle (Owner only; branch staff locked to assigned outlet) */}
           {isOwner ? (
             <div className="flex items-center p-1 bg-muted rounded-xl text-xs font-semibold text-muted-foreground">
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={() => setOutletScope('CURRENT')}
                 className={`px-3 py-1.5 rounded-lg cursor-pointer transition-all ${
@@ -241,8 +242,8 @@ function OnlineOrdersPage() {
                 }`}
               >
                 Outlet Ini
-              </button>
-              <button
+              </Button>
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={() => setOutletScope('ALL')}
                 className={`px-3 py-1.5 rounded-lg cursor-pointer transition-all ${
@@ -252,7 +253,7 @@ function OnlineOrdersPage() {
                 }`}
               >
                 Semua Cabang
-              </button>
+              </Button>
             </div>
           ) : (
             <span className="px-3 py-1.5 rounded-xl bg-muted text-xs font-bold text-foreground">
@@ -260,7 +261,7 @@ function OnlineOrdersPage() {
             </span>
           )}
 
-          <button
+          <Button variant="unstyled" size="unstyled"
             type="button"
             onClick={loadOrders}
             aria-label="Muat ulang pesanan online"
@@ -268,7 +269,7 @@ function OnlineOrdersPage() {
             title="Muat Ulang Data"
           >
             <RefreshCw className={`size-4 ${loading ? 'animate-spin text-foreground' : ''}`} aria-hidden="true" />
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -282,7 +283,7 @@ function OnlineOrdersPage() {
             { label: 'Siap Diambil/Kirim', value: 'READY' },
             { label: 'Selesai', value: 'COMPLETED' },
           ].map((tab) => (
-            <button
+            <Button variant="unstyled" size="unstyled"
               key={tab.value}
               type="button"
               onClick={() => setStatusFilter(tab.value)}
@@ -293,7 +294,7 @@ function OnlineOrdersPage() {
               }`}
             >
               {tab.label}
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -437,15 +438,15 @@ function OnlineOrdersPage() {
                     </a>
                     {order.status === 'PENDING' && (
                       <>
-                        <button
+                        <Button variant="unstyled" size="unstyled"
                           type="button"
                           onClick={() => handleUpdateStatus(order.id, 'CANCELLED')}
                           disabled={actionLoading === order.id}
                           className="px-3 py-1.5 rounded-lg border border-destructive/40 dark:border-destructive/40 text-destructive dark:text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 font-semibold text-xs cursor-pointer transition-colors"
                         >
                           Tolak / Batal
-                        </button>
-                        <button
+                        </Button>
+                        <Button variant="unstyled" size="unstyled"
                           type="button"
                           onClick={() => handleUpdateStatus(order.id, 'PROCESSING')}
                           disabled={actionLoading === order.id}
@@ -453,21 +454,21 @@ function OnlineOrdersPage() {
                         >
                           <PackageCheck className="size-3.5" />
                           <span>Konfirmasi &amp; Potong Stok</span>
-                        </button>
+                        </Button>
                       </>
                     )}
 
                     {order.status === 'PROCESSING' && (
                       <>
-                        <button
+                        <Button variant="unstyled" size="unstyled"
                           type="button"
                           onClick={() => handleUpdateStatus(order.id, 'CANCELLED')}
                           disabled={actionLoading === order.id}
                           className="px-3 py-1.5 rounded-lg border border-destructive/40 dark:border-destructive/40 text-destructive dark:text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 font-semibold text-xs cursor-pointer transition-colors"
                         >
                           Batalkan (Rollback Stok)
-                        </button>
-                        <button
+                        </Button>
+                        <Button variant="unstyled" size="unstyled"
                           type="button"
                           onClick={() => handleUpdateStatus(order.id, 'READY')}
                           disabled={actionLoading === order.id}
@@ -475,12 +476,12 @@ function OnlineOrdersPage() {
                         >
                           <Truck className="size-3.5" />
                           <span>Siap Diambil / Kirim</span>
-                        </button>
+                        </Button>
                       </>
                     )}
 
                     {order.status === 'READY' && (
-                      <button
+                      <Button variant="unstyled" size="unstyled"
                         type="button"
                         onClick={() => handleUpdateStatus(order.id, 'COMPLETED')}
                         disabled={actionLoading === order.id}
@@ -488,7 +489,7 @@ function OnlineOrdersPage() {
                       >
                         <CheckCircle2 className="size-3.5" />
                         <span>Selesaikan Pesanan</span>
-                      </button>
+                      </Button>
                     )}
                   </div>
                 </div>
