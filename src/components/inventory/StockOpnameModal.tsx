@@ -1,4 +1,8 @@
 import { useState } from 'react';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { AppDialog } from '@/components/ui/app-dialog';
 import { AppSelect } from "@/components/ui/app-select";
 import { motion } from 'motion/react';
@@ -158,19 +162,19 @@ export function StockOpnameModal({
                 </span>
               </div>
             </div>
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={onClose}
               aria-label="Tutup dialog stock opname"
               className="size-7 rounded-lg hover:bg-muted flex items-center justify-center text-muted-foreground cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
             >
               <X className="size-4" aria-hidden="true" />
-            </button>
+            </Button>
           </div>
 
           {/* Navigation Tabs */}
           <div className="flex gap-1.5 p-1 bg-muted rounded-xl text-xs font-semibold">
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => handleTabChange('FORM')}
               className={`flex-1 py-1.5 rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
@@ -181,8 +185,8 @@ export function StockOpnameModal({
             >
               <FileText className="size-3.5" />
               <span>Input Hasil Fisik</span>
-            </button>
-            <button
+            </Button>
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => handleTabChange('LOGS')}
               className={`flex-1 py-1.5 rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
@@ -193,7 +197,7 @@ export function StockOpnameModal({
             >
               <History className="size-3.5" />
               <span>Riwayat Audit Opname</span>
-            </button>
+            </Button>
           </div>
 
           {error && (
@@ -204,7 +208,7 @@ export function StockOpnameModal({
           )}
 
           {successMessage && (
-            <div className="p-3 bg-primary border border-border rounded-xl text-primary-foreground dark:text-muted-foreground text-xs flex items-center gap-2">
+            <div className="p-3 bg-primary border border-border rounded-xl text-primary-foreground text-xs flex items-center gap-2">
               <CheckCircle2 className="size-4 shrink-0" />
               <span>{successMessage}</span>
             </div>
@@ -214,11 +218,11 @@ export function StockOpnameModal({
             <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
               {/* Outlet Selection */}
               <div className="space-y-1">
-                <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
+                <Label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
                   Pilih Cabang Opname:
-                </label>
+                </Label>
                 <div className="grid grid-cols-2 gap-2">
-                  <button
+                  <Button variant="unstyled" size="unstyled"
                     type="button"
                     onClick={() => setSelectedOutlet('toko-1')}
                     className={`p-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
@@ -229,9 +233,9 @@ export function StockOpnameModal({
                   >
                     <Building2 className="size-3.5" />
                     <span>Toko 1 (Gudang Pusat)</span>
-                  </button>
+                  </Button>
 
-                  <button
+                  <Button variant="unstyled" size="unstyled"
                     type="button"
                     onClick={() => setSelectedOutlet('toko-2')}
                     className={`p-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
@@ -242,15 +246,15 @@ export function StockOpnameModal({
                   >
                     <Store className="size-3.5" />
                     <span>Toko 2 (Cabang Satelit)</span>
-                  </button>
+                  </Button>
                 </div>
               </div>
 
               {/* Product Selection */}
               <div className="space-y-1">
-                <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
+                <Label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
                   Pilih Produk:
-                </label>
+                </Label>
                 <AppSelect value={selectedProductId} ariaLabel="Pilih produk" onValueChange={setSelectedProductId} options={products.map((item) => ({ value: item.product.id, label: `[${item.product.sku}] ${item.product.name} (Stok Sistem: ${selectedOutlet === 'toko-1' ? item.toko1Stock : item.toko2Stock} ${item.product.unit})` }))} className="w-full rounded-xl text-xs" />
               </div>
 
@@ -288,10 +292,10 @@ export function StockOpnameModal({
 
               {/* Actual Physical Count Input */}
               <div className="space-y-1">
-                <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
+                <Label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
                   Jumlah Stok Fisik Riil Terhitung *
-                </label>
-                <input
+                </Label>
+                <Input
                   type="number"
                   min="0"
                   required
@@ -304,10 +308,10 @@ export function StockOpnameModal({
 
               {/* Reason Textarea (Mandatory per Business Rule 11) */}
               <div className="space-y-1">
-                <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
+                <Label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
                   Alasan Penyesuaian Stok Fisik *
-                </label>
-                <textarea
+                </Label>
+                <Textarea
                   required
                   rows={2}
                   placeholder="Contoh: 1 Sak bocor saat dipindahkan, selisih hitung fisik bulanan..."
@@ -319,20 +323,20 @@ export function StockOpnameModal({
 
               {/* Submit Buttons */}
               <div className="pt-2 flex gap-2">
-                <button
+                <Button variant="unstyled" size="unstyled"
                   type="submit"
                   disabled={isSubmitting || actualStock === ''}
                   className="flex-1 py-2.5 px-4 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-xs shadow-xs transition-all cursor-pointer disabled:opacity-50"
                 >
                   {isSubmitting ? 'Menyimpan Penyesuaian...' : 'Simpan Penyesuaian & Rekam Audit'}
-                </button>
-                <button
+                </Button>
+                <Button variant="unstyled" size="unstyled"
                   type="button"
                   onClick={onClose}
                   className="py-2.5 px-4 rounded-xl border border-border text-muted-foreground hover:bg-muted text-xs font-semibold cursor-pointer"
                 >
                   Batal
-                </button>
+                </Button>
               </div>
             </form>
           ) : (
