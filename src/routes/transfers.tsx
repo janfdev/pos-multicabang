@@ -377,8 +377,8 @@ function TransfersPage() {
             ))}
           </div>
         ) : loadError && transfers.length === 0 ? (
-          <div className="p-10 text-center space-y-3 bg-card border border-destructive/40 dark:border-destructive/40 rounded-2xl shadow-xs">
-            <p className="text-xs font-semibold text-destructive dark:text-destructive">{loadError}</p>
+          <div className="p-10 text-center space-y-3 bg-card border border-destructive/40 rounded-2xl shadow-xs">
+            <p className="text-xs font-semibold text-destructive">{loadError}</p>
             <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={loadData}
@@ -453,7 +453,7 @@ function TransfersPage() {
                         : t.status === 'DISPATCHED'
                         ? 'bg-muted text-foreground border-border'
                         : t.status === 'CANCELLED'
-                        ? 'bg-destructive text-destructive dark:text-destructive border-destructive/40'
+                        ? 'bg-destructive text-destructive-foreground border-destructive/40'
                         : 'bg-muted text-foreground border-border'
                     }`}
                   >
@@ -505,7 +505,7 @@ function TransfersPage() {
                           <span>{t.dispatchedAt ? 'Dikirim via Kurir' : 'Menunggu Pengiriman'}</span>
                         </span>
                         {t.courierName && (
-                          <span className="text-xs text-foreground dark:text-muted-foreground font-medium block">
+                          <span className="text-xs text-foreground font-medium block">
                             Kurir: {t.courierName}
                           </span>
                         )}
@@ -537,7 +537,7 @@ function TransfersPage() {
                           <span>{t.receivedAt ? 'Diterima & Selesai' : 'Menunggu Penerimaan'}</span>
                         </span>
                         {t.receivedBy && (
-                          <span className="text-xs text-foreground dark:text-muted-foreground font-medium block">
+                          <span className="text-xs text-foreground font-medium block">
                             Oleh: {t.receivedBy}
                           </span>
                         )}
@@ -570,17 +570,17 @@ function TransfersPage() {
                             Diminta: <strong className="text-foreground font-bold">{item.qtyRequested}</strong>
                           </span>
                           {item.qtyDispatched > 0 && (
-                            <span className="text-foreground dark:text-muted-foreground">
+                            <span className="text-foreground">
                               Dikirim: <strong className="font-bold">{item.qtyDispatched}</strong>
                             </span>
                           )}
                           {(t.status === 'RECEIVED' || item.qtyReceived > 0) && (
-                            <span className="text-foreground dark:text-muted-foreground">
+                            <span className="text-foreground">
                               Diterima: <strong className="font-bold">{item.qtyReceived}</strong>
                             </span>
                           )}
                           {t.status === 'RECEIVED' && item.qtyDispatched > 0 && item.qtyReceived < item.qtyDispatched && (
-                            <span className="text-destructive dark:text-destructive">
+                            <span className="text-destructive">
                               Rusak/Selisih: <strong className="font-bold">{item.qtyDispatched - item.qtyReceived}</strong>
                             </span>
                           )}
@@ -614,7 +614,7 @@ function TransfersPage() {
                               variant="outline"
                               size="sm"
                               onClick={() => handleOpenRejectModal(t)}
-                              className="h-8 rounded-lg border-destructive/40 dark:border-destructive/40 text-destructive dark:text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 text-xs font-semibold gap-1.5 cursor-pointer"
+                              className="h-8 rounded-lg border-destructive/40 text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 text-xs font-semibold gap-1.5 cursor-pointer"
                             >
                               <Ban className="size-3.5" />
                               <span>Tolak Mutasi</span>
@@ -729,7 +729,7 @@ function TransfersPage() {
               </div>
 
               {actionError && (
-                <div className="p-2.5 rounded-xl bg-destructive border border-destructive/40 text-xs text-destructive dark:text-destructive font-semibold">
+                <div className="p-2.5 rounded-xl bg-destructive border border-destructive/40 text-xs text-destructive-foreground font-semibold">
                   {actionError}
                 </div>
               )}
@@ -766,7 +766,7 @@ function TransfersPage() {
           <div className="bg-card rounded-2xl max-w-sm w-full max-h-[90dvh] overflow-y-auto p-5 shadow-2xl border border-border space-y-4">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">
-                <div className="size-8 rounded-xl bg-destructive text-destructive flex items-center justify-center">
+                <div className="size-8 rounded-xl bg-destructive text-destructive-foreground flex items-center justify-center">
                   <Ban className="size-4" />
                 </div>
                 <div>
@@ -786,7 +786,7 @@ function TransfersPage() {
 
             <div className="space-y-3 text-xs">
               {actionError && (
-                <div className="p-2.5 rounded-xl bg-destructive border border-destructive/40 text-xs text-destructive dark:text-destructive font-semibold">
+                <div className="p-2.5 rounded-xl bg-destructive border border-destructive/40 text-xs text-destructive-foreground font-semibold">
                   {actionError}
                 </div>
               )}
@@ -851,7 +851,7 @@ function TransfersPage() {
 
             <div className="space-y-3 text-xs">
               {actionError && (
-                <div className="p-2.5 rounded-xl bg-destructive border border-destructive/40 text-xs text-destructive dark:text-destructive font-semibold">
+                <div className="p-2.5 rounded-xl bg-destructive border border-destructive/40 text-xs text-destructive-foreground font-semibold">
                   {actionError}
                 </div>
               )}
@@ -884,7 +884,7 @@ function TransfersPage() {
                         />
                       </div>
                       {damaged > 0 && (
-                        <p className="text-xs font-semibold text-destructive dark:text-destructive">
+                        <p className="text-xs font-semibold text-destructive">
                           Selisih {damaged} unit akan dicatat sebagai Barang Rusak (DAMAGED_LOSS) &amp; tidak dikembalikan ke T1.
                         </p>
                       )}
@@ -951,7 +951,7 @@ function TransfersPage() {
             </div>
 
             {formError && (
-              <div className="p-3 bg-destructive border border-destructive/40 rounded-xl text-xs text-destructive dark:text-destructive font-semibold flex items-center gap-2">
+              <div className="p-3 bg-destructive border border-destructive/40 rounded-xl text-xs text-destructive-foreground font-semibold flex items-center gap-2">
                 <AlertTriangle className="size-4 text-destructive shrink-0" />
                 <span>{formError}</span>
               </div>
@@ -1014,7 +1014,7 @@ function TransfersPage() {
                     <span className="text-xs text-muted-foreground block">Stok Toko 2 (Cabang):</span>
                     <span
                       className={`font-mono font-bold text-sm block tabular-nums ${
-                        selectedProductData.isToko2Low ? 'text-foreground dark:text-muted-foreground' : 'text-foreground dark:text-muted-foreground'
+                        selectedProductData.isToko2Low ? 'text-foreground' : 'text-foreground'
                       }`}
                     >
                       {selectedProductData.toko2Stock} {selectedProductData.product.unit}
