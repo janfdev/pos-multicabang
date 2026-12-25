@@ -174,7 +174,7 @@ export function ShiftModal({
                     <span>Total Fisik di Laci:</span>
                     <span>Rp {(closedSession.actualCashInDrawer ?? 0).toLocaleString('id-ID')}</span>
                   </div>
-                  <div className="flex justify-between font-bold text-foreground dark:text-muted-foreground">
+                  <div className="flex justify-between font-bold text-foreground">
                     <span>Selisih Kas:</span>
                     <span>Rp {(closedSession.cashDiscrepancy ?? 0).toLocaleString('id-ID')}</span>
                   </div>
@@ -206,7 +206,7 @@ export function ShiftModal({
             /* Formulir Buka Shift */
             <div className="space-y-4">
               <div className="p-3.5 rounded-2xl bg-primary border border-border text-xs text-primary-foreground flex items-start gap-2.5">
-                <AlertCircle className="size-4 shrink-0 text-foreground dark:text-muted-foreground mt-0.5" />
+                <AlertCircle className="size-4 shrink-0 text-foreground mt-0.5" />
                 <p>
                   Belum ada shift kasir yang aktif untuk cabang ini. Masukkan kas modal awal laci untuk memulai transaksi.
                 </p>
@@ -290,19 +290,19 @@ export function ShiftModal({
                   </div>
                   <div className="p-2 bg-card rounded-xl border border-border">
                     <p className="text-muted-foreground">Penjualan Tunai</p>
-                    <p className="font-mono font-bold text-foreground dark:text-muted-foreground">
+                    <p className="font-mono font-bold text-foreground">
                       Rp {activeShift.cashSales.toLocaleString('id-ID')}
                     </p>
                   </div>
                   <div className="p-2 bg-card rounded-xl border border-border">
                     <p className="text-muted-foreground">Penjualan QRIS</p>
-                    <p className="font-mono font-bold text-foreground dark:text-muted-foreground">
+                    <p className="font-mono font-bold text-foreground">
                       Rp {activeShift.qrisSales.toLocaleString('id-ID')}
                     </p>
                   </div>
                 </div>
 
-                <div className="p-2.5 bg-muted dark:bg-muted border border-border dark:border-border rounded-xl flex justify-between items-center text-xs font-bold text-foreground dark:text-muted-foreground">
+                <div className="p-2.5 bg-muted border border-border rounded-xl flex justify-between items-center text-xs font-bold text-foreground">
                   <span>Kas Fisik Seharusnya:</span>
                   <span className="font-mono text-sm">Rp {expectedCash.toLocaleString('id-ID')}</span>
                 </div>
