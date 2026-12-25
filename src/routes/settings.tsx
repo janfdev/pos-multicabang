@@ -1,4 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { AppSelect } from "@/components/ui/app-select";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useState, useEffect, useCallback } from "react";
@@ -21,7 +25,6 @@ import { authStore } from "@/lib/authStore";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { TableSkeleton } from "@/components/ui/loading-skeletons";
 
@@ -268,14 +271,14 @@ function SettingsPage() {
       title="Pengaturan Pengguna & Gerai (RBAC)"
       actions={
         activeTab === "users" ? (
-          <button
+          <Button variant="unstyled" size="unstyled"
             type="button"
             onClick={() => setShowCreateUser(true)}
             className="inline-flex items-center gap-1.5 rounded-xl bg-primary text-primary-foreground px-3.5 py-2 text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
           >
             <Plus size={14} />
             Tambah Pengguna
-          </button>
+          </Button>
         ) : undefined
       }
     >
@@ -286,9 +289,9 @@ function SettingsPage() {
               <CheckCircle2 size={14} />
               {notice}
             </span>
-            <button type="button" onClick={() => setNotice(null)} aria-label="Tutup pemberitahuan" className="cursor-pointer opacity-70 hover:opacity-100 size-7 flex items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <Button variant="unstyled" size="unstyled" type="button" onClick={() => setNotice(null)} aria-label="Tutup pemberitahuan" className="cursor-pointer opacity-70 hover:opacity-100 size-7 flex items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
               <X size={14} aria-hidden="true" />
-            </button>
+            </Button>
           </div>
         )}
 
@@ -298,13 +301,13 @@ function SettingsPage() {
               <AlertTriangle size={14} />
               {error}
             </span>
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={loadData}
               className="inline-flex items-center gap-1 rounded-lg border border-destructive/40 dark:border-destructive/40 px-2.5 py-1 text-xs font-bold hover:bg-destructive/10 dark:hover:bg-destructive/10 cursor-pointer"
             >
               <RefreshCw size={12} /> Coba Lagi
-            </button>
+            </Button>
           </div>
         )}
 
@@ -340,31 +343,31 @@ function SettingsPage() {
 <TableSkeleton rows={5} cols={4} />
         ) : activeTab === "users" ? (
           <div className="rounded-2xl border border-border bg-card overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="border-b border-border text-xs font-bold uppercase tracking-wider text-muted-foreground bg-background">
-                  <th className="py-3 px-4">Nama &amp; Email</th>
-                  <th className="py-3 px-4">Peran</th>
-                  <th className="py-3 px-4">Penempatan Gerai</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4 text-right">Aksi</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/80 text-xs">
+            <Table className="w-full text-left border-collapse">
+              <TableHeader>
+                <TableRow className="border-b border-border text-xs font-bold uppercase tracking-wider text-muted-foreground bg-background">
+                  <TableHead className="py-3 px-4">Nama &amp; Email</TableHead>
+                  <TableHead className="py-3 px-4">Peran</TableHead>
+                  <TableHead className="py-3 px-4">Penempatan Gerai</TableHead>
+                  <TableHead className="py-3 px-4">Status</TableHead>
+                  <TableHead className="py-3 px-4 text-right">Aksi</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody className="divide-y divide-zinc-100 dark:divide-zinc-800/80 text-xs">
                 {users.length === 0 ? (
-                  <tr>
-                    <td colSpan={5} className="py-10 text-center text-muted-foreground">
+                  <TableRow>
+                    <TableCell colSpan={5} className="py-10 text-center text-muted-foreground">
                       Belum ada pengguna terdaftar.
-                    </td>
-                  </tr>
+                    </TableCell>
+                  </TableRow>
                 ) : (
                   users.map((u) => (
-                    <tr key={u.id} className="hover:bg-muted/40">
-                      <td className="py-3 px-4">
+                    <TableRow key={u.id} className="hover:bg-muted/40">
+                      <TableCell className="py-3 px-4">
                         <div className="font-semibold text-foreground">{u.name}</div>
                         <div className="text-xs text-muted-foreground font-mono">{u.email}</div>
-                      </td>
-                      <td className="py-3 px-4">
+                      </TableCell>
+                      <TableCell className="py-3 px-4">
                         <Badge
                           variant="outline"
                           className={`rounded-md text-xs font-bold ${
@@ -373,9 +376,9 @@ function SettingsPage() {
                         >
                           {u.role}
                         </Badge>
-                      </td>
-                      <td className="py-3 px-4 text-foreground">{u.outletName}</td>
-                      <td className="py-3 px-4">
+                      </TableCell>
+                      <TableCell className="py-3 px-4 text-foreground">{u.outletName}</TableCell>
+                      <TableCell className="py-3 px-4">
                         {u.isActive ? (
                           <span className="inline-flex items-center gap-1 text-foreground dark:text-muted-foreground font-semibold">
                             <CheckCircle2 size={13} /> Aktif
@@ -385,8 +388,8 @@ function SettingsPage() {
                             <XCircle size={13} /> Nonaktif
                           </span>
                         )}
-                      </td>
-                      <td className="py-3 px-4 text-right">
+                      </TableCell>
+                      <TableCell className="py-3 px-4 text-right">
                         <div className="inline-flex items-center justify-end gap-2">
                           <Switch
                             size="sm"
@@ -406,17 +409,17 @@ function SettingsPage() {
                             {u.isActive ? "Nonaktifkan" : "Aktifkan"}
                           </Button>
                         </div>
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   ))
                 )}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
         ) : activeTab === "categories" ? (
           <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
             <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (newCategory.trim()) handleCategory("POST", null, newCategory.trim()); }}>
-              <input value={newCategory} onChange={(e) => setNewCategory(e.target.value)} placeholder="Nama kategori baru" aria-label="Nama kategori baru" className="flex-1 rounded-xl border border-border bg-transparent px-3 py-2 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+              <Input value={newCategory} onChange={(e) => setNewCategory(e.target.value)} placeholder="Nama kategori baru" aria-label="Nama kategori baru" className="flex-1 rounded-xl border border-border bg-transparent px-3 py-2 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
               <Button type="submit" size="sm" className="cursor-pointer">Tambah Kategori</Button>
             </form>
             <ul className="divide-y divide-border">
@@ -445,13 +448,13 @@ function SettingsPage() {
                     </span>
                     <h3 className="text-sm font-bold text-foreground mt-0.5">{o.name}</h3>
                   </div>
-                  <button
+                  <Button variant="unstyled" size="unstyled"
                     type="button"
                     onClick={() => openEditOutlet(o)}
                     className="inline-flex items-center gap-1 rounded-lg border border-border px-2.5 py-1 text-xs font-semibold text-foreground hover:bg-muted cursor-pointer"
                   >
                     <Edit3 size={12} /> Ubah
-                  </button>
+                  </Button>
                 </div>
                 <p className="text-xs text-muted-foreground">{o.address}</p>
                 <div className="flex flex-wrap gap-3 pt-1 text-xs text-muted-foreground font-mono tabular-nums">
@@ -477,7 +480,7 @@ function SettingsPage() {
             <DialogTitle>Ubah Kategori</DialogTitle>
             <DialogDescription>Ganti nama kategori produk.</DialogDescription>
           </DialogHeader>
-          <input value={editingCategory?.name ?? ""} onChange={(e) => editingCategory && setEditingCategory({ ...editingCategory, name: e.target.value })} aria-label="Nama kategori" className="w-full rounded-xl border border-border bg-transparent px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+          <Input value={editingCategory?.name ?? ""} onChange={(e) => editingCategory && setEditingCategory({ ...editingCategory, name: e.target.value })} aria-label="Nama kategori" className="w-full rounded-xl border border-border bg-transparent px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
           <DialogFooter>
             <Button variant="outline" className="cursor-pointer" onClick={() => setEditingCategory(null)}>Batal</Button>
             <Button className="cursor-pointer" onClick={() => { if (editingCategory?.name.trim()) { handleCategory("PUT", editingCategory.id, editingCategory.name.trim()); setEditingCategory(null); } }}>Simpan</Button>
@@ -508,33 +511,33 @@ function SettingsPage() {
           >
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold text-foreground">Tambah Pengguna Baru</h3>
-              <button type="button" onClick={() => setShowCreateUser(false)} aria-label="Tutup modal tambah pengguna" className="size-9 rounded-lg flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <Button variant="unstyled" size="unstyled" type="button" onClick={() => setShowCreateUser(false)} aria-label="Tutup modal tambah pengguna" className="size-9 rounded-lg flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <X size={16} aria-hidden="true" />
-              </button>
+              </Button>
             </div>
             <div className="space-y-3 text-xs">
-              <label className="block space-y-1">
+              <Label className="block space-y-1">
                 <span className="font-semibold text-foreground">Nama Lengkap</span>
-                <input
+                <Input
                   required
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                   className="w-full rounded-xl border border-border bg-transparent px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus:border-zinc-900 dark:focus:border-border"
                 />
-              </label>
-              <label className="block space-y-1">
+              </Label>
+              <Label className="block space-y-1">
                 <span className="font-semibold text-foreground">Email</span>
-                <input
+                <Input
                   required
                   type="email"
                   value={newEmail}
                   onChange={(e) => setNewEmail(e.target.value)}
                   className="w-full rounded-xl border border-border bg-transparent px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus:border-zinc-900 dark:focus:border-border"
                 />
-              </label>
-              <label className="block space-y-1">
+              </Label>
+              <Label className="block space-y-1">
                 <span className="font-semibold text-foreground">Password</span>
-                <input
+                <Input
                   required
                   minLength={6}
                   type="password"
@@ -542,41 +545,41 @@ function SettingsPage() {
                   onChange={(e) => setNewPassword(e.target.value)}
                   className="w-full rounded-xl border border-border bg-transparent px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus:border-zinc-900 dark:focus:border-border"
                 />
-              </label>
-              <label className="block space-y-1">
+              </Label>
+              <Label className="block space-y-1">
                 <span className="font-semibold text-foreground">Peran RBAC</span>
                 <AppSelect value={newRole} ariaLabel="Peran RBAC" onValueChange={(v) => setNewRole(v as AdminUser["role"])} options={[{value:"OWNER",label:"Pemilik / Admin (OWNER)"},{value:"WAREHOUSE",label:"Gudang Toko 1 (WAREHOUSE)"},{value:"CASHIER",label:"Kasir POS (CASHIER)"},{value:"BRANCH_STAFF",label:"Petugas Toko 2 (BRANCH_STAFF)"},{value:"CUSTOMER",label:"Pelanggan Online (CUSTOMER)"}]} className="w-full rounded-xl" />
-              </label>
+              </Label>
               {newRole === "CASHIER" && (
-                <label className="block space-y-1">
+                <Label className="block space-y-1">
                   <span className="font-semibold text-foreground">Gerai Penempatan Kasir</span>
                   <AppSelect value={newOutletId} ariaLabel="Gerai penempatan kasir" onValueChange={setNewOutletId} options={[{value:"toko-1",label:"Toko 1 (Pusat & Gudang)"},{value:"toko-2",label:"Toko 2 (Cabang Satelit)"}]} className="w-full rounded-xl" />
-                </label>
+                </Label>
               )}
-              <label className="block space-y-1">
+              <Label className="block space-y-1">
                 <span className="font-semibold text-foreground">No. WhatsApp / HP (Opsional)</span>
-                <input
+                <Input
                   value={newPhone}
                   onChange={(e) => setNewPhone(e.target.value)}
                   className="w-full rounded-xl border border-border bg-transparent px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 />
-              </label>
+              </Label>
             </div>
             <div className="flex justify-end gap-2 pt-2">
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={() => setShowCreateUser(false)}
                 className="rounded-xl border border-border px-3.5 py-2 text-xs font-semibold cursor-pointer"
               >
                 Batal
-              </button>
-              <button
+              </Button>
+              <Button variant="unstyled" size="unstyled"
                 type="submit"
                 disabled={submitting}
                 className="rounded-xl bg-primary text-primary-foreground px-4 py-2 text-xs font-semibold disabled:opacity-50 cursor-pointer"
               >
                 {submitting ? "Menyimpan..." : "Simpan Pengguna"}
-              </button>
+              </Button>
             </div>
           </form>
         </div>
@@ -593,33 +596,33 @@ function SettingsPage() {
               <h3 className="text-sm font-bold text-foreground">
                 Ubah Gerai: {editingOutlet.name}
               </h3>
-              <button type="button" onClick={() => setEditingOutlet(null)} aria-label="Tutup modal ubah gerai" className="size-9 rounded-lg flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <Button variant="unstyled" size="unstyled" type="button" onClick={() => setEditingOutlet(null)} aria-label="Tutup modal ubah gerai" className="size-9 rounded-lg flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <X size={16} aria-hidden="true" />
-              </button>
+              </Button>
             </div>
             <div className="space-y-3 text-xs">
-              <label className="block space-y-1">
+              <Label className="block space-y-1">
                 <span className="font-semibold text-foreground">Alamat Lengkap</span>
-                <input
+                <Input
                   required
                   value={outletAddress}
                   onChange={(e) => setOutletAddress(e.target.value)}
                   className="w-full rounded-xl border border-border bg-transparent px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 />
-              </label>
-              <label className="block space-y-1">
+              </Label>
+              <Label className="block space-y-1">
                 <span className="font-semibold text-foreground">WhatsApp Resmi (format 628...)</span>
-                <input
+                <Input
                   required
                   value={outletWhatsapp}
                   onChange={(e) => setOutletWhatsapp(e.target.value)}
                   className="w-full rounded-xl border border-border bg-transparent px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring font-mono"
                 />
-              </label>
+              </Label>
               <div className="grid grid-cols-2 gap-2">
-                <label className="block space-y-1">
+                <Label className="block space-y-1">
                   <span className="font-semibold text-foreground">Latitude</span>
-                  <input
+                  <Input
                     required
                     type="number"
                     step="any"
@@ -627,10 +630,10 @@ function SettingsPage() {
                     onChange={(e) => setOutletLat(e.target.value)}
                     className="w-full rounded-xl border border-border bg-transparent px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring font-mono"
                   />
-                </label>
-                <label className="block space-y-1">
+                </Label>
+                <Label className="block space-y-1">
                   <span className="font-semibold text-foreground">Longitude</span>
-                  <input
+                  <Input
                     required
                     type="number"
                     step="any"
@@ -638,11 +641,11 @@ function SettingsPage() {
                     onChange={(e) => setOutletLng(e.target.value)}
                     className="w-full rounded-xl border border-border bg-transparent px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring font-mono"
                   />
-                </label>
+                </Label>
               </div>
-              <label className="block space-y-1">
+              <Label className="block space-y-1">
                 <span className="font-semibold text-foreground">Radius Delivery Maksimal (km)</span>
-                <input
+                <Input
                   required
                   type="number"
                   step="0.5"
@@ -652,23 +655,23 @@ function SettingsPage() {
                   onChange={(e) => setOutletRadius(e.target.value)}
                   className="w-full rounded-xl border border-border bg-transparent px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring font-mono"
                 />
-              </label>
+              </Label>
             </div>
             <div className="flex justify-end gap-2 pt-2">
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={() => setEditingOutlet(null)}
                 className="rounded-xl border border-border px-3.5 py-2 text-xs font-semibold cursor-pointer"
               >
                 Batal
-              </button>
-              <button
+              </Button>
+              <Button variant="unstyled" size="unstyled"
                 type="submit"
                 disabled={submitting}
                 className="rounded-xl bg-primary text-primary-foreground px-4 py-2 text-xs font-semibold disabled:opacity-50 cursor-pointer"
               >
                 {submitting ? "Menyimpan..." : "Simpan Gerai"}
-              </button>
+              </Button>
             </div>
           </form>
         </div>
