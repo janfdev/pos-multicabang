@@ -70,7 +70,7 @@ export function SalesTrendChart({
             className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
               breakdown === "outlet"
                 ? "bg-card text-foreground shadow-2xs"
-                : "text-muted-foreground hover:text-foreground dark:text-muted-foreground"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             Toko 1 vs Toko 2
@@ -81,7 +81,7 @@ export function SalesTrendChart({
             className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
               breakdown === "channel"
                 ? "bg-card text-foreground shadow-2xs"
-                : "text-muted-foreground hover:text-foreground dark:text-muted-foreground"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             POS Offline vs Online
