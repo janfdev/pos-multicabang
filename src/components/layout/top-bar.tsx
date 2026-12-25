@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { Button } from '@/components/ui/button';
 import { Link, useLocation } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "motion/react";
 import { Bell, ShoppingBag, ArrowRight, UserCheck, Menu } from '@/components/icons';
@@ -9,7 +10,6 @@ import { useOnlineOrderAlerts } from "@/lib/useOnlineOrderAlerts";
 import { getSidebarConfig } from "./sidebar";
 import { ThemeSwitch } from "@/components/ui/theme-switch";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 
 export function TopBar({
   title,
@@ -80,7 +80,7 @@ export function TopBar({
 
           {/* Live Online Order Notification Bell */}
           <div className="relative">
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => setNotifOpen((prev) => !prev)}
               aria-label="Notifikasi Pesanan Online Masuk"
@@ -93,7 +93,7 @@ export function TopBar({
                   {pendingCount}
                 </span>
               )}
-            </button>
+            </Button>
 
             <AnimatePresence>
               {notifOpen && (
