@@ -220,7 +220,7 @@ function InventoryPage() {
               onClick={() => setScope('TOKO_1')}
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
                 scope === 'TOKO_1'
-                  ? 'bg-card text-foreground dark:text-muted-foreground shadow-xs font-bold'
+                  ? 'bg-card text-foreground shadow-xs font-bold'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -233,7 +233,7 @@ function InventoryPage() {
               onClick={() => setScope('TOKO_2')}
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
                 scope === 'TOKO_2'
-                  ? 'bg-card text-foreground dark:text-muted-foreground shadow-xs font-bold'
+                  ? 'bg-card text-foreground shadow-xs font-bold'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -431,7 +431,7 @@ function InventoryPage() {
               ) : loadError && data.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={7} className="p-10 text-center space-y-3">
-                    <p className="text-xs font-semibold text-destructive dark:text-destructive">{loadError}</p>
+                    <p className="text-xs font-semibold text-destructive">{loadError}</p>
                     <Button variant="unstyled" size="unstyled"
                       type="button"
                       onClick={loadMonitoring}
@@ -660,12 +660,12 @@ function InventoryPage() {
                           <TableCell className="p-3.5 text-center">
                             {isT2Low ? (
                               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-muted text-foreground border border-border">
-                                <AlertTriangle className="size-3 text-foreground dark:text-muted-foreground" />
+                                <AlertTriangle className="size-3 text-foreground" />
                                 <span>Minta Tambah</span>
                               </span>
                             ) : (
                               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-muted text-foreground border border-border">
-                                <CheckCircle2 className="size-3 text-foreground dark:text-muted-foreground" />
+                                <CheckCircle2 className="size-3 text-foreground" />
                                 <span>Aman</span>
                               </span>
                             )}
