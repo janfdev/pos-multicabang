@@ -374,9 +374,9 @@ export function ProductDetailPage() {
 
                 <div className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-card/95 text-foreground backdrop-blur-md shadow-2xs border border-border">
                   {product.outletId === 'toko-1' ? (
-                    <Building2 className="size-3.5 text-foreground dark:text-muted-foreground" />
+                    <Building2 className="size-3.5 text-foreground" />
                   ) : (
-                    <Store className="size-3.5 text-foreground dark:text-muted-foreground" />
+                    <Store className="size-3.5 text-foreground" />
                   )}
                   <span>{product.outletId === 'toko-1' ? 'Toko 1 (Pusat)' : 'Toko 2 (Cabang)'}</span>
                 </div>
@@ -452,7 +452,7 @@ export function ProductDetailPage() {
                     {product.soldCount}+ Transaksi Terjual
                   </span>
                   <span className="text-muted-foreground">&bull;</span>
-                  <span className="text-foreground dark:text-muted-foreground font-bold">
+                  <span className="text-foreground font-bold">
                     Kategori: {product.category}
                   </span>
                 </div>
@@ -461,11 +461,11 @@ export function ProductDetailPage() {
               {/* Price Banner */}
               <div className="p-4 bg-muted rounded-2xl border border-border flex items-center justify-between">
                 <div>
-                  <span className="text-xs text-foreground dark:text-muted-foreground uppercase tracking-wider font-bold block">
+                  <span className="text-xs text-foreground uppercase tracking-wider font-bold block">
                     Harga Grosir Resmi
                   </span>
                   <div className="flex items-baseline gap-1 mt-0.5">
-                    <span className="font-mono font-black text-2xl sm:text-3xl text-foreground dark:text-muted-foreground">
+                    <span className="font-mono font-black text-2xl sm:text-3xl text-foreground">
                       {formatRupiah(product.sellingPrice)}
                     </span>
                     <span className="text-xs text-muted-foreground font-mono font-semibold">
@@ -478,7 +478,7 @@ export function ProductDetailPage() {
                   <span
                     className={`font-mono text-xs font-bold px-2 py-0.5 rounded-lg ${
                       isOutOfStock
-                        ? 'bg-destructive text-destructive'
+                        ? 'bg-destructive text-destructive-foreground'
                         : 'bg-muted text-foreground'
                     }`}
                   >
@@ -501,7 +501,7 @@ export function ProductDetailPage() {
                     }}
                     className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                       selectedOutletFulfillment === 'toko-1'
-                        ? 'border-border bg-muted dark:bg-muted shadow-2xs'
+                        ? 'border-border bg-muted shadow-2xs'
                         : 'border-border hover:bg-muted'
                     }`}
                   >
@@ -525,7 +525,7 @@ export function ProductDetailPage() {
                     }}
                     className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                       selectedOutletFulfillment === 'toko-2'
-                        ? 'border-border bg-muted dark:bg-muted shadow-2xs'
+                        ? 'border-border bg-muted shadow-2xs'
                         : 'border-border hover:bg-muted'
                     }`}
                   >
@@ -665,7 +665,7 @@ export function ProductDetailPage() {
               <h3 className="font-extrabold text-sm text-foreground">
                 Produk Sejenis Lainnya ({product.category})
               </h3>
-              <Link to="/shop" className="text-xs text-foreground dark:text-muted-foreground font-bold hover:underline">
+              <Link to="/shop" className="text-xs text-foreground font-bold hover:underline">
                 Lihat Semua &rarr;
               </Link>
             </div>
@@ -688,7 +688,7 @@ export function ProductDetailPage() {
                     <p className="font-bold text-xs text-foreground truncate group-hover:text-foreground transition-colors">
                       {rel.name}
                     </p>
-                    <p className="font-mono font-extrabold text-xs text-foreground dark:text-muted-foreground mt-0.5">
+                    <p className="font-mono font-extrabold text-xs text-foreground mt-0.5">
                       {formatRupiah(rel.sellingPrice)}
                     </p>
                     <span className="text-xs text-muted-foreground block mt-0.5">
@@ -742,7 +742,7 @@ export function ProductDetailPage() {
               {/* Drawer Content */}
               <div className="flex-1 overflow-y-auto p-4 space-y-4 text-xs">
                 {checkoutError && (
-                  <div className="p-3 bg-destructive border border-destructive/40 rounded-2xl text-destructive dark:text-destructive font-semibold flex items-center gap-2 text-xs">
+                  <div className="p-3 bg-destructive border border-destructive/40 rounded-2xl text-destructive-foreground font-semibold flex items-center gap-2 text-xs">
                     <AlertCircle className="size-4 text-destructive shrink-0" />
                     <span>{checkoutError}</span>
                   </div>
@@ -816,7 +816,7 @@ export function ProductDetailPage() {
                           type="button"
                           aria-label={`Hapus ${item.name} dari keranjang`}
                           onClick={() => cartStore.removeItem(item.productId)}
-                          className="size-10 rounded-lg text-destructive dark:text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          className="size-10 rounded-lg text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           <Trash2 className="size-3.5" aria-hidden="true" />
                         </Button>
@@ -1048,7 +1048,7 @@ export function ProductDetailPage() {
                 </div>
                 <div className="flex justify-between border-t border-border pt-1.5">
                   <span className="text-muted-foreground font-sans">Total Tagihan:</span>
-                  <span className="font-extrabold text-foreground dark:text-muted-foreground">
+                  <span className="font-extrabold text-foreground">
                     {formatRupiah(completedOrder.totalAmount)}
                   </span>
                 </div>
