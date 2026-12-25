@@ -589,7 +589,7 @@ export default function LiveTrackingModule({
                   type="button"
                   onClick={() => setActiveShipmentDetail(null)}
                   aria-label="Tutup detail pengiriman"
-                  className="flex size-7 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground transition-colors cursor-pointer"
+                  className="flex size-7 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
                 >
                   <X size={16} aria-hidden="true" />
                 </Button>
@@ -645,7 +645,7 @@ export default function LiveTrackingModule({
                     <p className="text-xs text-muted-foreground mt-0.5">
                       {activeShipmentDetail.courierVehicle}
                     </p>
-                    <p className="text-xs text-foreground dark:text-muted-foreground font-mono font-bold mt-1">
+                    <p className="text-xs text-foreground font-mono font-bold mt-1">
                       Telp: {activeShipmentDetail.courierPhone}
                     </p>
                   </div>
@@ -712,7 +712,7 @@ export default function LiveTrackingModule({
                     )}%20konfirmasi%20pengiriman%20${activeShipmentDetail.trackingNo}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="h-8.5 rounded-lg border border-border bg-muted px-3 text-xs font-semibold text-foreground hover:bg-muted dark:bg-muted dark:text-muted-foreground dark:border-border inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="h-8.5 rounded-lg border border-border bg-muted px-3 text-xs font-semibold text-foreground hover:bg-muted dark:text-muted-foreground dark:border-border inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <MessageCircle size={14} />
                     <span>WhatsApp Driver</span>
@@ -789,7 +789,7 @@ export default function LiveTrackingModule({
                   type="button"
                   onClick={() => setSelectedForPrint(null)}
                   aria-label="Tutup pratinjau surat jalan"
-                  className="flex size-7 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground transition-colors cursor-pointer"
+                  className="flex size-7 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
                 >
                   <X size={16} aria-hidden="true" />
                 </Button>
@@ -922,7 +922,7 @@ export default function LiveTrackingModule({
                   type="button"
                   onClick={() => setIsCreateModalOpen(false)}
                   aria-label="Tutup dialog surat jalan"
-                  className="flex size-7 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground transition-colors cursor-pointer"
+                  className="flex size-7 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
                 >
                   <X size={16} aria-hidden="true" />
                 </Button>
