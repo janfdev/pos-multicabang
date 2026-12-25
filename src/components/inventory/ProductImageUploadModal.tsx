@@ -144,14 +144,14 @@ export function ProductImageUploadModal({
             </Button>
 
             {error && (
-              <div className="p-3 rounded-xl bg-destructive/10 dark:bg-destructive/10 border border-destructive/40 dark:border-destructive/40 text-xs text-destructive dark:text-destructive font-semibold flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-destructive/10 border border-destructive/40 text-xs text-destructive font-semibold flex items-center gap-2">
                 <AlertTriangle className="size-4 shrink-0" />
                 <span>{error}</span>
               </div>
             )}
 
             {successMsg && (
-              <div className="p-3 rounded-xl bg-muted dark:bg-muted border border-border dark:border-border text-xs text-foreground dark:text-muted-foreground font-semibold flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-muted border border-border text-xs text-foreground font-semibold flex items-center gap-2">
                 <CheckCircle2 className="size-4 shrink-0" />
                 <span>{successMsg}</span>
               </div>
