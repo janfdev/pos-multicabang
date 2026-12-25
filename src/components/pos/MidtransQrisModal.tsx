@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { AppDialog } from '@/components/ui/app-dialog';
+import { motion } from 'motion/react';
 import QRCode from 'qrcode';
 import { QrCode, X, CheckCircle2, ShieldCheck, RefreshCw, AlertCircle, Clock, Lock } from '@/components/icons';
 import { playBeep } from '@/lib/audio';
@@ -182,8 +183,7 @@ export function MidtransQrisModal({
   const formatRupiah = (val: number) => `Rp ${(val || 0).toLocaleString('id-ID')}`;
 
   return (
-    <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <AppDialog open onClose={onClose} title="Pembayaran QRIS">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -333,7 +333,6 @@ export function MidtransQrisModal({
             </button>
           </div>
         </motion.div>
-      </div>
-    </AnimatePresence>
+      </AppDialog>
   );
 }
