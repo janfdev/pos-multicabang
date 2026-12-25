@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button } from '@/components/ui/button';
 import { AppDialog } from '@/components/ui/app-dialog';
 import { Printer, X, Check, Copy } from '@/components/icons';
 
@@ -118,7 +119,7 @@ KEMBALI  : Rp ${order.cashChange.toLocaleString('id-ID')}
           <div className="flex items-center gap-1.5">
             {/* Paper selector */}
             <div className="flex bg-muted p-0.5 rounded-lg text-xs font-bold border border-border">
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={() => setPaperWidth('58mm')}
                 className={`px-2 py-1 rounded-md transition-all cursor-pointer ${
@@ -128,8 +129,8 @@ KEMBALI  : Rp ${order.cashChange.toLocaleString('id-ID')}
                 }`}
               >
                 58mm
-              </button>
-              <button
+              </Button>
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={() => setPaperWidth('80mm')}
                 className={`px-2 py-1 rounded-md transition-all cursor-pointer ${
@@ -139,17 +140,17 @@ KEMBALI  : Rp ${order.cashChange.toLocaleString('id-ID')}
                 }`}
               >
                 80mm
-              </button>
+              </Button>
             </div>
 
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={onClose}
               aria-label="Tutup preview struk"
               className="size-9 flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <X className="size-4" aria-hidden="true" />
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -241,23 +242,23 @@ KEMBALI  : Rp ${order.cashChange.toLocaleString('id-ID')}
 
         {/* Action Buttons */}
         <div className="p-4 border-t border-border bg-card flex gap-2">
-          <button
+          <Button variant="unstyled" size="unstyled"
             type="button"
             onClick={handleCopyText}
             className="flex-1 py-2.5 px-3 rounded-xl border border-border text-foreground font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-muted cursor-pointer"
           >
             {copied ? <Check className="size-3.5 text-foreground" /> : <Copy className="size-3.5" />}
             <span>{copied ? 'Tersalin!' : 'Salin Teks'}</span>
-          </button>
+          </Button>
 
-          <button
+          <Button variant="unstyled" size="unstyled"
             type="button"
             onClick={handlePrint}
             className="flex-1 py-2.5 px-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs cursor-pointer active:scale-98"
           >
             <Printer className="size-3.5" />
             <span>Cetak Thermal ({paperWidth})</span>
-          </button>
+          </Button>
         </div>
       </div>
     </AppDialog>
