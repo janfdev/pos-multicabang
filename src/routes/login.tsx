@@ -1,4 +1,6 @@
 import { createFileRoute, useNavigate, Link } from '@tanstack/react-router';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
 import { useState } from 'react';
 import {
   Store,
@@ -196,20 +198,20 @@ function LoginPage() {
                     </div>
 
                     <div className="flex items-center justify-end gap-1.5 pt-1.5 border-t border-border">
-                      <button
+                      <Button variant="unstyled" size="unstyled"
                         type="button"
                         onClick={() => handleApplyAutoFill(acc)}
                         className="px-2.5 py-1 rounded-lg border border-border text-xs font-semibold text-foreground hover:bg-muted cursor-pointer transition-colors"
                       >
                         Auto-Fill
-                      </button>
-                      <button
+                      </Button>
+                      <Button variant="unstyled" size="unstyled"
                         type="button"
                         onClick={() => handleQuickLogin(acc)}
                         className="px-3 py-1 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-bold shadow-xs cursor-pointer transition-colors"
                       >
                         Masuk Langsung &rarr;
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 );
@@ -244,10 +246,10 @@ function LoginPage() {
             {authTab === 'register' && (
               <>
                 <div className="space-y-1">
-                  <label className="font-semibold text-foreground block">
+                  <Label className="font-semibold text-foreground block">
                     Nama Lengkap *
-                  </label>
-                  <input
+                  </Label>
+                  <Input
                     required
                     value={regName}
                     onChange={(e) => setRegName(e.target.value)}
@@ -256,10 +258,10 @@ function LoginPage() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="font-semibold text-foreground block">
+                  <Label className="font-semibold text-foreground block">
                     Nomor WhatsApp *
-                  </label>
-                  <input
+                  </Label>
+                  <Input
                     required
                     type="tel"
                     value={regWhatsapp}
@@ -269,35 +271,35 @@ function LoginPage() {
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <label className="space-y-1">
+                  <Label className="space-y-1">
                     <span className="font-semibold text-foreground block">Alamat (Opsional)</span>
-                    <input
+                    <Input
                       value={regAddress}
                       onChange={(e) => setRegAddress(e.target.value)}
                       placeholder="Jl. Pemuda No. 10"
                       className="w-full bg-muted border border-border rounded-xl px-3 py-2 text-xs"
                     />
-                  </label>
-                  <label className="space-y-1">
+                  </Label>
+                  <Label className="space-y-1">
                     <span className="font-semibold text-foreground block">Patokan (Opsional)</span>
-                    <input
+                    <Input
                       value={regLandmark}
                       onChange={(e) => setRegLandmark(e.target.value)}
                       placeholder="Sebelah Minimarket"
                       className="w-full bg-muted border border-border rounded-xl px-3 py-2 text-xs"
                     />
-                  </label>
+                  </Label>
                 </div>
               </>
             )}
 
             <div className="space-y-1">
-              <label htmlFor="login-email" className="font-semibold text-foreground block">
+              <Label htmlFor="login-email" className="font-semibold text-foreground block">
                 Email Pengguna
-              </label>
+              </Label>
               <div className="relative">
                 <Mail className="size-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
-                <input
+                <Input
                   id="login-email"
                   name="email"
                   type="email"
@@ -312,12 +314,12 @@ function LoginPage() {
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="login-password" className="font-semibold text-foreground block">
+              <Label htmlFor="login-password" className="font-semibold text-foreground block">
                 Kata Sandi
-              </label>
+              </Label>
               <div className="relative">
                 <Lock className="size-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
-                <input
+                <Input
                   id="login-password"
                   name="password"
                   type={showPassword ? 'text' : 'password'}
@@ -328,14 +330,14 @@ function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full bg-muted border border-border rounded-xl pl-10 pr-10 py-2.5 text-base sm:text-xs text-foreground placeholder:text-muted-foreground dark:placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border transition-colors font-mono"
                 />
-                <button
+                <Button variant="unstyled" size="unstyled"
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground dark:text-muted-foreground cursor-pointer rounded-md p-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
                 >
                   {showPassword ? <EyeOff className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
-                </button>
+                </Button>
               </div>
             </div>
 
