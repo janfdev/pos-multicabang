@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { MapPin, Navigation, Search, Loader2 } from '@/components/icons';
 
 interface LeafletPinPickerProps {
@@ -131,14 +133,14 @@ export function LeafletPinPicker({ latitude, longitude, onChange }: LeafletPinPi
     <div className="space-y-2 rounded-xl border border-border p-2.5 bg-muted">
       <div className="flex flex-wrap gap-1.5">
         <div className="flex flex-1 min-w-[180px] gap-1">
-          <input
+          <Input
             type="text"
             value={addressQuery}
             onChange={(e) => setAddressQuery(e.target.value)}
             placeholder="Cari jalan / daerah di Cirebon..."
             className="flex-1 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
-          <button
+          <Button variant="unstyled" size="unstyled"
             type="button"
             onClick={handleGeocodeSearch}
             disabled={searching}
@@ -146,9 +148,9 @@ export function LeafletPinPicker({ latitude, longitude, onChange }: LeafletPinPi
           >
             {searching ? <Loader2 className="size-3 animate-spin" /> : <Search className="size-3" />}
             Cari
-          </button>
+          </Button>
         </div>
-        <button
+        <Button variant="unstyled" size="unstyled"
           type="button"
           onClick={handleUseGps}
           disabled={locating}
@@ -156,7 +158,7 @@ export function LeafletPinPicker({ latitude, longitude, onChange }: LeafletPinPi
         >
           {locating ? <Loader2 className="size-3 animate-spin" /> : <Navigation className="size-3" />}
           GPS Saya
-        </button>
+        </Button>
       </div>
 
       {geoError && <p className="text-xs text-destructive dark:text-destructive">{geoError}</p>}
