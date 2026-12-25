@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence, type Variants } from "motion/react";
 import {
@@ -321,14 +323,14 @@ export function Sidebar({
             </div>
           </div>
           {onCloseMobile && (
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={onCloseMobile}
               aria-label="Tutup menu navigasi"
               className="lg:hidden flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
             >
               <X size={16} aria-hidden="true" />
-            </button>
+            </Button>
           )}
         </div>
 
@@ -355,7 +357,7 @@ export function Sidebar({
             size={14}
             className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
           />
-          <input
+          <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari menu..."
@@ -363,14 +365,14 @@ export function Sidebar({
             className="w-full rounded-lg bg-muted py-1.5 pl-8 pr-7 text-base sm:text-xs text-foreground placeholder:text-muted-foreground dark:placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
           />
           {search && (
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => setSearch("")}
               aria-label="Hapus pencarian"
               className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-muted-foreground hover:text-foreground cursor-pointer"
             >
               <X size={12} />
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -455,7 +457,7 @@ export function Sidebar({
           </div>
         </div>
 
-        <button
+        <Button variant="unstyled" size="unstyled"
           type="button"
           disabled={loggingOut}
           onClick={handleLogout}
@@ -463,7 +465,7 @@ export function Sidebar({
         >
           <LogOut size={13} />
           <span>{loggingOut ? "Keluar..." : "Keluar Akun"}</span>
-        </button>
+        </Button>
       </div>
     </div>
   );
