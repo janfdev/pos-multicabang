@@ -85,7 +85,7 @@ export function TopBar({
               onClick={() => setNotifOpen((prev) => !prev)}
               aria-label="Notifikasi Pesanan Online Masuk"
               title="Notifikasi Pesanan Online Masuk"
-              className="relative flex h-8.5 w-8.5 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground dark:text-muted-foreground cursor-pointer"
+              className="relative flex h-8.5 w-8.5 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
             >
               <Bell size={17} />
               {pendingCount > 0 && (
@@ -109,7 +109,7 @@ export function TopBar({
                       <ShoppingBag size={13} className="text-destructive" />
                       Antrean Pesanan Online
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-destructive text-destructive dark:text-destructive">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-destructive text-destructive-foreground">
                       {pendingCount} Menunggu
                     </span>
                   </div>
@@ -120,7 +120,7 @@ export function TopBar({
                         <span className="font-mono font-bold text-foreground">
                           {latestOrder.id}
                         </span>
-                        <span className="font-mono font-bold text-foreground dark:text-muted-foreground">
+                        <span className="font-mono font-bold text-foreground">
                           Rp {latestOrder.totalAmount.toLocaleString("id-ID")}
                         </span>
                       </div>
