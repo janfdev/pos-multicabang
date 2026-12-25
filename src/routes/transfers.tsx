@@ -1,4 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
 import { AppSelect } from "@/components/ui/app-select";
 import { useState, useEffect } from 'react';
 import {
@@ -327,7 +329,7 @@ function TransfersPage() {
           </p>
         </div>
 
-        <button
+        <Button variant="unstyled" size="unstyled"
           type="button"
           onClick={() => {
             setFormError(null);
@@ -337,7 +339,7 @@ function TransfersPage() {
         >
           <Plus className="size-4" />
           <span>Buat Mutasi / Retur Baru</span>
-        </button>
+        </Button>
       </div>
 
       {/* Filter Tabs */}
@@ -350,7 +352,7 @@ function TransfersPage() {
             { label: 'Selesai Diterima', value: 'RECEIVED' },
             { label: 'Ditolak / Dibatalkan', value: 'CANCELLED' },
           ].map((tab) => (
-            <button
+            <Button variant="unstyled" size="unstyled"
               key={tab.value}
               type="button"
               onClick={() => setStatusFilter(tab.value)}
@@ -361,7 +363,7 @@ function TransfersPage() {
               }`}
             >
               {tab.label}
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -377,13 +379,13 @@ function TransfersPage() {
         ) : loadError && transfers.length === 0 ? (
           <div className="p-10 text-center space-y-3 bg-card border border-destructive/40 dark:border-destructive/40 rounded-2xl shadow-xs">
             <p className="text-xs font-semibold text-destructive dark:text-destructive">{loadError}</p>
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={loadData}
               className="px-3.5 py-1.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold cursor-pointer"
             >
               Coba Lagi
-            </button>
+            </Button>
           </div>
         ) : filteredTransfers.length === 0 ? (
           <div className="p-12 text-center text-xs text-muted-foreground bg-card border border-border rounded-2xl shadow-xs">
@@ -672,14 +674,14 @@ function TransfersPage() {
                 </div>
               </div>
 
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={() => setDispatchModalTransfer(null)}
                 aria-label="Tutup modal kirim barang"
                 className="size-8 rounded-lg hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <X className="size-4" />
-              </button>
+              </Button>
             </div>
 
             <div className="space-y-3 text-xs">
@@ -691,8 +693,8 @@ function TransfersPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-foreground block">Nama Kurir / Petugas Ekspedisi *</label>
-                <input
+                <Label className="font-semibold text-foreground block">Nama Kurir / Petugas Ekspedisi *</Label>
+                <Input
                   type="text"
                   value={courierNameInput}
                   onChange={(e) => setCourierNameInput(e.target.value)}
@@ -703,16 +705,16 @@ function TransfersPage() {
               </div>
 
               <div className="space-y-2">
-                <label className="font-semibold text-foreground block">
+                <Label className="font-semibold text-foreground block">
                   Jumlah Dikirim (bisa disesuaikan sesuai stok siap kirim):
-                </label>
+                </Label>
                 {dispatchModalTransfer.items.map((it) => (
                   <div key={it.productId} className="flex items-center justify-between gap-2 rounded-xl border border-border p-2">
                     <div className="min-w-0">
                       <span className="font-semibold text-foreground block truncate">{it.productName}</span>
                       <span className="text-xs text-muted-foreground">Diminta: {it.qtyRequested}</span>
                     </div>
-                    <input
+                    <Input
                       type="number"
                       min={1}
                       aria-label={`Jumlah dikirim untuk ${it.productName}`}
@@ -737,21 +739,21 @@ function TransfersPage() {
               </p>
 
               <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
-                <button
+                <Button variant="unstyled" size="unstyled"
                   type="button"
                   onClick={() => setDispatchModalTransfer(null)}
                   className="px-3.5 py-2 rounded-xl border border-border font-medium text-muted-foreground hover:bg-muted cursor-pointer"
                 >
                   Batal
-                </button>
-                <button
+                </Button>
+                <Button variant="unstyled" size="unstyled"
                   type="button"
                   onClick={handleConfirmDispatch}
                   disabled={isDispatching}
                   className="px-4 py-2 rounded-xl bg-primary hover:bg-primary text-primary-foreground font-semibold shadow-xs cursor-pointer disabled:opacity-50 transition-colors"
                 >
                   {isDispatching ? 'Memproses...' : 'Kirim Sekarang'}
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -772,14 +774,14 @@ function TransfersPage() {
                   <p className="text-xs text-muted-foreground font-mono">ID: {rejectModalTransfer.id}</p>
                 </div>
               </div>
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={() => setRejectModalTransfer(null)}
                 aria-label="Tutup modal tolak mutasi"
                 className="size-9 rounded-lg hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <X className="size-4" aria-hidden="true" />
-              </button>
+              </Button>
             </div>
 
             <div className="space-y-3 text-xs">
@@ -789,10 +791,10 @@ function TransfersPage() {
                 </div>
               )}
               <div className="space-y-1">
-                <label className="font-semibold text-foreground block">
+                <Label className="font-semibold text-foreground block">
                   Alasan Penolakan (Wajib Diisi) *
-                </label>
-                <input
+                </Label>
+                <Input
                   type="text"
                   value={rejectReason}
                   onChange={(e) => setRejectReason(e.target.value)}
@@ -837,14 +839,14 @@ function TransfersPage() {
                   <p className="text-xs text-muted-foreground font-mono">ID: {receiveModalTransfer.id}</p>
                 </div>
               </div>
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={() => setReceiveModalTransfer(null)}
                 aria-label="Tutup modal konfirmasi terima barang"
                 className="size-9 rounded-lg hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <X className="size-4" aria-hidden="true" />
-              </button>
+              </Button>
             </div>
 
             <div className="space-y-3 text-xs">
@@ -869,7 +871,7 @@ function TransfersPage() {
                           <span className="font-semibold text-foreground block truncate">{it.productName}</span>
                           <span className="text-xs text-muted-foreground">Dikirim: {shipped}</span>
                         </div>
-                        <input
+                        <Input
                           type="number"
                           min={0}
                           max={shipped}
@@ -892,10 +894,10 @@ function TransfersPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-foreground block">
+                <Label className="font-semibold text-foreground block">
                   Catatan Penerimaan / Keterangan Selisih (Opsional)
-                </label>
-                <input
+                </Label>
+                <Input
                   type="text"
                   value={receiveNotes}
                   onChange={(e) => setReceiveNotes(e.target.value)}
@@ -938,14 +940,14 @@ function TransfersPage() {
                 </div>
               </div>
 
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={() => setIsModalOpen(false)}
                 aria-label="Tutup formulir mutasi stok"
                 className="size-9 rounded-lg hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <X className="size-4" aria-hidden="true" />
-              </button>
+              </Button>
             </div>
 
             {formError && (
@@ -959,26 +961,26 @@ function TransfersPage() {
               {/* Pilihan Arah Mutasi */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div className="space-y-1">
-                  <label className="font-semibold text-foreground block">Cabang Asal (Pengirim) *</label>
+                  <Label className="font-semibold text-foreground block">Cabang Asal (Pengirim) *</Label>
                   <AppSelect value={fromOutletId} ariaLabel="Cabang asal" onValueChange={(newFrom) => { setFromOutletId(newFrom); setToOutletId(newFrom === 'toko-1' ? 'toko-2' : 'toko-1'); setTransferType(newFrom === 'toko-1' ? 'RESTOCK' : 'RETURN'); }} options={[{value:'toko-1',label:'Toko 1 (Pusat & Gudang)'},{value:'toko-2',label:'Toko 2 (Cabang Satelit)'}]} className="w-full rounded-xl text-xs font-medium" />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-semibold text-foreground block">Cabang Tujuan (Penerima) *</label>
+                  <Label className="font-semibold text-foreground block">Cabang Tujuan (Penerima) *</Label>
                   <AppSelect value={toOutletId} ariaLabel="Cabang tujuan" onValueChange={(newTo) => { setToOutletId(newTo); setFromOutletId(newTo === 'toko-1' ? 'toko-2' : 'toko-1'); setTransferType(newTo === 'toko-2' ? 'RESTOCK' : 'RETURN'); }} options={[{value:'toko-2',label:'Toko 2 (Cabang Satelit)'},{value:'toko-1',label:'Toko 1 (Pusat & Gudang)'}]} className="w-full rounded-xl text-xs font-medium" />
                 </div>
               </div>
 
               {/* Tipe Mutasi */}
               <div className="space-y-1">
-                <label className="font-semibold text-foreground block">Tipe Mutasi *</label>
+                <Label className="font-semibold text-foreground block">Tipe Mutasi *</Label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   {[
                     { id: 'RESTOCK', label: 'Restock Pasokan' },
                     { id: 'RETURN', label: 'Retur Cacat/Exp' },
                     { id: 'REBALANCE', label: 'Relokasi Stok' },
                   ].map((t) => (
-                    <button
+                    <Button variant="unstyled" size="unstyled"
                       key={t.id}
                       type="button"
                       onClick={() => setTransferType(t.id as any)}
@@ -989,13 +991,13 @@ function TransfersPage() {
                       }`}
                     >
                       {t.label}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-foreground block">Pilih Barang yang Dimutasi *</label>
+                <Label className="font-semibold text-foreground block">Pilih Barang yang Dimutasi *</Label>
                 <AppSelect value={selectedProductId} ariaLabel="Pilih barang yang dimutasi" placeholder="-- Pilih Barang dari Master Katalog --" onValueChange={setSelectedProductId} options={products.map((row) => ({ value: row.product.id, label: `${row.product.name} (${row.product.sku}) — T1: ${row.toko1Stock} | T2: ${row.toko2Stock}` }))} className="w-full rounded-xl text-xs font-medium" />
               </div>
 
@@ -1022,8 +1024,8 @@ function TransfersPage() {
               )}
 
               <div className="space-y-1">
-                <label className="font-semibold text-foreground block">Jumlah yang Dimutasi (Pcs / Unit) *</label>
-                <input
+                <Label className="font-semibold text-foreground block">Jumlah yang Dimutasi (Pcs / Unit) *</Label>
+                <Input
                   type="number"
                   min="1"
                   value={requestQty}
@@ -1034,8 +1036,8 @@ function TransfersPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-foreground block">Catatan / Alasan Mutasi</label>
-                <input
+                <Label className="font-semibold text-foreground block">Catatan / Alasan Mutasi</Label>
+                <Input
                   type="text"
                   placeholder="Contoh: Retur kemasan penyok / Restock akhir pekan"
                   value={requestNotes}
@@ -1045,20 +1047,20 @@ function TransfersPage() {
               </div>
 
               <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
-                <button
+                <Button variant="unstyled" size="unstyled"
                   type="button"
                   onClick={() => setIsModalOpen(false)}
                   className="px-3.5 py-2 rounded-xl border border-border font-medium text-muted-foreground hover:bg-muted cursor-pointer"
                 >
                   Batal
-                </button>
-                <button
+                </Button>
+                <Button variant="unstyled" size="unstyled"
                   type="submit"
                   disabled={isSubmitting}
                   className="px-4 py-2 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 font-semibold shadow-xs cursor-pointer disabled:opacity-50 transition-colors"
                 >
                   {isSubmitting ? 'Mengirim Data...' : 'Ajukan Mutasi'}
-                </button>
+                </Button>
               </div>
             </form>
           </div>
