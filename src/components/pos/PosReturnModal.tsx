@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { AppDialog } from '@/components/ui/app-dialog';
 import { motion } from 'motion/react';
 import {
@@ -179,21 +181,21 @@ export function PosReturnModal({
                   </p>
                 </div>
               </div>
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={onClose}
                 aria-label="Tutup modal retur POS"
                 className="size-8 rounded-xl flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <X className="size-4" aria-hidden="true" />
-              </button>
+              </Button>
             </div>
 
             {/* Search & Calendar Date Filter */}
             <div className="px-5 py-3 bg-muted border-b border-border flex flex-wrap items-center gap-2">
               <div className="relative flex-1 min-w-[200px]">
                 <Search className="size-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
+                <Input
                   type="text"
                   placeholder="Cari nomor struk (TRX-...) atau nama barang..."
                   value={search}
@@ -330,7 +332,7 @@ export function PosReturnModal({
                           </div>
                           <div className="flex flex-wrap gap-1.5">
                             {QUICK_REASONS.map((r) => (
-                              <button
+                              <Button variant="unstyled" size="unstyled"
                                 key={r}
                                 type="button"
                                 onClick={() => setVoidReason(r)}
@@ -341,10 +343,10 @@ export function PosReturnModal({
                                 }`}
                               >
                                 {r}
-                              </button>
+                              </Button>
                             ))}
                           </div>
-                          <input
+                          <Input
                             type="text"
                             placeholder="Tulis alasan pembatalan / retur (wajib diisi)..."
                             value={voidReason}
@@ -352,7 +354,7 @@ export function PosReturnModal({
                             className="w-full bg-card border border-border rounded-xl px-3 py-2 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           />
                           <div className="flex items-center gap-2 justify-end">
-                            <button
+                            <Button variant="unstyled" size="unstyled"
                               type="button"
                               onClick={() => {
                                 setSelectedVoidId(null);
@@ -361,8 +363,8 @@ export function PosReturnModal({
                               className="px-3 py-1.5 rounded-xl border border-border text-xs font-semibold text-muted-foreground cursor-pointer"
                             >
                               Batal
-                            </button>
-                            <button
+                            </Button>
+                            <Button variant="unstyled" size="unstyled"
                               type="button"
                               disabled={submitting}
                               onClick={() => handleConfirmVoid(order.id)}
@@ -376,20 +378,20 @@ export function PosReturnModal({
                                     ? 'Proses Refund QRIS & Kembalikan Stok'
                                     : 'Konfirmasi Retur & Kembalikan Stok'}
                               </span>
-                            </button>
+                            </Button>
                           </div>
                         </div>
                       ) : (
                         <div className="flex items-center gap-2 pt-0.5">
-                          <button
+                          <Button variant="unstyled" size="unstyled"
                             type="button"
                             onClick={() => onPrintReceipt(order)}
                             className="flex-1 py-1.5 px-3 rounded-xl border border-border bg-card hover:bg-muted text-foreground text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                           >
                             <Printer className="size-3.5" />
                             <span>Cetak Ulang Struk</span>
-                          </button>
-                          <button
+                          </Button>
+                          <Button variant="unstyled" size="unstyled"
                             type="button"
                             onClick={() => {
                               setSelectedVoidId(order.id);
@@ -400,7 +402,7 @@ export function PosReturnModal({
                           >
                             <RotateCcw className="size-3.5" />
                             <span>Void / Retur Barang</span>
-                          </button>
+                          </Button>
                         </div>
                       )}
                     </div>
