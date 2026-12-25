@@ -65,10 +65,10 @@ interface AdminOutlet {
 }
 
 const ROLE_BADGE_MAP: Record<string, string> = {
-  OWNER: "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border-border dark:border-border",
-  WAREHOUSE: "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border-border dark:border-border",
-  CASHIER: "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border-border dark:border-border",
-  BRANCH_STAFF: "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border-border dark:border-border",
+  OWNER: "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border-border",
+  WAREHOUSE: "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border-border",
+  CASHIER: "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border-border",
+  BRANCH_STAFF: "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground border-border",
   CUSTOMER: "bg-muted text-foreground bg-card text-foreground border-border",
 };
 
@@ -250,13 +250,13 @@ function SettingsPage() {
     return (
       <DashboardLayout title="Pengaturan RBAC & Gerai">
         <div className="p-6 max-w-2xl mx-auto">
-          <div className="rounded-2xl border border-border dark:border-border bg-muted dark:bg-muted p-6 flex items-start gap-3">
+          <div className="rounded-2xl border border-border bg-muted p-6 flex items-start gap-3">
             <AlertTriangle className="size-5 text-foreground shrink-0 mt-0.5" />
             <div>
-              <h2 className="text-sm font-bold text-foreground dark:text-muted-foreground">
+              <h2 className="text-sm font-bold text-foreground">
                 Akses Dibatasi untuk Pemilik / Admin
               </h2>
-              <p className="text-xs text-foreground dark:text-muted-foreground mt-1">
+              <p className="text-xs text-foreground mt-1">
                 Hanya peran Pemilik/Admin (OWNER) yang dapat mengelola akun pengguna, peran RBAC, dan koordinat gerai.
               </p>
             </div>
@@ -284,7 +284,7 @@ function SettingsPage() {
     >
       <div className="p-4 sm:p-6 max-w-6xl mx-auto space-y-5">
         {notice && (
-          <div className="flex items-center justify-between rounded-xl border border-border dark:border-border bg-muted dark:bg-muted px-4 py-2.5 text-xs font-semibold text-foreground dark:text-muted-foreground">
+          <div className="flex items-center justify-between rounded-xl border border-border bg-muted px-4 py-2.5 text-xs font-semibold text-foreground">
             <span className="flex items-center gap-2">
               <CheckCircle2 size={14} />
               {notice}
@@ -296,7 +296,7 @@ function SettingsPage() {
         )}
 
         {error && (
-          <div className="flex items-center justify-between rounded-xl border border-destructive/40 dark:border-destructive/40 bg-destructive/10 dark:bg-destructive/10 px-4 py-3 text-xs font-semibold text-destructive dark:text-destructive">
+          <div className="flex items-center justify-between rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-xs font-semibold text-destructive">
             <span className="flex items-center gap-2">
               <AlertTriangle size={14} />
               {error}
@@ -304,7 +304,7 @@ function SettingsPage() {
             <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={loadData}
-              className="inline-flex items-center gap-1 rounded-lg border border-destructive/40 dark:border-destructive/40 px-2.5 py-1 text-xs font-bold hover:bg-destructive/10 dark:hover:bg-destructive/10 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-lg border border-destructive/40 px-2.5 py-1 text-xs font-bold hover:bg-destructive/10 dark:hover:bg-destructive/10 cursor-pointer"
             >
               <RefreshCw size={12} /> Coba Lagi
             </Button>
@@ -380,11 +380,11 @@ function SettingsPage() {
                       <TableCell className="py-3 px-4 text-foreground">{u.outletName}</TableCell>
                       <TableCell className="py-3 px-4">
                         {u.isActive ? (
-                          <span className="inline-flex items-center gap-1 text-foreground dark:text-muted-foreground font-semibold">
+                          <span className="inline-flex items-center gap-1 text-foreground font-semibold">
                             <CheckCircle2 size={13} /> Aktif
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-destructive dark:text-destructive font-semibold">
+                          <span className="inline-flex items-center gap-1 text-destructive font-semibold">
                             <XCircle size={13} /> Nonaktif
                           </span>
                         )}
