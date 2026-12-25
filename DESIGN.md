@@ -64,3 +64,5 @@ Diperbarui 24 Des 2026 atas keputusan Rizqi: hitam–putih saja.
 - [ ] Ikon dari `@/components/icons`
 - [ ] Light + dark + 360px dicek visual
 - [ ] `bun test` + typecheck hijau
+
+<!-- redeploy trigger 2026-12-25: textarea present, local build verified -->
