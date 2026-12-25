@@ -1,4 +1,8 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -286,7 +290,7 @@ export function ProductDetailPage() {
 
           <div className="flex items-center gap-2 shrink-0">
             {/* Cart Trigger */}
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => setIsCartOpen(true)}
               className="relative p-2 rounded-xl border border-border bg-card text-foreground hover:bg-muted cursor-pointer shadow-2xs transition-colors"
@@ -298,10 +302,10 @@ export function ProductDetailPage() {
                   {totalCartCount}
                 </span>
               )}
-            </button>
+            </Button>
 
             {/* Theme Toggle */}
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => {
                 const next = currentTheme === 'dark' ? 'light' : 'dark';
@@ -311,7 +315,7 @@ export function ProductDetailPage() {
               className="p-2 rounded-xl border border-border bg-card text-muted-foreground hover:bg-muted cursor-pointer transition-colors shadow-2xs"
             >
               {currentTheme === 'dark' ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
-            </button>
+            </Button>
 
             {/* Portal Kasir & Staf */}
             {currentUser ? (
@@ -455,7 +459,7 @@ export function ProductDetailPage() {
               </div>
 
               {/* Price Banner */}
-              <div className="p-4 bg-primary dark:bg-primary rounded-2xl border border-border flex items-center justify-between">
+              <div className="p-4 bg-muted rounded-2xl border border-border flex items-center justify-between">
                 <div>
                   <span className="text-xs text-foreground dark:text-muted-foreground uppercase tracking-wider font-bold block">
                     Harga Grosir Resmi
@@ -485,11 +489,11 @@ export function ProductDetailPage() {
 
               {/* Multi-Outlet Fulfillment Selector */}
               <div className="space-y-2 pt-1">
-                <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
+                <Label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
                   Pilih Cabang Pengambilan / Pemenuhan Stok:
-                </label>
+                </Label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                  <button
+                  <Button variant="unstyled" size="unstyled"
                     type="button"
                     onClick={() => {
                       setSelectedOutletFulfillment('toko-1');
@@ -511,9 +515,9 @@ export function ProductDetailPage() {
                     <p className="text-xs text-muted-foreground mt-1">
                       Jl. Pemuda No. 12 &bull; Stok: <strong className="font-mono text-foreground font-bold">{product.t1Stock} {product.unit}</strong>
                     </p>
-                  </button>
+                  </Button>
 
-                  <button
+                  <Button variant="unstyled" size="unstyled"
                     type="button"
                     onClick={() => {
                       setSelectedOutletFulfillment('toko-2');
@@ -535,7 +539,7 @@ export function ProductDetailPage() {
                     <p className="text-xs text-muted-foreground mt-1">
                       Jl. Kesambi No. 45 &bull; Stok: <strong className="font-mono text-foreground font-bold">{product.t2Stock} {product.unit}</strong>
                     </p>
-                  </button>
+                  </Button>
                 </div>
               </div>
 
@@ -546,7 +550,7 @@ export function ProductDetailPage() {
                     Jumlah Pembelian:
                   </span>
                   <div className="flex items-center gap-2 bg-card p-1 rounded-xl border border-border">
-                    <button
+                    <Button variant="unstyled" size="unstyled"
                       type="button"
                       disabled={buyQty <= 1}
                       aria-label="Kurangi jumlah pembelian"
@@ -554,11 +558,11 @@ export function ProductDetailPage() {
                       className="size-10 rounded-lg bg-muted flex items-center justify-center font-bold text-foreground hover:bg-muted cursor-pointer disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <Minus className="size-3.5" aria-hidden="true" />
-                    </button>
+                    </Button>
                     <span className="font-mono font-extrabold text-sm w-8 text-center text-foreground tabular-nums">
                       {buyQty}
                     </span>
-                    <button
+                    <Button variant="unstyled" size="unstyled"
                       type="button"
                       disabled={buyQty >= activeStock}
                       aria-label="Tambah jumlah pembelian"
@@ -566,7 +570,7 @@ export function ProductDetailPage() {
                       className="size-10 rounded-lg bg-muted flex items-center justify-center font-bold text-foreground hover:bg-muted cursor-pointer disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <Plus className="size-3.5" aria-hidden="true" />
-                    </button>
+                    </Button>
                   </div>
                 </div>
 
@@ -579,7 +583,7 @@ export function ProductDetailPage() {
 
                 {/* Action Buttons */}
                 <div className="grid grid-cols-2 gap-2.5 pt-1">
-                  <button
+                  <Button variant="unstyled" size="unstyled"
                     type="button"
                     disabled={isOutOfStock}
                     onClick={handleAddToCart}
@@ -587,9 +591,9 @@ export function ProductDetailPage() {
                   >
                     <Plus className="size-4" />
                     <span>+ Keranjang</span>
-                  </button>
+                  </Button>
 
-                  <button
+                  <Button variant="unstyled" size="unstyled"
                     type="button"
                     disabled={isOutOfStock}
                     onClick={handleDirectBuy}
@@ -597,11 +601,11 @@ export function ProductDetailPage() {
                   >
                     <ShoppingBag className="size-4" />
                     <span>Beli Sekarang</span>
-                  </button>
+                  </Button>
                 </div>
 
                 {addedToast && (
-                  <div className="p-2.5 bg-primary border border-border rounded-xl text-primary-foreground dark:text-muted-foreground text-xs font-semibold flex items-center gap-2 animate-in fade-in slide-in-from-top-1">
+                  <div className="p-2.5 bg-primary border border-border rounded-xl text-primary-foreground text-xs font-semibold flex items-center gap-2 animate-in fade-in slide-in-from-top-1">
                     <CheckCircle2 className="size-4 shrink-0" />
                     <span>{buyQty} {product.unit} berhasil ditambahkan ke keranjang belanja!</span>
                   </div>
@@ -725,14 +729,14 @@ export function ProductDetailPage() {
                   </div>
                 </div>
 
-                <button
+                <Button variant="unstyled" size="unstyled"
                   type="button"
                   onClick={() => setIsCartOpen(false)}
                   aria-label="Tutup keranjang belanja"
                   className="size-10 rounded-xl hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <X className="size-4" aria-hidden="true" />
-                </button>
+                </Button>
               </div>
 
               {/* Drawer Content */}
@@ -750,13 +754,13 @@ export function ProductDetailPage() {
                     <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                       Daftar Barang ({cart.length} SKU):
                     </span>
-                    <button
+                    <Button variant="unstyled" size="unstyled"
                       type="button"
                       onClick={() => cartStore.clearCart()}
                       className="text-xs text-destructive hover:underline cursor-pointer"
                     >
                       Kosongkan Keranjang
-                    </button>
+                    </Button>
                   </div>
 
                   {cart.map((item) => (
@@ -788,18 +792,18 @@ export function ProductDetailPage() {
                       </div>
 
                       <div className="flex items-center gap-1 shrink-0">
-                        <button
+                        <Button variant="unstyled" size="unstyled"
                           type="button"
                           aria-label={`Kurangi jumlah ${item.name}`}
                           onClick={() => cartStore.updateQty(item.productId, -1)}
                           className="size-10 rounded-lg bg-card border border-border flex items-center justify-center text-foreground font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           <Minus className="size-3.5" aria-hidden="true" />
-                        </button>
+                        </Button>
                         <span className="font-mono font-bold text-xs w-6 text-center text-foreground tabular-nums">
                           {item.qty}
                         </span>
-                        <button
+                        <Button variant="unstyled" size="unstyled"
                           type="button"
                           aria-label={`Tambah jumlah ${item.name}`}
                           disabled={item.qty >= item.maxStock}
@@ -807,15 +811,15 @@ export function ProductDetailPage() {
                           className="size-10 rounded-lg bg-card border border-border flex items-center justify-center text-foreground font-bold cursor-pointer disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           <Plus className="size-3.5" aria-hidden="true" />
-                        </button>
-                        <button
+                        </Button>
+                        <Button variant="unstyled" size="unstyled"
                           type="button"
                           aria-label={`Hapus ${item.name} dari keranjang`}
                           onClick={() => cartStore.removeItem(item.productId)}
                           className="size-10 rounded-lg text-destructive dark:text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           <Trash2 className="size-3.5" aria-hidden="true" />
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   ))}
@@ -825,11 +829,11 @@ export function ProductDetailPage() {
                 <form id="detail-checkout-form" onSubmit={handleCheckout} className="space-y-3.5 pt-2 border-t border-border">
                   {/* Fulfillment Type */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
+                    <Label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
                       Metode Pemenuhan:
-                    </label>
+                    </Label>
                     <div className="grid grid-cols-2 gap-2">
-                      <button
+                      <Button variant="unstyled" size="unstyled"
                         type="button"
                         onClick={() => setFulfillmentType('PICKUP')}
                         className={`p-2.5 rounded-2xl border text-xs font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
@@ -840,8 +844,8 @@ export function ProductDetailPage() {
                       >
                         <Store className="size-4" />
                         <span>Ambil di Toko (Pickup)</span>
-                      </button>
-                      <button
+                      </Button>
+                      <Button variant="unstyled" size="unstyled"
                         type="button"
                         onClick={() => setFulfillmentType('DELIVERY')}
                         className={`p-2.5 rounded-2xl border text-xs font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
@@ -852,19 +856,19 @@ export function ProductDetailPage() {
                       >
                         <Truck className="size-4" />
                         <span>Kirim Kurir (Delivery)</span>
-                      </button>
+                      </Button>
                     </div>
                   </div>
 
                   {/* Customer Info */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div className="space-y-1">
-                      <label className="text-xs font-bold text-muted-foreground">
+                      <Label className="text-xs font-bold text-muted-foreground">
                         Nama Pemesan *
-                      </label>
+                      </Label>
                       <div className="relative">
                         <User className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
-                        <input
+                        <Input
                           type="text"
                           required
                           placeholder="Ibu Siti / Bpk Budi"
@@ -876,12 +880,12 @@ export function ProductDetailPage() {
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-xs font-bold text-muted-foreground">
+                      <Label className="text-xs font-bold text-muted-foreground">
                         Nomor WhatsApp *
-                      </label>
+                      </Label>
                       <div className="relative">
                         <Phone className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
-                        <input
+                        <Input
                           type="tel"
                           required
                           placeholder="08123456789"
@@ -896,10 +900,10 @@ export function ProductDetailPage() {
                   {/* Delivery Address */}
                   {fulfillmentType === 'DELIVERY' && (
                     <div className="space-y-1">
-                      <label className="text-xs font-bold text-muted-foreground">
+                      <Label className="text-xs font-bold text-muted-foreground">
                         Alamat Lengkap Pengiriman *
-                      </label>
-                      <textarea
+                      </Label>
+                      <Textarea
                         required
                         rows={2}
                         placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, patokan lokasi..."
@@ -912,11 +916,11 @@ export function ProductDetailPage() {
 
                   {/* Payment Method */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
+                    <Label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
                       Metode Pembayaran:
-                    </label>
+                    </Label>
                     <div className="grid grid-cols-3 gap-1.5">
-                      <button
+                      <Button variant="unstyled" size="unstyled"
                         type="button"
                         onClick={() => setPaymentMethod('QRIS')}
                         className={`p-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
@@ -927,9 +931,9 @@ export function ProductDetailPage() {
                       >
                         <QrCode className="size-4" />
                         <span>QRIS Instan</span>
-                      </button>
+                      </Button>
 
-                      <button
+                      <Button variant="unstyled" size="unstyled"
                         type="button"
                         onClick={() => setPaymentMethod('TRANSFER')}
                         className={`p-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
@@ -940,9 +944,9 @@ export function ProductDetailPage() {
                       >
                         <CreditCard className="size-4" />
                         <span>Transfer Bank</span>
-                      </button>
+                      </Button>
 
-                      <button
+                      <Button variant="unstyled" size="unstyled"
                         type="button"
                         onClick={() => setPaymentMethod('CASH')}
                         className={`p-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
@@ -953,16 +957,16 @@ export function ProductDetailPage() {
                       >
                         <Banknote className="size-4" />
                         <span>Bayar Tunai</span>
-                      </button>
+                      </Button>
                     </div>
                   </div>
 
                   {/* Order Notes */}
                   <div className="space-y-1">
-                    <label className="text-xs font-bold text-muted-foreground">
+                    <Label className="text-xs font-bold text-muted-foreground">
                       Catatan Pesanan (Opsional)
-                    </label>
-                    <input
+                    </Label>
+                    <Input
                       type="text"
                       placeholder="Contoh: Beras minta karung yang baru, jangan dibanting..."
                       value={orderNotes}
@@ -982,7 +986,7 @@ export function ProductDetailPage() {
                   </span>
                 </div>
 
-                <button
+                <Button variant="unstyled" size="unstyled"
                   type="submit"
                   form="detail-checkout-form"
                   disabled={isSubmitting || cart.length === 0}
@@ -996,7 +1000,7 @@ export function ProductDetailPage() {
                       <ArrowRight className="size-3.5" />
                     </>
                   )}
-                </button>
+                </Button>
               </div>
             </motion.div>
           </div>
