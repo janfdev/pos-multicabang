@@ -1,4 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { AppDialog } from '@/components/ui/app-dialog';
 import { Camera, X, Barcode, Check } from '@/components/icons';
 import { playBeep } from '@/lib/audio';
@@ -89,14 +92,14 @@ export function BarcodeScannerModal({
             </div>
           </div>
 
-          <button
+          <Button variant="unstyled" size="unstyled"
             type="button"
             onClick={onClose}
             aria-label="Tutup pemindai barcode"
             className="p-1.5 text-muted-foreground hover:text-foreground dark:text-muted-foreground rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
           >
             <X className="size-4" aria-hidden="true" />
-          </button>
+          </Button>
         </div>
 
         {/* Viewfinder Area */}
@@ -133,11 +136,11 @@ export function BarcodeScannerModal({
           )}
 
           <div className="space-y-1">
-            <label className="text-xs font-bold text-muted-foreground">
+            <Label className="text-xs font-bold text-muted-foreground">
               Input Barcode Manual / Uji Kode
-            </label>
+            </Label>
             <div className="flex gap-1.5">
-              <input
+              <Input
                 type="text"
                 value={manualCode}
                 onChange={(e) => setManualCode(e.target.value)}
@@ -147,13 +150,13 @@ export function BarcodeScannerModal({
                 placeholder="Contoh: 89912345601 atau BRG-001"
                 className="flex-1 p-2.5 bg-muted border border-border rounded-xl text-xs font-mono font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus:border-border"
               />
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={() => handleProcessCode(manualCode)}
                 className="px-3 py-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl text-xs font-bold cursor-pointer"
               >
                 Cari
-              </button>
+              </Button>
             </div>
           </div>
 
@@ -162,14 +165,14 @@ export function BarcodeScannerModal({
             <span className="text-xs text-muted-foreground block">Klik cepat contoh barcode produk:</span>
             <div className="flex flex-wrap gap-1">
               {products.slice(0, 4).map((p) => (
-                <button
+                <Button variant="unstyled" size="unstyled"
                   key={p.id}
                   type="button"
                   onClick={() => handleProcessCode(p.barcode || p.sku)}
                   className="px-2 py-1 rounded-lg bg-muted text-xs font-mono font-semibold text-muted-foreground hover:bg-muted cursor-pointer"
                 >
                   {p.barcode || p.sku} ({p.name.slice(0, 10)}...)
-                </button>
+                </Button>
               ))}
             </div>
           </div>
