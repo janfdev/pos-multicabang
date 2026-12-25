@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Button } from '@/components/ui/button';
 import {
   ResponsiveContainer,
   AreaChart,
@@ -63,7 +64,7 @@ export function SalesTrendChart({
         </div>
 
         <div className="inline-flex rounded-xl border border-border bg-background p-0.5 text-xs font-semibold">
-          <button
+          <Button variant="unstyled" size="unstyled"
             type="button"
             onClick={() => setBreakdown("outlet")}
             className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
@@ -73,8 +74,8 @@ export function SalesTrendChart({
             }`}
           >
             Toko 1 vs Toko 2
-          </button>
-          <button
+          </Button>
+          <Button variant="unstyled" size="unstyled"
             type="button"
             onClick={() => setBreakdown("channel")}
             className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
@@ -84,7 +85,7 @@ export function SalesTrendChart({
             }`}
           >
             POS Offline vs Online
-          </button>
+          </Button>
         </div>
       </div>
 
