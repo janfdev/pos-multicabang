@@ -123,7 +123,7 @@ export function FinancialReportModal({
                 className={`px-2 py-1 rounded-md transition-all cursor-pointer ${
                   outletId === 'ALL'
                     ? 'bg-card bg-muted text-foreground shadow-2xs'
-                    : 'text-muted-foreground hover:text-foreground dark:text-muted-foreground'
+                    : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 Gabungan
@@ -134,7 +134,7 @@ export function FinancialReportModal({
                 className={`px-2 py-1 rounded-md transition-all cursor-pointer ${
                   outletId === 'toko-1'
                     ? 'bg-card bg-muted text-foreground shadow-2xs'
-                    : 'text-muted-foreground hover:text-foreground dark:text-muted-foreground'
+                    : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 Toko 1
@@ -145,7 +145,7 @@ export function FinancialReportModal({
                 className={`px-2 py-1 rounded-md transition-all cursor-pointer ${
                   outletId === 'toko-2'
                     ? 'bg-card bg-muted text-foreground shadow-2xs'
-                    : 'text-muted-foreground hover:text-foreground dark:text-muted-foreground'
+                    : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 Toko 2
@@ -156,7 +156,7 @@ export function FinancialReportModal({
               type="button"
               onClick={onClose}
               aria-label="Tutup laporan keuangan"
-              className="p-1.5 text-muted-foreground hover:text-foreground dark:text-muted-foreground rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
+              className="p-1.5 text-muted-foreground hover:text-foreground rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
             >
               <X className="size-4" aria-hidden="true" />
             </Button>
@@ -190,19 +190,19 @@ export function FinancialReportModal({
                 </div>
 
                 <div className="p-3 bg-muted rounded-2xl border border-border">
-                  <span className="text-xs font-semibold text-foreground dark:text-muted-foreground uppercase tracking-wider block">
+                  <span className="text-xs font-semibold text-foreground uppercase tracking-wider block">
                     Laba Kotor
                   </span>
-                  <p className="font-mono font-bold text-sm text-foreground dark:text-muted-foreground mt-0.5">
+                  <p className="font-mono font-bold text-sm text-foreground mt-0.5">
                     {formatRupiah(report.grossProfit)}
                   </p>
                 </div>
 
                 <div className="p-3 bg-muted rounded-2xl border border-border">
-                  <span className="text-xs font-semibold text-foreground dark:text-muted-foreground uppercase tracking-wider block">
+                  <span className="text-xs font-semibold text-foreground uppercase tracking-wider block">
                     Margin Keuntungan
                   </span>
-                  <p className="font-mono font-bold text-sm text-foreground dark:text-muted-foreground mt-0.5">
+                  <p className="font-mono font-bold text-sm text-foreground mt-0.5">
                     {report.grossMarginPct}%
                   </p>
                 </div>
@@ -241,10 +241,10 @@ export function FinancialReportModal({
                           <TableCell className="p-2.5 text-right font-mono font-semibold">
                             {formatRupiah(p.revenue)}
                           </TableCell>
-                          <TableCell className="p-2.5 text-right font-mono font-bold text-foreground dark:text-muted-foreground">
+                          <TableCell className="p-2.5 text-right font-mono font-bold text-foreground">
                             {formatRupiah(p.profit)}
                           </TableCell>
-                          <TableCell className="p-2.5 text-right pr-3 font-mono text-xs font-bold text-foreground dark:text-muted-foreground">
+                          <TableCell className="p-2.5 text-right pr-3 font-mono text-xs font-bold text-foreground">
                             {p.margin}%
                           </TableCell>
                         </TableRow>
