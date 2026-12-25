@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { AppDialog } from '@/components/ui/app-dialog';
+import { motion } from 'motion/react';
 import { X, Upload, Image as ImageIcon, CheckCircle2, AlertTriangle } from '@/components/icons';
 
 interface ProductImageUploadModalProps {
@@ -75,15 +76,7 @@ export function ProductImageUploadModal({
   };
 
   return (
-    <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Upload Foto Produk">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 bg-black/50 backdrop-blur-xs"
-        />
+    <AppDialog open onClose={onClose} title="Upload Foto Produk">
 
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -182,7 +175,6 @@ export function ProductImageUploadModal({
             </div>
           </div>
         </motion.div>
-      </div>
-    </AnimatePresence>
+      </AppDialog>
   );
 }
