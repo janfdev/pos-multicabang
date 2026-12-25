@@ -218,7 +218,7 @@ export function MidtransQrisModal({
           </div>
 
           {error && (
-            <div className="p-2.5 bg-destructive border border-destructive/40 rounded-xl text-destructive dark:text-destructive text-xs flex items-center gap-2 text-left">
+            <div className="p-2.5 bg-destructive border border-destructive/40 rounded-xl text-destructive-foreground text-xs flex items-center gap-2 text-left">
               <AlertCircle className="size-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -246,7 +246,7 @@ export function MidtransQrisModal({
               <span
                 className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-mono font-bold tabular-nums ${
                   isExpired
-                    ? 'bg-destructive text-destructive dark:text-destructive'
+                    ? 'bg-destructive text-destructive-foreground'
                     : 'bg-muted text-foreground'
                 }`}
               >
