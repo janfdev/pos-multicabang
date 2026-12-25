@@ -705,9 +705,9 @@ export function PublicShopPage() {
                       {/* Store Origin Badge Top Right */}
                       <div className="absolute top-2.5 right-2.5 flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-card/95 text-foreground backdrop-blur-md shadow-2xs border border-border">
                         {p.outletId === 'toko-1' ? (
-                          <Building2 className="size-3 text-foreground dark:text-muted-foreground" />
+                          <Building2 className="size-3 text-foreground" />
                         ) : (
-                          <Store className="size-3 text-foreground dark:text-muted-foreground" />
+                          <Store className="size-3 text-foreground" />
                         )}
                         <span>{p.outletId === 'toko-1' ? 'Toko 1 (Pusat)' : 'Toko 2 (Cabang)'}</span>
                       </div>
@@ -749,7 +749,7 @@ export function PublicShopPage() {
                       <span
                         className={`text-xs font-bold px-1.5 py-0.2 rounded-md ${
                           !isAvailable
-                            ? 'bg-destructive text-destructive dark:text-destructive'
+                            ? 'bg-destructive text-destructive-foreground'
                             : isLowStock
                             ? 'bg-muted text-foreground'
                             : 'bg-muted text-foreground'
@@ -908,7 +908,7 @@ export function PublicShopPage() {
               {/* Drawer Content */}
               <div className="flex-1 overflow-y-auto p-4 space-y-4 text-xs">
                 {checkoutError && (
-                  <div className="p-3 bg-destructive border border-destructive/40 rounded-2xl text-destructive dark:text-destructive font-semibold flex items-center gap-2 text-xs">
+                  <div className="p-3 bg-destructive border border-destructive/40 rounded-2xl text-destructive-foreground font-semibold flex items-center gap-2 text-xs">
                     <AlertCircle className="size-4 text-destructive shrink-0" />
                     <span>{checkoutError}</span>
                   </div>
@@ -991,7 +991,7 @@ export function PublicShopPage() {
                           type="button"
                           aria-label={`Hapus ${item.name} dari keranjang`}
                           onClick={() => cartStore.removeItem(item.productId)}
-                          className="size-10 rounded-lg text-destructive dark:text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          className="size-10 rounded-lg text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           <Trash2 className="size-3.5" aria-hidden="true" />
                         </Button>
@@ -1002,14 +1002,14 @@ export function PublicShopPage() {
 
                 {/* Checkout Form */}
                 {!currentUser ? (
-                  <div className="rounded-2xl border border-border dark:border-border bg-muted dark:bg-muted p-4 space-y-2.5 text-xs">
+                  <div className="rounded-2xl border border-border bg-muted p-4 space-y-2.5 text-xs">
                     <div className="flex items-start gap-2">
                       <Lock className="size-4 text-foreground shrink-0 mt-0.5" />
                       <div>
-                        <strong className="font-bold text-foreground dark:text-muted-foreground block">
+                        <strong className="font-bold text-foreground block">
                           Wajib Login Pelanggan untuk Checkout
                         </strong>
-                        <p className="text-xs text-foreground dark:text-muted-foreground mt-0.5">
+                        <p className="text-xs text-foreground mt-0.5">
                           Sesuai prosedur toko, tamu perlu masuk atau daftar akun pelanggan agar riwayat &amp; jarak pengiriman tersimpan aman.
                         </p>
                       </div>
@@ -1030,7 +1030,7 @@ export function PublicShopPage() {
                       <Label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
                         Metode Pemenuhan:
                       </Label>
-                      <span className="text-xs font-medium text-foreground dark:text-muted-foreground">
+                      <span className="text-xs font-medium text-foreground">
                         Maksimal Radius 5 km
                       </span>
                     </div>
@@ -1073,7 +1073,7 @@ export function PublicShopPage() {
                     {/* Delivery Rule Alert Banner */}
                     {fulfillmentType === 'DELIVERY' && isDeliveryUnderMin && (
                       <div className="p-2.5 rounded-xl bg-primary border border-border text-primary-foreground text-xs flex items-start gap-2">
-                        <AlertCircle className="size-4 shrink-0 text-foreground dark:text-muted-foreground mt-0.5" />
+                        <AlertCircle className="size-4 shrink-0 text-foreground mt-0.5" />
                         <div>
                           <strong className="font-bold">Min. Belanja Delivery Rp 30.000:</strong>
                           <p className="mt-0.5 text-xs">
@@ -1133,7 +1133,7 @@ export function PublicShopPage() {
                       {deliveryQuote?.roadDistanceKm != null && (
                         <div className="rounded-xl border border-border bg-muted px-3 py-2 text-xs flex items-center justify-between">
                           <span>Gerai Terdekat: <strong>{deliveryQuote.nearestOutletName}</strong></span>
-                          <span className="font-mono font-bold text-foreground dark:text-muted-foreground">
+                          <span className="font-mono font-bold text-foreground">
                             {deliveryQuote.roadDistanceKm} km
                           </span>
                         </div>
@@ -1243,7 +1243,7 @@ export function PublicShopPage() {
                     <span>Ongkos Kirim Kurir</span>
                     {fulfillmentType === 'DELIVERY' ? (
                       deliveryFee === 0 ? (
-                        <span className="font-mono font-bold text-foreground dark:text-muted-foreground">
+                        <span className="font-mono font-bold text-foreground">
                           GRATIS (Promo &ge; 50rb)
                         </span>
                       ) : (
@@ -1252,7 +1252,7 @@ export function PublicShopPage() {
                         </span>
                       )
                     ) : (
-                      <span className="font-mono font-bold text-foreground dark:text-muted-foreground">
+                      <span className="font-mono font-bold text-foreground">
                         GRATIS (Ambil Sendiri)
                       </span>
                     )}
