@@ -56,7 +56,7 @@ function InventoryPage() {
     image?: string;
   } | null>(null);
   const [activeOutlet, setActiveOutlet] = useState<OutletId>(outletStore.getOutlet());
-  const currentUser = authStore.getUser();
+  const [currentUser, setCurrentUser] = useState(() => authStore.getUser());
 
   // Initial view scope: default to ACTIVE_STORE or the user's assigned store
   const [scope, setScope] = useState<InventoryViewScope>(() => {
@@ -68,7 +68,12 @@ function InventoryPage() {
 
   useEffect(() => {
     const unsubOutlet = outletStore.subscribe((id) => setActiveOutlet(id));
-    return unsubOutlet;
+    const unsubAuth = authStore.subscribe((u) => setCurrentUser(u));
+    authStore.initSession();
+    return () => {
+      unsubOutlet();
+      unsubAuth();
+    };
   }, []);
 
   const loadMonitoring = () => {
