@@ -1,4 +1,7 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { AppSelect } from "@/components/ui/app-select";
 import { useState, useEffect, useCallback, useRef } from 'react';
 import {
@@ -499,7 +502,7 @@ function PosPage() {
           </Link>
 
           {/* Riwayat & Retur POS Button (F-13) */}
-          <button
+          <Button variant="unstyled" size="unstyled"
             type="button"
             onClick={() => setIsReturnModalOpen(true)}
             className="px-3 py-1.5 rounded-xl border border-border bg-card hover:bg-muted text-foreground text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer"
@@ -507,10 +510,10 @@ function PosPage() {
           >
             <RotateCcw className="size-3.5" />
             <span className="hidden md:inline">Riwayat &amp; Retur</span>
-          </button>
+          </Button>
 
           {/* Shift Button */}
-          <button
+          <Button variant="unstyled" size="unstyled"
             type="button"
             onClick={() => setIsShiftModalOpen(true)}
             className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer ${
@@ -522,7 +525,7 @@ function PosPage() {
             <Wallet className="size-3.5" />
             <span>{currentShift ? `Shift Aktif (${currentShift.totalTransactions} Trx)` : 'Buka Shift Kasir'}</span>
             <span className={`size-2 rounded-full ${currentShift ? 'bg-primary animate-pulse' : 'bg-primary'}`} />
-          </button>
+          </Button>
 
           <Link
             to="/dashboard"
@@ -583,7 +586,7 @@ function PosPage() {
           {/* Switch Branch Buttons (Owner only; branch staff locked to assigned outlet) */}
           {(!currentUser || currentUser.outletId === 'ALL') ? (
             <>
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={() => outletStore.setOutlet('toko-1')}
                 className={`px-3 py-1 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
@@ -593,8 +596,8 @@ function PosPage() {
                 }`}
               >
                 Toko 1 (Gudang)
-              </button>
-              <button
+              </Button>
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={() => outletStore.setOutlet('toko-2')}
                 className={`px-3 py-1 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
@@ -604,7 +607,7 @@ function PosPage() {
                 }`}
               >
                 Toko 2 (Cabang)
-              </button>
+              </Button>
             </>
           ) : (
             <span className="px-3 py-1 rounded-xl text-xs font-bold bg-card/80 border border-border text-foreground">
@@ -627,7 +630,7 @@ function PosPage() {
           <div className="flex gap-2">
             <div className="relative flex-1">
               <Search className="size-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
+              <Input
                 type="text"
                 placeholder={`Cari stok barang di ${currentOutletInfo.shortName} (beras, minyak, kecap)...`}
                 value={search}
@@ -636,7 +639,7 @@ function PosPage() {
               />
             </div>
 
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               onClick={() => setIsScannerModalOpen(true)}
               className="px-3.5 py-2.5 bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer shrink-0"
@@ -644,7 +647,7 @@ function PosPage() {
             >
               <Camera className="size-4" />
               <span className="hidden sm:inline">Scan Barcode</span>
-            </button>
+            </Button>
           </div>
 
           
@@ -654,11 +657,11 @@ function PosPage() {
               const count = c === 'Semua' ? products.length : categoryCounts[c];
               const active = activeCategory === c;
               return (
-                <button key={c} type="button" role="tab" aria-selected={active} onClick={() => setActiveCategory(c)}
+                <Button variant="unstyled" size="unstyled" key={c} type="button" role="tab" aria-selected={active} onClick={() => setActiveCategory(c)}
                   className={`min-h-11 shrink-0 rounded-2xl border px-4 py-2 text-left cursor-pointer transition-colors ${active ? 'border-2 border-foreground bg-card' : 'border-border bg-card hover:bg-muted'}`}>
                   <span className="block text-xs font-extrabold text-foreground">{c}</span>
                   <span className="block text-xs text-muted-foreground">{count} item</span>
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -724,9 +727,9 @@ function PosPage() {
                       </span>
                       {!isOutOfStock && (inCartQty > 0 ? (
                         <span className="inline-flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-                          <button type="button" aria-label={`Kurangi ${p.name}`} onClick={() => updateQty(p.id, -1)} className="size-8 rounded-full border border-border bg-card text-foreground font-bold cursor-pointer">−</button>
+                          <Button variant="unstyled" size="unstyled" type="button" aria-label={`Kurangi ${p.name}`} onClick={() => updateQty(p.id, -1)} className="size-8 rounded-full border border-border bg-card text-foreground font-bold cursor-pointer">−</Button>
                           <b className="tabular-nums text-foreground">{inCartQty}</b>
-                          <button type="button" aria-label={`Tambah ${p.name}`} onClick={() => addToCart(p)} className="size-8 rounded-full bg-primary text-primary-foreground font-bold cursor-pointer">+</button>
+                          <Button variant="unstyled" size="unstyled" type="button" aria-label={`Tambah ${p.name}`} onClick={() => addToCart(p)} className="size-8 rounded-full bg-primary text-primary-foreground font-bold cursor-pointer">+</Button>
                         </span>
                       ) : (
                         <span className="rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground">Tambah</span>
@@ -771,15 +774,15 @@ function PosPage() {
                 </h3>
               </div>
               <div className="flex items-center gap-2">
-                <button
+                <Button variant="unstyled" size="unstyled"
                   type="button"
                   onClick={openPullModal}
                   className="px-2.5 py-1 rounded-lg bg-muted text-foreground border border-border text-xs font-bold hover:bg-accent cursor-pointer"
                 >
                   Tarik Pesanan #SMB
-                </button>
+                </Button>
                 {cart.length > 0 && (
-                  <button
+                  <Button variant="unstyled" size="unstyled"
                     type="button"
                     onClick={() => {
                       setCart([]);
@@ -789,7 +792,7 @@ function PosPage() {
                   >
                     <Trash2 className="size-3" />
                     <span>Reset</span>
-                  </button>
+                  </Button>
                 )}
               </div>
             </div>
@@ -799,13 +802,13 @@ function PosPage() {
                 <span>
                   Terhubung ke <strong className="font-mono">{pulledOnlineOrder.orderNumber}</strong> ({pulledOnlineOrder.customerName})
                 </span>
-                <button
+                <Button variant="unstyled" size="unstyled"
                   type="button"
                   onClick={() => setPulledOnlineOrder(null)}
                   className="text-destructive font-semibold underline cursor-pointer"
                 >
                   Lepas
-                </button>
+                </Button>
               </div>
             )}
 
@@ -847,33 +850,33 @@ function PosPage() {
                     </div>
 
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <button
+                      <Button variant="unstyled" size="unstyled"
                         type="button"
                         aria-label={`Kurangi jumlah ${item.name}`}
                         onClick={() => updateQty(item.productId, item.allowDecimal ? -0.25 : -1)}
                         className="size-10 rounded-lg bg-card border border-border flex items-center justify-center hover:bg-muted cursor-pointer font-bold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <Minus className="size-3.5" aria-hidden="true" />
-                      </button>
+                      </Button>
                       <span className="font-mono font-bold text-xs min-w-8 text-center text-foreground tabular-nums">
                         {item.qty}
                       </span>
-                      <button
+                      <Button variant="unstyled" size="unstyled"
                         type="button"
                         aria-label={`Tambah jumlah ${item.name}`}
                         onClick={() => updateQty(item.productId, item.allowDecimal ? 0.25 : 1)}
                         className="size-10 rounded-lg bg-card border border-border flex items-center justify-center hover:bg-muted cursor-pointer font-bold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <Plus className="size-3.5" aria-hidden="true" />
-                      </button>
-                      <button
+                      </Button>
+                      <Button variant="unstyled" size="unstyled"
                         type="button"
                         aria-label={`Hapus ${item.name} dari keranjang`}
                         onClick={() => removeFromCart(item.productId)}
                         className="size-10 rounded-lg text-destructive dark:text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/10 flex items-center justify-center cursor-pointer ml-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <Trash2 className="size-3.5" aria-hidden="true" />
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 ))
@@ -902,11 +905,11 @@ function PosPage() {
 
             {/* Payment Method Switcher */}
             <div className="space-y-1.5 pt-1">
-              <label className="text-xs font-bold text-muted-foreground block">
+              <Label className="text-xs font-bold text-muted-foreground block">
                 Metode Pembayaran Kasir
-              </label>
+              </Label>
               <div className="grid grid-cols-2 gap-1.5">
-                <button
+                <Button variant="unstyled" size="unstyled"
                   type="button"
                   onClick={() => setPosPaymentMethod('CASH')}
                   className={`min-h-10 p-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
@@ -917,8 +920,8 @@ function PosPage() {
                 >
                   <Wallet className="size-3.5" />
                   <span>Uang Tunai</span>
-                </button>
-                <button
+                </Button>
+                <Button variant="unstyled" size="unstyled"
                   type="button"
                   onClick={() => setPosPaymentMethod('QRIS')}
                   className={`min-h-10 p-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
@@ -929,7 +932,7 @@ function PosPage() {
                 >
                   <QrCode className="size-3.5" />
                   <span>QRIS Sandbox</span>
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -938,31 +941,31 @@ function PosPage() {
               <>
                 {totalAmount > 0 && (
                   <div className="flex gap-1.5 pt-0.5">
-                    <button
+                    <Button variant="unstyled" size="unstyled"
                       type="button"
                       onClick={() => handleQuickCash(totalAmount)}
                       className="px-2 py-0.5 rounded-md bg-muted hover:bg-muted text-xs font-bold text-foreground cursor-pointer"
                     >
                       Uang Pas
-                    </button>
+                    </Button>
                     {[50000, 100000, 200000].map((amt) => (
-                      <button
+                      <Button variant="unstyled" size="unstyled"
                         key={amt}
                         type="button"
                         onClick={() => handleQuickCash(amt)}
                         className="px-2 py-0.5 rounded-md bg-muted hover:bg-muted text-xs font-mono font-bold text-foreground cursor-pointer"
                       >
                         {(amt / 1000)}k
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 )}
 
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-muted-foreground block">
+                  <Label className="text-xs font-bold text-muted-foreground block">
                     Uang Tunai Diterima (Rp)
-                  </label>
-                  <input
+                  </Label>
+                  <Input
                     type="number"
                     value={cashReceived || ''}
                     onChange={(e) => setCashReceived(Number(e.target.value))}
@@ -992,7 +995,7 @@ function PosPage() {
               </div>
             )}
 
-            <button
+            <Button variant="unstyled" size="unstyled"
               type="button"
               disabled={cart.length === 0 || isSubmitting}
               onClick={handleCheckout}
@@ -1001,7 +1004,7 @@ function PosPage() {
               {isSubmitting
                 ? 'Memproses Transaksi...'
                 : `Bayar Rp ${totalAmount.toLocaleString('id-ID')}`}
-            </button>
+            </Button>
           </div>
 
           {/* Struk Digital Ringkas */}
@@ -1049,7 +1052,7 @@ function PosPage() {
               </div>
 
               <div className="flex gap-2 pt-1">
-                <button
+                <Button variant="unstyled" size="unstyled"
                   type="button"
                   onClick={() => {
                     setThermalModalOrder({
@@ -1062,16 +1065,16 @@ function PosPage() {
                 >
                   <Printer className="size-3.5" />
                   <span>Cetak Struk Thermal</span>
-                </button>
+                </Button>
 
-                <button
+                <Button variant="unstyled" size="unstyled"
                   type="button"
                   onClick={() => setLastOrder(null)}
                   className="py-2 px-3 rounded-xl bg-primary hover:bg-primary text-primary-foreground font-bold text-xs flex items-center justify-center gap-1 cursor-pointer shadow-xs"
                 >
                   <RotateCcw className="size-3.5" />
                   <span>Selesai</span>
-                </button>
+                </Button>
               </div>
             </div>
           )}
@@ -1161,13 +1164,13 @@ function PosPage() {
               <h3 className="text-sm font-bold text-foreground">
                 Tarik Pesanan Online ({OUTLET_CONFIG[activeOutlet].shortName})
               </h3>
-              <button
+              <Button variant="unstyled" size="unstyled"
                 type="button"
                 onClick={() => setIsPullModalOpen(false)}
                 className="text-xs font-semibold text-muted-foreground hover:text-foreground cursor-pointer"
               >
                 Tutup
-              </button>
+              </Button>
             </div>
             <div className="max-h-72 overflow-y-auto space-y-2 text-xs">
               {pullLoading ? (
@@ -1178,7 +1181,7 @@ function PosPage() {
                 </p>
               ) : (
                 pullableOrders.map((ord) => (
-                  <button
+                  <Button variant="unstyled" size="unstyled"
                     key={ord.id}
                     type="button"
                     onClick={() => handleSelectPullOrder(ord)}
@@ -1198,7 +1201,7 @@ function PosPage() {
                     <p className="text-xs text-muted-foreground">
                       {(ord.items || []).map((i: any) => `${i.productName} x${i.qty}`).join(', ')}
                     </p>
-                  </button>
+                  </Button>
                 ))
               )}
             </div>
