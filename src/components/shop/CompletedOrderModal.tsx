@@ -1,4 +1,5 @@
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
+import { AppDialog } from '@/components/ui/app-dialog';
 import { CheckCircle2, MessageCircle } from '@/components/icons';
 
 export interface CompletedOrderData {
@@ -26,10 +27,9 @@ export function CompletedOrderModal({
   onClose,
   formatRupiah,
 }: CompletedOrderModalProps) {
+  if (!order) return null;
   return (
-    <AnimatePresence>
-      {order && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <AppDialog open onClose={onClose} title="Pesanan Berhasil">
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -116,8 +116,6 @@ export function CompletedOrderModal({
               </button>
             </div>
           </motion.div>
-        </div>
-      )}
-    </AnimatePresence>
+        </AppDialog>
   );
 }
