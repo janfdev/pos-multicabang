@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { AppDialog } from '@/components/ui/app-dialog';
 import { AppSelect } from "@/components/ui/app-select";
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 import {
   ClipboardCheck,
   X,
@@ -135,8 +136,7 @@ export function StockOpnameModal({
   };
 
   return (
-    <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-label="Stock Opname dan Penyesuaian Fisik">
+    <AppDialog open onClose={onClose} title="Stock Opname">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -383,7 +383,6 @@ export function StockOpnameModal({
             </div>
           )}
         </motion.div>
-      </div>
-    </AnimatePresence>
+      </AppDialog>
   );
 }
