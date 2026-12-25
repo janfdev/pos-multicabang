@@ -75,14 +75,14 @@ export function CompletedOrderModal({
               {order.fulfillmentType === 'DELIVERY' && (
                 <div className="flex justify-between">
                   <span className="text-muted-foreground font-sans">Ongkos Kirim:</span>
-                  <span className="font-bold text-foreground dark:text-muted-foreground">
+                  <span className="font-bold text-foreground">
                     {(order.deliveryFee ?? 0) > 0 ? formatRupiah(order.deliveryFee!) : 'GRATIS'}
                   </span>
                 </div>
               )}
               <div className="flex justify-between border-t border-border pt-1.5">
                 <span className="text-muted-foreground font-sans">Total Tagihan:</span>
-                <span className="font-extrabold text-foreground dark:text-muted-foreground">
+                <span className="font-extrabold text-foreground">
                   {formatRupiah(order.totalAmount)}
                 </span>
               </div>
