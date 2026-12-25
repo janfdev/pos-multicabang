@@ -154,14 +154,14 @@ export function LeafletPinPicker({ latitude, longitude, onChange }: LeafletPinPi
           type="button"
           onClick={handleUseGps}
           disabled={locating}
-          className="inline-flex items-center gap-1 rounded-lg border border-border dark:border-border bg-muted dark:bg-muted text-foreground dark:text-muted-foreground px-2.5 py-1.5 text-xs font-semibold cursor-pointer disabled:opacity-50"
+          className="inline-flex items-center gap-1 rounded-lg border border-border bg-muted text-foreground px-2.5 py-1.5 text-xs font-semibold cursor-pointer disabled:opacity-50"
         >
           {locating ? <Loader2 className="size-3 animate-spin" /> : <Navigation className="size-3" />}
           GPS Saya
         </Button>
       </div>
 
-      {geoError && <p className="text-xs text-destructive dark:text-destructive">{geoError}</p>}
+      {geoError && <p className="text-xs text-destructive">{geoError}</p>}
 
       <div
         ref={mapContainerRef}
