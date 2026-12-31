@@ -471,6 +471,7 @@ export function PublicShopPage() {
             {/* Portal Staf & Kasir */}
             {currentUser ? (
               <div className="flex items-center gap-1.5">
+                {currentUser.role !== 'CUSTOMER' && (
                 <Link
                   to="/pos"
                   className="px-3 py-1.5 rounded-xl border border-border bg-card text-foreground hover:bg-muted text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-2xs"
@@ -478,6 +479,17 @@ export function PublicShopPage() {
                   <Store className="size-3.5" />
                   <span className="hidden sm:inline">Kasir POS</span>
                 </Link>
+                )}
+                {currentUser.role === 'CUSTOMER' ? (
+                  <Button variant="unstyled" size="unstyled"
+                    type="button"
+                    onClick={async () => { await authStore.logout(); window.location.href = '/login'; }}
+                    className="px-3.5 py-1.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <span className="hidden sm:inline">{currentUser.name} · Keluar</span>
+                    <span className="sm:hidden">Keluar</span>
+                  </Button>
+                ) : (
                 <Link
                   to="/dashboard"
                   className="px-3.5 py-1.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold hover:opacity-90 transition-opacity shadow-2xs flex items-center gap-1.5"
@@ -486,6 +498,7 @@ export function PublicShopPage() {
                   <span className="hidden sm:inline">{currentUser.name}</span>
                   <span className="sm:hidden">Dashboard</span>
                 </Link>
+                )}
               </div>
             ) : (
               <Link
