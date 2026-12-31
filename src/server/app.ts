@@ -3014,8 +3014,15 @@ app.get('/analytics/dashboard', requireAuth, requireStaff, async (c) => {
 
   // Segmented Orders & Revenues (exclude VOIDED POS orders, match reportsHelper realized online revenue)
   const activePosOrders = ordersSource.filter((o) => o.status !== 'VOIDED');
+  // Pesanan online yang sudah ditarik ke POS dihitung lewat transaksi POS-nya
+  // (dan hilang dari omzet bila transaksi itu di-void), jangan dihitung dua kali.
+  const pulledOnlineIds = new Set(
+    ordersSource.map((o: any) => o.onlineOrderId).filter(Boolean)
+  );
   const activeOnlineOrders = onlineSource.filter(
-    (o) => o.status === 'COMPLETED' || o.status === 'READY' || o.status === 'PROCESSING'
+    (o) =>
+      (o.status === 'COMPLETED' || o.status === 'READY' || o.status === 'PROCESSING') &&
+      !pulledOnlineIds.has(o.id)
   );
   const toko1PosOrders = activePosOrders.filter((o) => o.outletId === 'toko-1');
   const toko2PosOrders = activePosOrders.filter((o) => o.outletId === 'toko-2');
