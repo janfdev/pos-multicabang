@@ -798,7 +798,7 @@ function PosPage() {
             </div>
 
             {pulledOnlineOrder && (
-              <div className="rounded-xl bg-muted border border-border px-3 py-2 text-xs flex items-center justify-between">
+              <div className="rounded-xl bg-muted text-foreground border border-border px-3 py-2 text-xs flex items-center justify-between">
                 <span>
                   Terhubung ke <strong className="font-mono">{pulledOnlineOrder.orderNumber}</strong> ({pulledOnlineOrder.customerName})
                 </span>
@@ -1158,8 +1158,8 @@ function PosPage() {
       />
       {/* Pull Online Order Modal (#SMB) */}
       {isPullModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-2xl border border-border bg-card p-5 space-y-4 shadow-xl">
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl border border-border bg-card text-foreground p-5 space-y-4 shadow-xl">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold text-foreground">
                 Tarik Pesanan Online ({OUTLET_CONFIG[activeOutlet].shortName})
