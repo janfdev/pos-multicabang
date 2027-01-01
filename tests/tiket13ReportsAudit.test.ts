@@ -58,9 +58,9 @@ describe('Tiket 13 — Laporan Penjualan, Filter, Ekspor CSV, Konsistensi KPI & 
     });
     expect(chargeRes.status).toBe(200);
     const charge = (await chargeRes.json()) as any;
-    const settleRes = await app.request('/api/pos/midtrans/webhook', {
+    const settleRes = await app.request('/api/pos/midtrans/simulate-settlement', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: authHeaders(kasir2Cookie, { 'Content-Type': 'application/json' }),
       body: JSON.stringify({
         order_id: charge.orderId,
         status_code: '200',
