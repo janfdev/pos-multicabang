@@ -3016,9 +3016,13 @@ app.get('/analytics/dashboard', requireAuth, requireStaff, async (c) => {
   const activePosOrders = ordersSource.filter((o) => o.status !== 'VOIDED');
   // Pesanan online yang sudah ditarik ke POS dihitung lewat transaksi POS-nya
   // (dan hilang dari omzet bila transaksi itu di-void), jangan dihitung dua kali.
-  const pulledOnlineIds = new Set(
+  const pulledOnlineIds = new Set<string>(
     ordersSource.map((o: any) => o.onlineOrderId).filter(Boolean)
   );
+  if (useDb()) {
+    // Tautan tarik pesanan tersimpan sebagai kunci idempotency pos-pulled:<id>
+    for (const id of await DbService.getPulledOnlineOrderIds()) pulledOnlineIds.add(id);
+  }
   const activeOnlineOrders = onlineSource.filter(
     (o) =>
       (o.status === 'COMPLETED' || o.status === 'READY' || o.status === 'PROCESSING') &&
