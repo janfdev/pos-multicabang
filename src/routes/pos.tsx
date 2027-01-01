@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
+import { AppDialog } from '@/components/ui/app-dialog';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -1157,8 +1158,8 @@ function PosPage() {
         }}
       />
       {/* Pull Online Order Modal (#SMB) */}
-      {isPullModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 overflow-y-auto">
+      <AppDialog open={!!isPullModalOpen} onClose={() => setIsPullModalOpen(false)} title="Tarik Pesanan Online">
+        {isPullModalOpen && (
           <div className="w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl border border-border bg-card text-foreground p-5 space-y-4 shadow-xl">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold text-foreground">
@@ -1206,8 +1207,8 @@ function PosPage() {
               )}
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </AppDialog>
     </div>
   );
 }
