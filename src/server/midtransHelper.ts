@@ -22,7 +22,7 @@ export function getMidtransBaseUrl(): string {
 }
 
 export function getEffectiveWebhookSecret(): string {
-  return getMidtransServerKey() || process.env.MIDTRANS_SIMULATION_KEY || 'pos-multicabang-qris-sim-2026';
+  return getMidtransServerKey() || process.env.MIDTRANS_SIMULATION_KEY || '';
 }
 
 export function computeMidtransSignature(
