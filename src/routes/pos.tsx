@@ -1172,7 +1172,7 @@ function PosPage() {
                 Tutup
               </Button>
             </div>
-            <div className="max-h-72 overflow-y-auto space-y-2 text-xs">
+            <div className="max-h-72 overflow-y-auto overflow-x-hidden space-y-2 text-xs">
               {pullLoading ? (
                 <p className="py-6 text-center text-muted-foreground">Memuat daftar pesanan...</p>
               ) : pullableOrders.length === 0 ? (
@@ -1185,7 +1185,7 @@ function PosPage() {
                     key={ord.id}
                     type="button"
                     onClick={() => handleSelectPullOrder(ord)}
-                    className="w-full text-left rounded-xl border border-border p-3 hover:border-border transition-colors cursor-pointer space-y-1"
+                    className="block w-full min-w-0 whitespace-normal break-words text-left rounded-xl border border-border p-3 hover:border-border transition-colors cursor-pointer space-y-1"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-mono font-bold text-foreground">
