@@ -349,11 +349,11 @@ describe('Tiket 09 — QRIS Dinamis Simulasi & Webhook Idempotent', () => {
     const charge = (await chargeRes.json()) as any;
     expect(charge.grossAmount).toBe(onlineOrder.totalAmount);
     expect(charge.deliveryFee).toBe(onlineOrder.deliveryFee);
-    expect(charge.simulationSignature).toBeTruthy();
+    expect(charge.simulationSignature).toBeUndefined();
 
-    const settleRes = await app.request('/api/pos/midtrans/webhook', {
+    const settleRes = await app.request('/api/pos/midtrans/simulate-settlement', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: authHeaders(kasirCookie, { 'Content-Type': 'application/json' }),
       body: JSON.stringify({
         order_id: charge.orderId,
         status_code: '200',
@@ -388,6 +388,6 @@ describe('Tiket 09 — QRIS Dinamis Simulasi & Webhook Idempotent', () => {
     expect(chargeRes.status).toBe(200);
     const charge = (await chargeRes.json()) as any;
     expect(charge.mode).toBe('simulation');
-    expect(charge.simulationSignature).toBeTruthy();
+    expect(charge.simulationSignature).toBeUndefined();
   });
 });
