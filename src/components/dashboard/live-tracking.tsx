@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { AppSelect } from "@/components/ui/app-select";
 import { motion, AnimatePresence } from "motion/react";
+import { AppDialog } from '@/components/ui/app-dialog';
 import {
   Truck,
   MapPin,
@@ -555,9 +556,8 @@ export default function LiveTrackingModule({
       </div>
 
       {/* BagUI Dialog: Detail & Tracking Cockpit */}
-      <AnimatePresence>
+      <AppDialog open={!!activeShipmentDetail} onClose={() => setActiveShipmentDetail(null)} title="Detail Pengiriman">
         {activeShipmentDetail && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
             <motion.div
               initial={{ opacity: 0, scale: 0.98, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -762,14 +762,12 @@ export default function LiveTrackingModule({
                 </div>
               </div>
             </motion.div>
-          </div>
         )}
-      </AnimatePresence>
+      </AppDialog>
 
       {/* BagUI Dialog: Dokumen Resmi Surat Jalan / Pengiriman */}
-      <AnimatePresence>
+      <AppDialog open={!!selectedForPrint} onClose={() => setSelectedForPrint(null)} title="Surat Jalan">
         {selectedForPrint && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
             <motion.div
               initial={{ opacity: 0, scale: 0.98, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -893,14 +891,12 @@ export default function LiveTrackingModule({
                 </Button>
               </div>
             </motion.div>
-          </div>
         )}
-      </AnimatePresence>
+      </AppDialog>
 
       {/* BagUI Dialog: Tambah Pengiriman Baru */}
-      <AnimatePresence>
+      <AppDialog open={!!isCreateModalOpen} onClose={() => setIsCreateModalOpen(false)} title="Buat Pengiriman">
         {isCreateModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
             <motion.div
               initial={{ opacity: 0, scale: 0.98, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -1003,9 +999,8 @@ export default function LiveTrackingModule({
                 </div>
               </form>
             </motion.div>
-          </div>
         )}
-      </AnimatePresence>
+      </AppDialog>
     </div>
   );
 }
