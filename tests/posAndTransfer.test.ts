@@ -161,7 +161,7 @@ describe('POS & Multi-Outlet Inventory Engineering Test Suite', () => {
       const orderId = chargeData.orderId;
 
       // 2. Midtrans Webhook Callback (settlement)
-      const webhookRes = await req('/api/pos/midtrans/webhook', {
+      const webhookRes = await req('/api/pos/midtrans/simulate-settlement', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -183,7 +183,7 @@ describe('POS & Multi-Outlet Inventory Engineering Test Suite', () => {
       expect(_testing.getInventory()['p-3'].t2Stock).toBe(t2Before - 2);
 
       // 3. Idempotency test: duplicate webhook must NOT deduct stock a second time!
-      const duplicateRes = await req('/api/pos/midtrans/webhook', {
+      const duplicateRes = await req('/api/pos/midtrans/simulate-settlement', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -220,7 +220,7 @@ describe('POS & Multi-Outlet Inventory Engineering Test Suite', () => {
       const chargeData2 = await chargeRes.json();
       const orderId = chargeData2.orderId;
 
-      // 2. Webhook Callback (expire)
+      // 2. Webhook publik fail-closed tanpa server key (expire tidak diproses)
       const webhookRes = await req('/api/pos/midtrans/webhook', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -234,9 +234,7 @@ describe('POS & Multi-Outlet Inventory Engineering Test Suite', () => {
         }),
       });
 
-      expect(webhookRes.status).toBe(200);
-      const webhookData = await webhookRes.json();
-      expect(webhookData.status).toBe('EXPIRED');
+      expect(webhookRes.status).toBe(403);
 
       // Stock must remain untouched
       expect(_testing.getInventory()['p-3'].t2Stock).toBe(t2Before);
