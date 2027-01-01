@@ -1675,6 +1675,9 @@ export class DbService {
         if (dispatchQty <= 0) {
           throw new DomainError('Jumlah kirim harus lebih dari 0', 400);
         }
+        if (dispatchQty > item.qtyRequested) {
+          throw new DomainError('Jumlah kirim tidak boleh melebihi jumlah yang diminta', 400);
+        }
 
         const updated = await tx
           .update(inventory)
