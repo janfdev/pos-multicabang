@@ -138,7 +138,7 @@ export async function authenticateUserWithStatus(
     record = getInMemoryUsers().find((u) => u.email.toLowerCase() === normalizedEmail) || null;
   }
 
-  if (!record) return { user: null };
+  if (!record) { verifyStoredPassword(password, 'scrypt$00$00'); return { user: null }; }
   if (!verifyStoredPassword(password, record.passwordHash)) return { user: null };
   if (record.isActive === false) return { user: null, disabled: true };
 
