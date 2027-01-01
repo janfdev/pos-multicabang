@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { AppDialog } from '@/components/ui/app-dialog';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { AppSelect } from "@/components/ui/app-select";
@@ -660,8 +661,8 @@ function TransfersPage() {
       </div>
 
       {/* Dispatch Modal (Input Courier Name) */}
-      {dispatchModalTransfer && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Input Kurir Pengiriman">
+      <AppDialog open={!!dispatchModalTransfer} onClose={() => setDispatchModalTransfer(null)} title="Input Kurir Pengiriman">
+        {dispatchModalTransfer && (
           <div className="bg-card rounded-2xl max-w-sm w-full max-h-[90dvh] overflow-y-auto p-5 shadow-2xl border border-border space-y-4">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">
@@ -757,12 +758,12 @@ function TransfersPage() {
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </AppDialog>
 
       {/* Reject Modal (Wajib Alasan) */}
-      {rejectModalTransfer && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Tolak Permintaan Mutasi">
+      <AppDialog open={!!rejectModalTransfer} onClose={() => setRejectModalTransfer(null)} title="Tolak Permintaan Mutasi">
+        {rejectModalTransfer && (
           <div className="bg-card rounded-2xl max-w-sm w-full max-h-[90dvh] overflow-y-auto p-5 shadow-2xl border border-border space-y-4">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">
@@ -822,12 +823,12 @@ function TransfersPage() {
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </AppDialog>
 
       {/* Receive Modal (Dengan Input Qty Diterima & Selisih Rusak) */}
-      {receiveModalTransfer && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Konfirmasi Terima Mutasi">
+      <AppDialog open={!!receiveModalTransfer} onClose={() => setReceiveModalTransfer(null)} title="Konfirmasi Terima Mutasi">
+        {receiveModalTransfer && (
           <div className="bg-card rounded-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 shadow-2xl border border-border space-y-4">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">
@@ -922,12 +923,12 @@ function TransfersPage() {
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </AppDialog>
 
       {/* Modal Buat Permintaan Mutasi Stok Dua Arah */}
-      {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Buat Permintaan Mutasi Stok">
+      <AppDialog open={!!isModalOpen} onClose={() => setIsModalOpen(false)} title="Buat Permintaan Mutasi Stok">
+        {isModalOpen && (
           <div className="bg-card rounded-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 shadow-2xl border border-border space-y-4">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">
@@ -1064,8 +1065,8 @@ function TransfersPage() {
               </div>
             </form>
           </div>
-        </div>
-      )}
+        )}
+      </AppDialog>
       </div>
     </DashboardLayout>
   );
