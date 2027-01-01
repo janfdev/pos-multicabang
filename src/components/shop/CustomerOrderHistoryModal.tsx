@@ -83,7 +83,6 @@ export function CustomerOrderHistoryModal({
   onReorderComplete,
   formatRupiah,
 }: CustomerOrderHistoryModalProps) {
-  const [phoneQuery, setPhoneQuery] = useState('');
   const [orders, setOrders] = useState<CustomerOrder[]>([]);
   const [loading, setLoading] = useState(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
@@ -92,64 +91,17 @@ export function CustomerOrderHistoryModal({
   const [reorderWarnings, setReorderWarnings] = useState<string[]>([]);
   const [reorderSuccessMsg, setReorderSuccessMsg] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (isOpen) {
-      setReorderWarnings([]);
-      setReorderSuccessMsg(null);
-      fetch('/api/online-orders/my', { credentials: 'include' })
-        .then(async (res) => {
-          if (res.ok) {
-            const mine = await res.json();
-            setOrders(Array.isArray(mine) ? mine : []);
-            setSearched(true);
-            return true;
-          }
-          return false;
-        })
-        .then((isLoggedIn) => {
-          if (!isLoggedIn) {
-            try {
-              const savedPhone = localStorage.getItem('pos_last_customer_phone') || '';
-              if (savedPhone && savedPhone.replace(/\D/g, '').length >= 10 && !phoneQuery) {
-                setPhoneQuery(savedPhone);
-                fetchOrdersByPhone(savedPhone);
-              }
-            } catch {}
-          }
-        })
-        .catch(() => {});
-    }
-  }, [isOpen]);
-
-  const fetchOrdersByPhone = async (phone: string) => {
-    const trimmed = phone.trim();
-    if (!trimmed) return;
-    setLoading(true);
-    setFetchError(null);
-    setSearched(true);
-    setReorderWarnings([]);
-    setReorderSuccessMsg(null);
+  const loadMine = async () => {
+    setLoading(true); setFetchError(null); setSearched(true);
     try {
-      const res = await fetch(`/api/online-orders/customer-lookup?phone=${encodeURIComponent(trimmed)}`);
-      const data = await res.json().catch(() => null);
-      if (!res.ok) {
-        setOrders([]);
-        setFetchError(data?.error || `Gagal melacak pesanan (HTTP ${res.status})`);
-        return;
-      }
-      setOrders(Array.isArray(data) ? data : []);
-    } catch {
-      setOrders([]);
-      setFetchError('Gagal terhubung ke server untuk memuat riwayat pesanan. Silakan coba lagi.');
-    } finally {
-      setLoading(false);
-    }
+      const res = await fetch('/api/online-orders/my', { credentials: 'include' });
+      if (!res.ok) { setOrders([]); setFetchError('Silakan login sebagai pelanggan untuk melihat riwayat pesanan Anda.'); return; }
+      const mine = await res.json();
+      setOrders(Array.isArray(mine) ? mine : []);
+    } catch { setOrders([]); setFetchError('Gagal memuat riwayat pesanan.'); }
+    finally { setLoading(false); }
   };
-
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    fetchOrdersByPhone(phoneQuery);
-  };
+  useEffect(() => { if (isOpen) { setReorderWarnings([]); setReorderSuccessMsg(null); loadMine(); } }, [isOpen]);
 
   const handleReorder = async (order: CustomerOrder) => {
     setReorderLoadingId(order.id);
@@ -255,32 +207,6 @@ export function CustomerOrderHistoryModal({
               </Button>
             </div>
 
-            {/* Phone Search Form */}
-            <form
-              onSubmit={handleSearchSubmit}
-              className="px-5 py-3.5 bg-muted border-b border-border flex gap-2"
-            >
-              <div className="relative flex-1">
-                <Phone className="size-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-                <Input
-                  type="tel"
-                  required
-                  placeholder="Masukkan nomor WhatsApp Anda (cth: 0812...)"
-                  value={phoneQuery}
-                  onChange={(e) => setPhoneQuery(e.target.value)}
-                  className="w-full bg-card border border-border rounded-xl pl-8 pr-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                />
-              </div>
-              <Button variant="unstyled" size="unstyled"
-                type="submit"
-                disabled={loading}
-                className="px-4 py-2 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-              >
-                <Search className="size-3.5" />
-                <span>{loading ? 'Mencari...' : 'Cari'}</span>
-              </Button>
-            </form>
-
             {/* Body */}
             <div className="flex-1 overflow-y-auto p-5 space-y-3">
               {/* Reorder Warnings / Feedback */}
@@ -320,10 +246,10 @@ export function CustomerOrderHistoryModal({
                 <div className="py-10 text-center space-y-2">
                   <Clock className="size-8 text-muted-foreground mx-auto" />
                   <p className="text-xs font-semibold text-muted-foreground">
-                    Masukkan nomor WhatsApp yang digunakan saat memesan
+                    Memuat pesanan akun Anda
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    Coba demo dengan nomor <span className="font-mono font-bold">081234567890</span> atau <span className="font-mono font-bold">081988776655</span>
+                    Riwayat hanya menampilkan pesanan milik akun yang login
                   </p>
                 </div>
               ) : loading ? (
@@ -336,7 +262,7 @@ export function CustomerOrderHistoryModal({
                   <p className="text-xs font-semibold text-destructive">{fetchError}</p>
                   <Button variant="unstyled" size="unstyled"
                     type="button"
-                    onClick={() => fetchOrdersByPhone(phoneQuery)}
+                    onClick={loadMine}
                     className="px-3.5 py-1.5 rounded-xl bg-destructive hover:bg-destructive text-primary-foreground text-xs font-bold cursor-pointer"
                   >
                     Coba Lagi
@@ -346,10 +272,10 @@ export function CustomerOrderHistoryModal({
                 <div className="py-10 text-center space-y-1.5">
                   <Package className="size-8 text-muted-foreground mx-auto" />
                   <p className="text-xs font-semibold text-muted-foreground">
-                    Belum ada pesanan ditemukan untuk nomor tersebut
+                    Belum ada pesanan pada akun ini
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    Pastikan nomor WhatsApp sesuai dengan yang diisikan saat checkout.
+                    Pesanan baru akan muncul di sini setelah checkout.
                   </p>
                 </div>
               ) : (
