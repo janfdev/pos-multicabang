@@ -900,6 +900,14 @@ export class DbService {
     }));
   }
 
+  static async getPulledOnlineOrderIds(): Promise<string[]> {
+    const rows = await db
+      .select()
+      .from(idempotencyKeys)
+      .where(like(idempotencyKeys.key, 'pos-pulled:%'));
+    return rows.map((r) => r.key.replace('pos-pulled:', ''));
+  }
+
   static async getOnlineOrders(outletId?: string) {
     const orderRows =
       outletId && outletId !== 'ALL'
