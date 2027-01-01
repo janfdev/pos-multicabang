@@ -46,9 +46,9 @@ describe('Tiket 10 — Retur & API Refund Midtrans (Simulasi / Sandbox)', () => 
     expect(chargeRes.status).toBe(200);
     const charge = (await chargeRes.json()) as any;
 
-    const settleRes = await app.request('/api/pos/midtrans/webhook', {
+    const settleRes = await app.request('/api/pos/midtrans/simulate-settlement', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: authHeaders(kasirCookie, { 'Content-Type': 'application/json' }),
       body: JSON.stringify({
         order_id: charge.orderId,
         status_code: '200',
