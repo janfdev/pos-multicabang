@@ -112,9 +112,9 @@ export const transferRequestSchema = z.union([
 export const userRoleSchema = z.enum(['OWNER', 'WAREHOUSE', 'CASHIER', 'BRANCH_STAFF', 'CUSTOMER']);
 
 export const adminCreateUserSchema = z.object({
-  name: z.string().trim().min(2, 'Nama minimal 2 karakter'),
+  name: z.string().trim().min(2, 'Nama minimal 2 karakter').max(120),
   email: z.string().trim().email('Format email tidak valid'),
-  password: z.string().min(6, 'Password minimal 6 karakter'),
+  password: z.string().min(8, 'Password minimal 8 karakter').max(128),
   role: userRoleSchema,
   outletId: z.string().trim().nullable().optional(),
   phone: z.string().trim().nullable().optional(),
@@ -122,8 +122,8 @@ export const adminCreateUserSchema = z.object({
 });
 
 export const adminUpdateUserSchema = z.object({
-  name: z.string().trim().min(2, 'Nama minimal 2 karakter').optional(),
-  password: z.string().min(6, 'Password minimal 6 karakter').optional(),
+  name: z.string().trim().min(2, 'Nama minimal 2 karakter').max(120).optional(),
+  password: z.string().min(8, 'Password minimal 8 karakter').max(128).optional(),
   role: userRoleSchema.optional(),
   outletId: z.string().trim().nullable().optional(),
   phone: z.string().trim().nullable().optional(),
@@ -131,7 +131,7 @@ export const adminUpdateUserSchema = z.object({
 });
 
 export const adminOutletSchema = z.object({
-  name: z.string().trim().min(2, 'Nama gerai wajib diisi').optional(),
+  name: z.string().trim().min(2, 'Nama gerai wajib diisi').max(120).optional(),
   address: z.string().trim().min(5, 'Alamat gerai wajib diisi').optional(),
   phone: z.string().trim().nullable().optional(),
   officialWhatsapp: z.string().trim().nullable().optional(),
@@ -142,7 +142,7 @@ export const adminOutletSchema = z.object({
 });
 
 export const adminCategorySchema = z.object({
-  name: z.string().trim().min(2, 'Nama kategori minimal 2 karakter'),
+  name: z.string().trim().min(2, 'Nama kategori minimal 2 karakter').max(120),
 });
 
 export const productUnitInputSchema = z.object({
@@ -156,7 +156,7 @@ export const productUnitInputSchema = z.object({
 export const adminCreateProductSchema = z.object({
   sku: z.string().trim().min(2, 'SKU wajib diisi'),
   barcode: z.string().trim().optional(),
-  name: z.string().trim().min(2, 'Nama produk wajib diisi'),
+  name: z.string().trim().min(2, 'Nama produk wajib diisi').max(120),
   category: z.string().trim().min(2, 'Kategori wajib diisi'),
   unit: z.string().trim().min(1, 'Satuan dasar wajib diisi'),
   allowDecimal: z.boolean().optional(),
@@ -201,9 +201,9 @@ export const transferRejectSchema = z.object({
 });
 
 export const customerRegisterSchema = z.object({
-  name: z.string().trim().min(2, 'Nama lengkap minimal 2 karakter'),
+  name: z.string().trim().min(2, 'Nama lengkap minimal 2 karakter').max(120),
   email: z.string().trim().email('Format email tidak valid'),
-  password: z.string().min(6, 'Password minimal 6 karakter'),
+  password: z.string().min(8, 'Password minimal 8 karakter').max(128),
   whatsapp: z.string().trim().min(8, 'Nomor WhatsApp minimal 8 digit'),
   address: z.string().trim().nullable().optional(),
   landmark: z.string().trim().nullable().optional(),
@@ -212,7 +212,7 @@ export const customerRegisterSchema = z.object({
 });
 
 export const customerProfileSchema = z.object({
-  name: z.string().trim().min(2, 'Nama minimal 2 karakter').optional(),
+  name: z.string().trim().min(2, 'Nama minimal 2 karakter').max(120).optional(),
   whatsapp: z.string().trim().min(8, 'Nomor WhatsApp minimal 8 digit').optional(),
   address: z.string().trim().nullable().optional(),
   landmark: z.string().trim().nullable().optional(),
@@ -222,7 +222,7 @@ export const customerProfileSchema = z.object({
 
 export const adminCreateOutletSchema = z.object({
   id: z.string().trim().min(2, 'ID gerai wajib diisi').regex(/^[a-z0-9-]+$/, 'ID hanya huruf kecil, angka, dan tanda hubung'),
-  name: z.string().trim().min(2, 'Nama gerai wajib diisi'),
+  name: z.string().trim().min(2, 'Nama gerai wajib diisi').max(120),
   code: z.string().trim().min(2, 'Kode gerai wajib diisi').optional(),
   address: z.string().trim().min(5, 'Alamat gerai wajib diisi'),
   phone: z.string().trim().nullable().optional(),
