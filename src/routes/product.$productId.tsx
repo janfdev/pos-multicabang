@@ -4,7 +4,8 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
+import { AppDialog } from '@/components/ui/app-dialog';
 import {
   ShoppingBag,
   Store,
@@ -703,9 +704,8 @@ export function ProductDetailPage() {
       </main>
 
       {/* Cart & Checkout Drawer Modal */}
-      <AnimatePresence>
+      <AppDialog open={!!isCartOpen} onClose={() => setIsCartOpen(false)} title="Keranjang Belanja">
         {isCartOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -1003,14 +1003,12 @@ export function ProductDetailPage() {
                 </Button>
               </div>
             </motion.div>
-          </div>
         )}
-      </AnimatePresence>
+      </AppDialog>
 
       {/* Completed Order Modal with Direct WhatsApp Routing */}
-      <AnimatePresence>
+      <AppDialog open={!!completedOrder} onClose={() => setCompletedOrder(null)} title="Pesanan Berhasil">
         {completedOrder && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
             <motion.div
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -1077,9 +1075,8 @@ export function ProductDetailPage() {
                 </Link>
               </div>
             </motion.div>
-          </div>
         )}
-      </AnimatePresence>
+      </AppDialog>
     </div>
   );
 }
