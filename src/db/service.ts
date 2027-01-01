@@ -885,6 +885,7 @@ export class DbService {
       cashReceived: o.cashReceived,
       cashChange: o.cashChange,
       cashierName: o.cashierName,
+      onlineOrderId: (o as any).onlineOrderId || null,
       voidReason: o.voidReason,
       voidedBy: o.voidedBy,
       voidedAt: o.voidedAt ? o.voidedAt.toISOString() : undefined,
