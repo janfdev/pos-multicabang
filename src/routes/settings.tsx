@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { AppDialog } from '@/components/ui/app-dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -503,8 +504,8 @@ function SettingsPage() {
       </Dialog>
 
       {/* Create User Modal */}
-      {showCreateUser && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+      <AppDialog open={!!showCreateUser} onClose={() => setShowCreateUser(false)} title="Tambah Pengguna">
+        {showCreateUser && (
           <form
             onSubmit={handleCreateUser}
             className="w-full max-w-md rounded-2xl border border-border bg-card p-5 space-y-4 shadow-xl"
@@ -582,12 +583,12 @@ function SettingsPage() {
               </Button>
             </div>
           </form>
-        </div>
-      )}
+        )}
+      </AppDialog>
 
       {/* Edit Outlet Modal */}
-      {editingOutlet && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+      <AppDialog open={!!editingOutlet} onClose={() => setEditingOutlet(null)} title="Ubah Gerai">
+        {editingOutlet && (
           <form
             onSubmit={handleSaveOutlet}
             className="w-full max-w-md rounded-2xl border border-border bg-card p-5 space-y-4 shadow-xl"
@@ -674,8 +675,8 @@ function SettingsPage() {
               </Button>
             </div>
           </form>
-        </div>
-      )}
+        )}
+      </AppDialog>
     </DashboardLayout>
   );
 }
