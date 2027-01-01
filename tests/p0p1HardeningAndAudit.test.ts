@@ -152,9 +152,9 @@ describe('P0/P1 Security Hardening, QRIS Cancel & RBAC Regression Suite', () => 
     expect(statusData.status).toBe('cancel');
 
     // Webhook settlement on cancelled QRIS must fail 409 & keep stock intact
-    const webhookRes = await app.request('/api/pos/midtrans/webhook', {
+    const webhookRes = await app.request('/api/pos/midtrans/simulate-settlement', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: authHeaders(kasir1Cookie, { 'Content-Type': 'application/json' }),
       body: JSON.stringify({
         order_id: chargeData.orderId,
         status_code: '200',
@@ -197,9 +197,9 @@ describe('P0/P1 Security Hardening, QRIS Cancel & RBAC Regression Suite', () => 
       simulationSignature: string;
     };
 
-    const settleRes = await app.request('/api/pos/midtrans/webhook', {
+    const settleRes = await app.request('/api/pos/midtrans/simulate-settlement', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: authHeaders(kasir1Cookie, { 'Content-Type': 'application/json' }),
       body: JSON.stringify({
         order_id: charge.orderId,
         status_code: '200',
