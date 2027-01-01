@@ -493,25 +493,25 @@ export function ProductDetailPage() {
                 <Label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
                   Pilih Cabang Pengambilan / Pemenuhan Stok:
                 </Label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs [&>*]:min-w-0">
                   <Button variant="unstyled" size="unstyled"
                     type="button"
                     onClick={() => {
                       setSelectedOutletFulfillment('toko-1');
                       setBuyQty(1);
                     }}
-                    className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                    className={`block w-full min-w-0 whitespace-normal p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                       selectedOutletFulfillment === 'toko-1'
                         ? 'border-border bg-muted shadow-2xs'
                         : 'border-border hover:bg-muted'
                     }`}
                   >
-                    <div className="flex items-center justify-between font-bold">
-                      <span className="flex items-center gap-1.5 text-foreground">
-                        <Building2 className="size-4 text-foreground" />
+                    <div className="flex items-center justify-between gap-2 font-bold">
+                      <span className="flex min-w-0 items-center gap-1.5 text-foreground">
+                        <Building2 className="size-4 shrink-0 text-foreground" />
                         Toko 1 (Pusat &amp; Gudang)
                       </span>
-                      {selectedOutletFulfillment === 'toko-1' && <Check className="size-4 text-foreground" />}
+                      {selectedOutletFulfillment === 'toko-1' && <Check className="size-4 shrink-0 text-foreground" />}
                     </div>
                     <p className="text-xs text-muted-foreground mt-1">
                       Jl. Pemuda No. 12 &bull; Stok: <strong className="font-mono text-foreground font-bold">{product.t1Stock} {product.unit}</strong>
@@ -524,18 +524,18 @@ export function ProductDetailPage() {
                       setSelectedOutletFulfillment('toko-2');
                       setBuyQty(1);
                     }}
-                    className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                    className={`block w-full min-w-0 whitespace-normal p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                       selectedOutletFulfillment === 'toko-2'
                         ? 'border-border bg-muted shadow-2xs'
                         : 'border-border hover:bg-muted'
                     }`}
                   >
-                    <div className="flex items-center justify-between font-bold">
-                      <span className="flex items-center gap-1.5 text-foreground">
-                        <Store className="size-4 text-foreground" />
+                    <div className="flex items-center justify-between gap-2 font-bold">
+                      <span className="flex min-w-0 items-center gap-1.5 text-foreground">
+                        <Store className="size-4 shrink-0 text-foreground" />
                         Toko 2 (Cabang Satelit)
                       </span>
-                      {selectedOutletFulfillment === 'toko-2' && <Check className="size-4 text-foreground" />}
+                      {selectedOutletFulfillment === 'toko-2' && <Check className="size-4 shrink-0 text-foreground" />}
                     </div>
                     <p className="text-xs text-muted-foreground mt-1">
                       Jl. Kesambi No. 45 &bull; Stok: <strong className="font-mono text-foreground font-bold">{product.t2Stock} {product.unit}</strong>
