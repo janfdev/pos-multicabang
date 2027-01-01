@@ -74,11 +74,13 @@ export function buildSalesTrend7Days(
       (outletId === 'ALL' || o.outletId === outletId) &&
       (normalizedMethod === 'ALL' || (o.paymentMethod || 'CASH').toUpperCase() === normalizedMethod)
   );
+  const pulledIds = new Set(orders.map((o) => o.onlineOrderId).filter(Boolean));
   const validOnline =
     normalizedMethod === 'ALL'
       ? onlineOrders.filter(
           (o) =>
             (o.status === 'COMPLETED' || o.status === 'READY' || o.status === 'PROCESSING') &&
+            !pulledIds.has(o.id) &&
             (outletId === 'ALL' || o.outletId === outletId)
         )
       : [];
@@ -132,8 +134,11 @@ export function buildFinancialReport(
     return true;
   });
 
+  const pulledIds = new Set(orders.map((o) => o.onlineOrderId).filter(Boolean));
   const validOnline = onlineOrders.filter(
-    (o) => o.status === 'COMPLETED' || o.status === 'READY' || o.status === 'PROCESSING'
+    (o) =>
+      (o.status === 'COMPLETED' || o.status === 'READY' || o.status === 'PROCESSING') &&
+      !pulledIds.has(o.id)
   );
   const filteredOnline =
     paymentFilter === 'ALL'
