@@ -218,7 +218,7 @@ describe('Tiket 03: Postgres Source of Truth & Atomic Mutation Enforcement (TDD)
     spies.push(spyOn(DbService, 'getOrders').mockResolvedValue([]));
     spies.push(spyOn(DbService, 'getOnlineOrders').mockResolvedValue([]));
 
-    const reorderRes = await app.request('/api/online-orders/ONL-TEST-1/reorder');
+    const reorderRes = await app.request('/api/online-orders/ONL-TEST-1/reorder', { headers: authHeaders(ownerCookie) });
     expect(reorderRes.status).toBe(500);
 
     const reportRes = await app.request('/api/reports/financial?outletId=ALL', {
