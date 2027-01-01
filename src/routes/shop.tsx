@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { productUrlParam } from '@/lib/productSlug';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -697,7 +698,7 @@ export function PublicShopPage() {
                     {/* Real Product Photo with Store Badge */}
                     <Link
                       to="/product/$productId"
-                      params={{ productId: p.id }}
+                      params={{ productId: productUrlParam(p.name, p.id) }}
                       className="block relative aspect-4/3 w-full rounded-2xl overflow-hidden bg-muted border border-border cursor-pointer"
                     >
                       <img
@@ -739,7 +740,7 @@ export function PublicShopPage() {
                     <div>
                       <Link
                         to="/product/$productId"
-                        params={{ productId: p.id }}
+                        params={{ productId: productUrlParam(p.name, p.id) }}
                         className="font-extrabold text-sm text-foreground leading-snug line-clamp-2 hover:text-foreground dark:hover:text-muted-foreground transition-colors block"
                       >
                         {p.name}
@@ -790,7 +791,7 @@ export function PublicShopPage() {
                       {/* Navigate to Dedicated Product Detail Page */}
                       <Link
                         to="/product/$productId"
-                        params={{ productId: p.id }}
+                        params={{ productId: productUrlParam(p.name, p.id) }}
                         className="min-h-10 px-3 py-1.5 rounded-xl border border-border hover:bg-muted text-foreground text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
                         title="Buka Halaman Rincian & Spesifikasi Produk"
                       >
