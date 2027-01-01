@@ -83,7 +83,6 @@ function PosPage() {
     expiresAt?: string | null;
     qrString?: string | null;
     mode?: 'live_sandbox' | 'simulation';
-    simulationSignature?: string | null;
   } | null>(null);
   const [lastOrder, setLastOrder] = useState<any>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -375,7 +374,6 @@ function PosPage() {
             expiresAt: data.expiresAt || null,
             qrString: data.qrString || null,
             mode: data.mode || 'simulation',
-            simulationSignature: data.simulationSignature || null,
           });
         } else {
           setErrorMessage(data.error || 'Gagal membuat tagihan QRIS Midtrans Sandbox.');
@@ -1114,7 +1112,6 @@ function PosPage() {
         expiresAt={midtransModalData?.expiresAt || null}
         qrString={midtransModalData?.qrString || null}
         mode={midtransModalData?.mode || 'simulation'}
-        simulationSignature={midtransModalData?.simulationSignature || null}
         outletName={currentOutletInfo.name}
         cashierName={currentUser?.name || 'Kasir'}
         onSuccess={(order) => {
