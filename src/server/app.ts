@@ -86,6 +86,27 @@ import {
 } from './storage.js';
 
 export const app = new Hono<{ Variables: { user: SessionUser } }>().basePath('/api');
+const REVOKED_SESSIONS = new Map<string, number>();
+export async function revokeUserSessions(userId: string) {
+  const at = Math.floor(Date.now() / 1000);
+  REVOKED_SESSIONS.set(userId, at);
+  if (useDb()) await DbService.saveKeyValue(`revoked-session:${userId}`, '/api/admin/users', { at }).catch(() => null);
+}
+app.use('*', async (c, next) => {
+  const user = getSessionUser(c);
+  if (user) {
+    let revokedAt = REVOKED_SESSIONS.get(user.id) || 0;
+    if (!revokedAt && useDb()) {
+      const row = await DbService.getKeyValue<{ at: number }>(`revoked-session:${user.id}`).catch(() => null);
+      revokedAt = row?.payload?.at || 0;
+      if (revokedAt) REVOKED_SESSIONS.set(user.id, revokedAt);
+    }
+    if (revokedAt && (user.iat || 0) <= revokedAt) {
+      return c.json({ success: false, error: 'Sesi telah dicabut, silakan login kembali' }, 401);
+    }
+  }
+  await next();
+});
 
 export function resolveCorsOrigin(
   origin: string | undefined,
@@ -157,6 +178,14 @@ app.get('/health', (c) => {
 });
 
 // 0. Authentication & Session Management (HttpOnly Cookie + Login Rate Limit)
+export function clientIp(c: any): string {
+  return (
+    c.req.header('cf-connecting-ip') ||
+    c.req.header('x-real-ip') ||
+    c.req.header('x-forwarded-for')?.split(',').pop()?.trim() ||
+    'unknown'
+  );
+}
 const LOGIN_MAX_ATTEMPTS = 5;
 const LOGIN_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 
@@ -169,11 +198,7 @@ app.post('/auth/login', async (c) => {
     return c.json({ success: false, error: 'Email dan password wajib diisi' }, 400);
   }
 
-  const clientIp =
-    c.req.header('x-forwarded-for')?.split(',')[0]?.trim() ||
-    c.req.header('x-real-ip') ||
-    'unknown';
-  const rateKey = `login:${clientIp}:${email.toLowerCase()}`;
+  const rateKey = `login:${clientIp(c)}:${email.toLowerCase()}`;
   const preCheck = checkRateLimit(rateKey, LOGIN_MAX_ATTEMPTS, LOGIN_WINDOW_MS, false);
   if (!preCheck.allowed) {
     c.header('Retry-After', String(preCheck.retryAfterSeconds));
@@ -216,11 +241,8 @@ app.get('/auth/me', (c) => {
 });
 
 app.post('/auth/register-customer', async (c) => {
-  const clientIp =
-    c.req.header('x-forwarded-for')?.split(',')[0]?.trim() ||
-    c.req.header('x-real-ip') ||
-    'unknown';
-  const rateCheck = checkRateLimit(`register:${clientIp}`, 10, LOGIN_WINDOW_MS, true);
+  const ipAddr = clientIp(c);
+  const rateCheck = checkRateLimit(`register:${ipAddr}`, 10, LOGIN_WINDOW_MS, true);
   if (!rateCheck.allowed) {
     c.header('Retry-After', String(rateCheck.retryAfterSeconds));
     return c.json({ success: false, error: 'Terlalu banyak percobaan pendaftaran. Coba lagi nanti.' }, 429);
@@ -582,7 +604,9 @@ app.get('/products/storage/status', requireAuth, requireStaff, (c) => {
   });
 });
 
-app.post('/products/upload-image', requireAuth, requireRoles('OWNER', 'WAREHOUSE', 'BRANCH_STAFF'), async (c) => {
+app.post('/products/upload-image', requireAuth, requireRoles('OWNER', 'WAREHOUSE'), async (c) => {
+  const uploadUser = c.get('user') as SessionUser;
+  if (!checkRateLimit(`upload:${uploadUser.id}`, 20, 15 * 60 * 1000).allowed) return c.json({ success: false, error: 'Terlalu banyak upload, coba lagi nanti' }, 429);
   if (!isS3Configured()) {
     return c.json(
       {
@@ -615,9 +639,8 @@ app.post('/products/upload-image', requireAuth, requireRoles('OWNER', 'WAREHOUSE
 
   try {
     const uploaded = await uploadProductImage(key, buffer, file.type);
-    const fwdHost = c.req.header('x-forwarded-host');
-    const fwdProto = c.req.header('x-forwarded-proto') || 'https';
-    const reqOrigin = fwdHost ? `${fwdProto}://${fwdHost}` : new URL(c.req.url).origin;
+    const trustedOrigin = (process.env.PUBLIC_ORIGIN || 'https://pos.fizaa.me').replace(/\/$/, '');
+    const reqOrigin = new URL(c.req.url).origin.includes('localhost') ? new URL(c.req.url).origin : trustedOrigin;
     const isLocal = reqOrigin.includes('localhost') || reqOrigin.includes('127.0.0.1');
     const resolvedProxyUrl = isLocal ? uploaded.proxyUrl : `${reqOrigin}${uploaded.proxyUrl}`;
 
@@ -951,6 +974,9 @@ app.post('/pos/checkout', requireAuth, requireRoles('OWNER', 'CASHIER', 'BRANCH_
     return c.json({ success: false, error: parsed.error.issues[0]?.message || 'Input checkout tidak valid' }, 400);
   }
   const { outletId, onlineOrderId, items, paymentMethod, cashReceived } = parsed.data;
+  if (paymentMethod && paymentMethod !== 'CASH') {
+    return c.json({ success: false, error: 'Checkout langsung hanya tunai; QRIS lewat tagihan Midtrans' }, 400);
+  }
 
   const targetOutletId = outletId === 'toko-1' ? 'toko-1' : 'toko-2';
   if (!canAccessOutlet(user, targetOutletId)) {
@@ -963,7 +989,7 @@ app.post('/pos/checkout', requireAuth, requireRoles('OWNER', 'CASHIER', 'BRANCH_
     (typeof rawBody?.idempotencyKey === 'string' ? rawBody.idempotencyKey.trim() : '');
 
   if (idempotencyKey && !useDb()) {
-    const cached = IN_MEMORY_IDEMPOTENCY.get(`pos:${idempotencyKey}`);
+    const cached = IN_MEMORY_IDEMPOTENCY.get(`pos:${user.id}:${targetOutletId}:${idempotencyKey}`);
     if (cached) {
       return c.json(cached.response, cached.statusCode as any);
     }
@@ -998,6 +1024,9 @@ app.post('/pos/checkout', requireAuth, requireRoles('OWNER', 'CASHIER', 'BRANCH_
       if (onlineOrderId) {
         const pulled = await DbService.getOnlineOrderById(onlineOrderId);
         if (!pulled) return c.json({ success: false, error: 'Pesanan online tidak ditemukan' }, 404);
+        const pulledItems = (pulled.items || []).map((i: any) => `${i.productId}:${i.qty}`).sort().join('|');
+        const cartItems = items.map((i) => `${i.productId}:${i.qty}`).sort().join('|');
+        if (pulledItems !== cartItems) return c.json({ success: false, error: 'Item keranjang tidak sama dengan pesanan online yang ditarik' }, 400);
         deliveryFee = pulled.deliveryFee ?? 0;
       }
 
@@ -1019,7 +1048,7 @@ app.post('/pos/checkout', requireAuth, requireRoles('OWNER', 'CASHIER', 'BRANCH_
         cashReceived: cashReceived ?? totalAmount,
         cashChange,
         cashierName: user.name || 'Kasir',
-        idempotencyKey: idempotencyKey ? `pos:${idempotencyKey}` : undefined,
+        idempotencyKey: idempotencyKey ? `pos:${user.id}:${targetOutletId}:${idempotencyKey}` : undefined,
         items: processedItems,
       });
       return c.json(result.response, result.statusCode as any);
@@ -1151,7 +1180,7 @@ app.post('/pos/checkout', requireAuth, requireRoles('OWNER', 'CASHIER', 'BRANCH_
 
   const responsePayload = { success: true, order };
   if (idempotencyKey) {
-    IN_MEMORY_IDEMPOTENCY.set(`pos:${idempotencyKey}`, { statusCode: 200, response: responsePayload });
+    IN_MEMORY_IDEMPOTENCY.set(`pos:${user.id}:${targetOutletId}:${idempotencyKey}`, { statusCode: 200, response: responsePayload });
   }
 
   return c.json(responsePayload);
@@ -1197,8 +1226,8 @@ async function handleVoidOrRefundOrder(c: any) {
     );
   }
   const reason = parsed.data.reason;
-  const voidedBy = parsed.data.voidedBy || user.name;
-  const explicitRefundKey = parsed.data.refundKey?.trim();
+  const voidedBy = user.name;
+  const explicitRefundKey = undefined;
 
   if (useDb()) {
     try {
@@ -2380,6 +2409,7 @@ const maskCustomerName = (name: string): string => {
 
 // Public customer order lookup by phone — omits PII (deliveryAddress, customerPhone, notes)
 app.get('/online-orders/customer-lookup', async (c) => {
+  if (!checkRateLimit(`lookup:${clientIp(c)}`, 10, 15 * 60 * 1000).allowed) return c.json({ success: false, error: 'Terlalu banyak percobaan, coba lagi nanti' }, 429);
   const phone = c.req.query('phone')?.trim() || '';
   const queryNorm = normalizePhone(phone);
   if (queryNorm.length < 10) {
@@ -2522,8 +2552,8 @@ app.get('/online-orders/my', requireAuth, async (c) => {
   return c.json(mine);
 });
 
-app.get('/online-orders/:id/reorder', async (c) => {
-  const id = c.req.param('id');
+app.get('/online-orders/:id/reorder', requireAuth, async (c) => {
+  const id = c.req.param('id') || '';
   const sessionUser = getSessionUser(c);
   let order: any;
   let dbProducts: Awaited<ReturnType<typeof DbService.getProductsWithInventory>> = null;
@@ -2556,6 +2586,13 @@ app.get('/online-orders/:id/reorder', async (c) => {
     targetOutlet = OUTLETS.find((o) => o.id === order.outletId) || OUTLETS[0];
   }
 
+  const reorderUser = c.get('user') as SessionUser;
+  let ownsOrder = order.customerId === reorderUser.id || reorderUser.role === 'OWNER';
+  if (!ownsOrder && useDb()) {
+    const owned = await DbService.getKeyValue<string[]>(`online-orders-by-customer:${reorderUser.id}`).catch(() => null);
+    ownsOrder = (owned?.payload || []).includes(order.id);
+  }
+  if (!ownsOrder) return c.json({ success: false, error: 'Pesanan bukan milik Anda' }, 403);
   if (!targetOutlet) {
     return c.json({ success: false, error: 'Outlet pesanan tidak ditemukan' }, 404);
   }
@@ -2659,12 +2696,9 @@ const ONLINE_ORDER_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 
 app.post('/online-orders', requireAuth, async (c) => {
   const user = c.get('user') as SessionUser;
-  const clientIp =
-    c.req.header('x-forwarded-for')?.split(',')[0]?.trim() ||
-    c.req.header('x-real-ip') ||
-    'unknown';
+  const ipAddr = clientIp(c);
   const rateCheck = checkRateLimit(
-    `online-order:${clientIp}`,
+    `online-order:${ipAddr}`,
     ONLINE_ORDER_MAX_ATTEMPTS,
     ONLINE_ORDER_WINDOW_MS,
     true
@@ -3018,6 +3052,11 @@ app.get('/analytics/dashboard', requireAuth, requireStaff, async (c) => {
     }
   }
 
+  const analyticsUser = c.get('user') as SessionUser;
+  if (analyticsUser.role !== 'OWNER' && analyticsUser.outletId !== 'ALL') {
+    ordersSource = ordersSource.filter((o: any) => o.outletId === analyticsUser.outletId);
+    onlineSource = onlineSource.filter((o: any) => o.outletId === analyticsUser.outletId);
+  }
   // Base Inventory Calculations
   const totalToko1Stock = dbProds
     ? dbProds.reduce((acc, p) => acc + p.t1Stock, 0)
@@ -3081,7 +3120,7 @@ app.get('/analytics/dashboard', requireAuth, requireStaff, async (c) => {
   const salesTrend = buildSalesTrend7Days(ordersSource, onlineSource, 'ALL');
 
   // Cache-Control for High Speed & Cold Start Mitigation
-  c.header('Cache-Control', 's-maxage=5, stale-while-revalidate=30');
+  c.header('Cache-Control', 'private, no-store');
 
   return c.json({
     kpis: {
@@ -3126,7 +3165,7 @@ app.get('/analytics/dashboard', requireAuth, requireStaff, async (c) => {
     },
     salesTrend,
     recentOrders: ordersSource.slice(0, 5),
-    recentOnlineOrders: onlineSource.slice(0, 5),
+    recentOnlineOrders: onlineSource.slice(0, 5).map((o: any) => ({ id: o.id, outletId: o.outletId, status: o.status, totalAmount: o.totalAmount, createdAt: o.createdAt })),
     toko1RecentOrders: toko1PosOrders.slice(0, 5),
     toko2RecentOrders: toko2PosOrders.slice(0, 5),
   });
@@ -3359,6 +3398,7 @@ app.patch('/admin/users/:id', requireAuth, requireRoles('OWNER'), async (c) => {
         ...(patch.phone !== undefined ? { phone: patch.phone } : {}),
         ...(patch.isActive !== undefined ? { isActive: patch.isActive } : {}),
       });
+      if (patch.role !== undefined || patch.isActive !== undefined || patch.password) await revokeUserSessions(targetId);
       return c.json({ success: true, user: updated });
     } catch (err) {
       if (err instanceof DomainError) return c.json({ success: false, error: err.message }, err.statusCode as any);
@@ -3393,6 +3433,7 @@ app.patch('/admin/users/:id', requireAuth, requireRoles('OWNER'), async (c) => {
     isActive: patch.isActive !== undefined ? patch.isActive : target.isActive,
   };
   upsertInMemoryUser(updatedRecord);
+  if (patch.role !== undefined || patch.isActive !== undefined || patch.password) await revokeUserSessions(targetId);
   const { passwordHash: _ph, ...safeUser } = updatedRecord;
   return c.json({ success: true, user: safeUser });
 });
