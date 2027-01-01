@@ -385,7 +385,6 @@ export function PublicShopPage() {
       if (res.ok && data.success) {
         playBeep(1200, 0.15);
         try {
-          if (customerPhone.trim()) localStorage.setItem('pos_last_customer_phone', customerPhone.trim());
         } catch {}
         setCompletedOrder(data.order);
         cartStore.clearCart();
