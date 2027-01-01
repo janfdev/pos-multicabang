@@ -361,7 +361,7 @@ app.post('/auth/register-customer', async (c) => {
   }, 201);
 });
 
-app.get('/customer/profile', requireAuth, async (c) => {
+app.get('/customer/profile', requireAuth, requireRoles('CUSTOMER'), async (c) => {
   const user = c.get('user') as SessionUser;
   const outletsList = useDb() ? (await DbService.getOutlets()) || OUTLETS : OUTLETS;
   const stored = useDb()
@@ -383,7 +383,7 @@ app.get('/customer/profile', requireAuth, async (c) => {
   return c.json({ success: true, profile: { ...profile, ...(distanceEval || {}) } });
 });
 
-app.put('/customer/profile', requireAuth, async (c) => {
+app.put('/customer/profile', requireAuth, requireRoles('CUSTOMER'), async (c) => {
   const user = c.get('user') as SessionUser;
   const rawBody = await c.req.json().catch(() => null);
   const parsed = customerProfileSchema.safeParse(rawBody);
@@ -701,6 +701,8 @@ app.get('/products/image', async (c) => {
 
 // 3. Multi-Outlet Stock Monitoring & Alerts
 app.get('/inventory/monitoring', requireAuth, requireStaff, async (c) => {
+  const monUser = c.get('user') as SessionUser;
+  const stripHpp = (prod: any) => monUser.role === 'OWNER' ? prod : { ...prod, costPrice: undefined };
   if (useDb()) {
     const dbProds = await DbService.getProductsWithInventory();
     if (!dbProds) return c.json({ success: false, error: 'Gagal memuat monitoring stok dari database' }, 500);
@@ -708,7 +710,7 @@ app.get('/inventory/monitoring', requireAuth, requireStaff, async (c) => {
       dbProds.map((p) => {
         const fallbackImg = INITIAL_PRODUCTS.find((ip) => ip.id === p.id)?.image || '';
         return {
-          product: { ...p, image: p.image || fallbackImg },
+          product: stripHpp({ ...p, image: p.image || fallbackImg }),
           toko1Stock: p.t1Stock,
           toko2Stock: p.t2Stock,
           minAlertQty: p.minAlert,
@@ -722,7 +724,7 @@ app.get('/inventory/monitoring', requireAuth, requireStaff, async (c) => {
   const result = PRODUCTS.map((prod) => {
     const inv = INVENTORY[prod.id] || { t1Stock: 0, t2Stock: 0, minAlert: 5 };
     return {
-      product: prod,
+      product: stripHpp(prod),
       toko1Stock: inv.t1Stock,
       toko2Stock: inv.t2Stock,
       minAlertQty: inv.minAlert,
@@ -856,7 +858,7 @@ app.post('/inventory/stock-opname', requireAuth, requireRoles('OWNER', 'WAREHOUS
         sku: prod.sku,
         actualStock,
         reason: reason.trim(),
-        adjustedBy: adjustedBy?.trim() || user.name || 'Petugas Toko',
+        adjustedBy: user.name,
       });
       return c.json({
         success: true,
@@ -902,7 +904,7 @@ app.post('/inventory/stock-opname', requireAuth, requireRoles('OWNER', 'WAREHOUS
     actualStock: parsedActual,
     difference,
     reason: reason.trim(),
-    adjustedBy: adjustedBy?.trim() || user.name || 'Petugas Toko',
+    adjustedBy: user.name,
     createdAt: new Date().toISOString(),
   };
 
@@ -1792,7 +1794,7 @@ app.post('/pos/midtrans/webhook', async (c) => {
 
   const verification = verifyMidtransWebhook({
     orderId,
-    statusCode: body.status_code ? String(body.status_code) : '200',
+    statusCode: body.status_code ? String(body.status_code) : '',
     grossAmountRaw: body.gross_amount ?? body.grossAmount,
     expectedGrossAmount: tx.grossAmount,
     signatureKey: body.signature_key || body.signatureKey,
@@ -1826,6 +1828,9 @@ app.post('/pos/midtrans/webhook', async (c) => {
     });
   }
 
+  if (transactionStatus === 'capture' && String(body.fraud_status || '').toLowerCase() !== 'accept') {
+    return c.json({ success: true, status: 'PENDING_FRAUD_REVIEW' });
+  }
   if (transactionStatus === 'settlement' || transactionStatus === 'capture') {
     try {
       const finalized = await finalizeMidtransSettlement(tx);
@@ -2106,7 +2111,7 @@ app.post('/transfers/:id/dispatch', requireAuth, requireRoles('OWNER', 'WAREHOUS
       const transfer = await DbService.executeDispatchTransfer({
         id,
         courierName: body.courierName,
-        dispatchedBy: body.dispatchedBy || user.name || 'Petugas Gudang',
+        dispatchedBy: user.name,
         allowedOutletId: user.role === 'OWNER' || user.outletId === 'ALL' ? 'ALL' : user.outletId,
         items: body.items,
       });
@@ -2239,7 +2244,7 @@ app.post('/transfers/:id/receive', requireAuth, requireRoles('OWNER', 'WAREHOUSE
     try {
       const transfer = await DbService.executeReceiveTransfer({
         id,
-        receivedBy: body.receivedBy || user.name || 'Petugas Penerima',
+        receivedBy: user.name,
         notes: body.notes,
         allowedOutletId: user.role === 'OWNER' || user.outletId === 'ALL' ? 'ALL' : user.outletId,
         items: body.items,
@@ -2694,7 +2699,7 @@ app.get('/online-orders/:id/reorder', requireAuth, async (c) => {
 const ONLINE_ORDER_MAX_ATTEMPTS = 15;
 const ONLINE_ORDER_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 
-app.post('/online-orders', requireAuth, async (c) => {
+app.post('/online-orders', requireAuth, requireRoles('CUSTOMER', 'OWNER'), async (c) => {
   const user = c.get('user') as SessionUser;
   const ipAddr = clientIp(c);
   const rateCheck = checkRateLimit(
