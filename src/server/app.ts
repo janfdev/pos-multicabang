@@ -1689,10 +1689,6 @@ app.post('/pos/midtrans/charge', requireAuth, requireRoles('OWNER', 'CASHIER', '
   }
   MIDTRANS_TRANSACTIONS[orderId] = tx;
 
-  const simulationSignature = !isMidtransLiveMode()
-    ? computeMidtransSignature(orderId, '200', `${grossAmount}.00`, getEffectiveWebhookSecret())
-    : undefined;
-
   return c.json({
     success: true,
     orderId,
@@ -1706,11 +1702,44 @@ app.post('/pos/midtrans/charge', requireAuth, requireRoles('OWNER', 'CASHIER', '
     outletName: currentOutlet.name,
     environment: 'sandbox',
     mode: tx.mode,
-    ...(simulationSignature ? { simulationSignature } : {}),
   });
 });
 
+// Simulasi settlement hanya untuk staf terautentikasi saat gateway belum live.
+// Signature tidak pernah dikirim ke klien; webhook publik fail-closed tanpa key.
+app.post('/pos/midtrans/simulate-settlement', requireAuth, requireStaff, async (c) => {
+  if (isMidtransLiveMode()) {
+    return c.json({ success: false, error: 'Simulasi tidak tersedia saat gateway live' }, 403);
+  }
+  const user = c.get('user') as SessionUser;
+  const body = await c.req.json().catch(() => ({} as Record<string, any>));
+  const orderId = String(body.orderId || body.order_id || '').trim();
+  if (!orderId) return c.json({ success: false, error: 'orderId wajib disertakan' }, 400);
+  let tx: MidtransTx | undefined = MIDTRANS_TRANSACTIONS[orderId];
+  if (!tx && useDb()) {
+    const persisted = await DbService.getKeyValue<MidtransTx>(`midtrans-tx:${orderId}`).catch(() => null);
+    tx = persisted?.payload;
+  }
+  if (!tx) return c.json({ success: false, error: 'Transaksi tidak ditemukan' }, 404);
+  if (!canAccessOutlet(user, tx.outletId)) {
+    return c.json({ success: false, error: 'Forbidden: transaksi milik gerai lain' }, 403);
+  }
+  if (tx.status === 'settlement' || PROCESSED_WEBHOOK_IDS.has(orderId)) {
+    return c.json({ success: true, status: 'SETTLED', alreadyProcessed: true, order: tx.settledOrder || null });
+  }
+  try {
+    const finalized = await finalizeMidtransSettlement(tx);
+    return c.json({ success: true, status: 'SETTLED', alreadyProcessed: finalized.alreadyProcessed, order: finalized.order });
+  } catch (err) {
+    if (err instanceof DomainError) return c.json({ success: false, error: err.message }, err.statusCode as any);
+    return c.json({ success: false, error: 'Gagal simulasi settlement' }, 500);
+  }
+});
+
 app.post('/pos/midtrans/webhook', async (c) => {
+  if (!isMidtransLiveMode()) {
+    return c.json({ success: false, error: 'Webhook Midtrans tidak aktif tanpa server key' }, 403);
+  }
   const body = await c.req.json().catch(() => ({} as Record<string, any>));
   const orderId = String(body.order_id || body.orderId || '').trim();
   const transactionStatus = String(body.transaction_status || body.transactionStatus || '').toLowerCase();
@@ -2473,12 +2502,13 @@ app.get('/online-orders/my', requireAuth, async (c) => {
     return c.json({ success: false, error: 'Gagal memuat riwayat pesanan Anda' }, 500);
   }
 
+  const ownedIds = new Set<string>();
+  if (useDb()) {
+    const owned = await DbService.getKeyValue<string[]>(`online-orders-by-customer:${user.id}`).catch(() => null);
+    for (const id of owned?.payload || []) ownedIds.add(id);
+  }
   const mine = source
-    .filter((o: any) => {
-      if (o.customerId && o.customerId === user.id) return true;
-      const ordPhone = normalizePhone(o.customerPhone || '');
-      return myPhoneNorm.length >= 6 && ordPhone === myPhoneNorm;
-    })
+    .filter((o: any) => (o.customerId && o.customerId === user.id) || ownedIds.has(o.id))
     .map((o: any) => {
       const out = outs.find((x) => x.id === o.outletId) || outs[0];
       return {
@@ -2761,6 +2791,10 @@ app.post('/online-orders', requireAuth, async (c) => {
         items: processedItems,
       });
       if (result.response?.order) {
+        const ownedKey = `online-orders-by-customer:${user.id}`;
+        const prevOwned = await DbService.getKeyValue<string[]>(ownedKey).catch(() => null);
+        const ownedList = Array.from(new Set([...(prevOwned?.payload || []), result.response.order.id]));
+        await DbService.saveKeyValue(ownedKey, '/api/online-orders', ownedList).catch(() => null);
         result.response.order.roadDistanceKm = roadDistanceKm;
         result.response.order.customerId = user.id;
         result.response.order.officialWhatsapp = targetOutlet.officialWhatsapp || '6281122334401';
