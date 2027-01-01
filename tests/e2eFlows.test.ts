@@ -114,7 +114,7 @@ describe('Full End-to-End (E2E) Business Flow Suite — Proposal POS Multi-Caban
         signature_key: chargeData.simulationSignature,
       };
 
-      const settleRes = await req('/api/pos/midtrans/webhook', {
+      const settleRes = await req('/api/pos/midtrans/simulate-settlement', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(webhookPayload),
@@ -129,7 +129,7 @@ describe('Full End-to-End (E2E) Business Flow Suite — Proposal POS Multi-Caban
       expect(_testing.getInventory()[productId].t2Stock).toBe(initialT2 - 2);
 
       // 6. Replay exact same webhook (idempotency guard) -> stock must NOT deduct again
-      const replayRes = await req('/api/pos/midtrans/webhook', {
+      const replayRes = await req('/api/pos/midtrans/simulate-settlement', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(webhookPayload),
