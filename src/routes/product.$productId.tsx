@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { findProductByParam, productUrlParam } from '@/lib/productSlug';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -51,7 +52,8 @@ const font = {
 } as const;
 
 export function ProductDetailPage() {
-  const { productId } = Route.useParams();
+  const { productId: productParam } = Route.useParams();
+  const productId = productParam;
 
   const [product, setProduct] = useState<ProductItem | null>(null);
   const [catalogProducts, setCatalogProducts] = useState<ProductItem[]>([]);
@@ -119,13 +121,13 @@ export function ProductDetailPage() {
             };
           });
           setCatalogProducts(normalized);
-          setProduct(normalized.find((p) => p.id === productId) || null);
+          setProduct(findProductByParam(normalized, productId));
         }
         setLoadingProduct(false);
       })
       .catch(() => {
         setCatalogProducts(INITIAL_SEMBAKO_PRODUCTS);
-        setProduct(INITIAL_SEMBAKO_PRODUCTS.find((p) => p.id === productId) || null);
+        setProduct(findProductByParam(INITIAL_SEMBAKO_PRODUCTS, productId));
         setLoadingProduct(false);
       });
   }, [productId]);
@@ -676,7 +678,7 @@ export function ProductDetailPage() {
                 <Link
                   key={rel.id}
                   to="/product/$productId"
-                  params={{ productId: rel.id }}
+                  params={{ productId: productUrlParam(rel.name, rel.id) }}
                   className="p-3 rounded-2xl border border-border hover:border-foreground/40 transition-all flex items-center gap-3 group"
                 >
                   <img
