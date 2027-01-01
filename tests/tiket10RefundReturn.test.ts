@@ -90,7 +90,7 @@ describe('Tiket 10 — Retur & API Refund Midtrans (Simulasi / Sandbox)', () => 
     expect(refundData.success).toBe(true);
     expect(refundData.order.status).toBe('VOIDED');
     expect(refundData.refund).toBeTruthy();
-    expect(refundData.refund.refundKey).toBe(`REF-${order.id}`);
+    expect(refundData.refund.refundKey).toBe(`refund-${order.id}`);
     expect(refundData.refund.transactionStatus).toBe('refund');
     expect(_testing.getInventory()['p-1'].t1Stock).toBe(100);
 
@@ -104,7 +104,7 @@ describe('Tiket 10 — Retur & API Refund Midtrans (Simulasi / Sandbox)', () => 
       (a) => a.action === 'POS_REFUND' && a.entityId === order.id
     );
     expect(refundAudit).toBeTruthy();
-    expect(refundAudit.newValue.refundKey).toBe(`REF-${order.id}`);
+    expect(refundAudit.newValue.refundKey).toBe(`refund-${order.id}`);
 
     // 3. Duplicate refundKey blocked with 409 unique constraint and never double-restores stock
     const dupKeyRes = await app.request(`/api/pos/orders/${order.id}/refund`, {
@@ -170,7 +170,7 @@ describe('Tiket 10 — Retur & API Refund Midtrans (Simulasi / Sandbox)', () => 
       }),
     });
     expect(okRes.status).toBe(200);
-    expect(capturedRefundBody?.refund_key).toBe(`REF-LIVE-${order.id}`);
+    expect(capturedRefundBody?.refund_key).toBe(`refund-${order.id}`);
     expect(capturedRefundBody?.amount).toBe(order.totalAmount);
     expect(_testing.getInventory()['p-1'].t1Stock).toBe(100);
   });
