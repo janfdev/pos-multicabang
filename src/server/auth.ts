@@ -58,6 +58,7 @@ export function hashPasswordWithSalt(plain: string): string {
 }
 
 export interface SessionUser {
+  iat?: number;
   id: string;
   name: string;
   email: string;
@@ -171,6 +172,7 @@ export async function authenticateUser(
 export function signSessionToken(user: SessionUser): string {
   const payload = {
     ...user,
+    iat: Math.floor(Date.now() / 1000),
     exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS,
   };
   const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
@@ -198,6 +200,7 @@ export function verifySessionToken(token: string | undefined): SessionUser | nul
       return null;
     }
     return {
+      iat: parsed.iat || 0,
       id: parsed.id,
       name: parsed.name,
       email: parsed.email,
