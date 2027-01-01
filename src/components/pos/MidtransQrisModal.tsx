@@ -13,7 +13,6 @@ interface MidtransQrisModalProps {
   expiresAt?: string | null;
   qrString?: string | null;
   mode?: 'live_sandbox' | 'simulation';
-  simulationSignature?: string | null;
   outletName: string;
   cashierName: string;
   onSuccess: (order: any) => void;
@@ -34,7 +33,6 @@ export function MidtransQrisModal({
   expiresAt,
   qrString,
   mode = 'simulation',
-  simulationSignature,
   outletName,
   cashierName,
   onSuccess,
@@ -154,17 +152,10 @@ export function MidtransQrisModal({
     setError(null);
 
     try {
-      const res = await fetch('/api/pos/midtrans/webhook', {
+      const res = await fetch('/api/pos/midtrans/simulate-settlement', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          order_id: orderId,
-          status_code: '200',
-          transaction_status: 'settlement',
-          payment_type: 'qris',
-          gross_amount: `${grossAmount}.00`,
-          signature_key: simulationSignature || 'missing-signature',
-        }),
+        body: JSON.stringify({ orderId }),
       });
 
       const data = await res.json();
